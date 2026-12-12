@@ -654,12 +654,12 @@ const EV={
   tag:'#LosXVdeSofi',galT:'Quince años de historia',bookH:'Dejame unas palabras',progH:'Cómo va a\u00a0ser la noche',padrH:'Mis padrinos',wa:'',endpoint:'',tema:'',
   firmas:[{m:'¡Sofi! Ya tenemos el vestido y la coreo lista.',a:'Tus amigas'},{m:'Estamos orgullosos de vos. Va a ser una noche hermosa.',a:'Abuela Nelly'},{m:'Contá con nosotros para el vals.',a:'Tío Gustavo'}],
   sec:{...BASE_SEC}},
- bautismo:{n1:'Bautista',kicker:'Mi bautismo',frase:'Con mucha alegría queremos que nos acompañes en un día muy especial para nuestra familia.',firma:'Paula y Diego',
+ bautismo:{n1:'Bautista',kicker:'El bautismo de',frase:'Con mucha alegría queremos que nos acompañes en un día muy especial para nuestra familia.',firma:'Paula y Diego',
   fecha:'2027-01-24T11:30',limite:'2027-01-15',grupo:'Familia Gómez',cupo:4,miembros:'Florencia Gómez, Tomás Gómez',
   lug:[{tipo:'Ceremonia',nombre:'Parroquia San Isidro',dir:'Av. del Libertador 16200, San Isidro',hora:'11:30'},{tipo:'Almuerzo',nombre:'Casa de los abuelos',dir:'Belgrano 450, San Isidro',hora:'13:30'}],
   prog:[{h:'11:30',t:'Ceremonia',x:'Parroquia San Isidro'},{h:'12:30',t:'Fotos',x:'En el jardín de la parroquia'},{h:'13:30',t:'Almuerzo',x:'Casa de los abuelos'},{h:'16:00',t:'Torta',x:'Y brindis en familia'}],
   padr:[{rol:'Madrina',nombre:'Florencia Gómez'},{rol:'Padrino',nombre:'Tomás Ruiz'}],
-  dress:'Informal',dressNota:'Vení cómodo: el almuerzo es en el jardín.',sug:['#DCE7F1','#F2E3D5','#E4ECDF','#C9D6E3'],sugN:['Celeste','Durazno','Salvia','Azul niebla'],evitar:[],evitarN:[],
+  dress:'Informal',dressNota:'Vení con ropa cómoda: el almuerzo es en el jardín.',sug:['#DCE7F1','#F2E3D5','#E4ECDF','#C9D6E3'],sugN:['Celeste','Durazno','Salvia','Azul niebla'],evitar:[],evitarN:[],
   regalo:'Tu presencia es el mejor regalo. Si querés dejarle algo a Bauti, acá están los datos.',alias:'BAUTI.BAUTISMO',cbu:'0000003100011112222333',titular:'Paula Méndez',cuenta:'Caja de ahorro en pesos',
   tag:'#BautismoDeBauti',galT:'Sus primeros meses',bookH:'Unas palabras para Bauti',progH:'Cómo va a\u00a0ser el día',padrH:'Sus padrinos',wa:'',endpoint:'',tema:'',
   firmas:[{m:'Bienvenido a la familia de la fe, Bauti. Te queremos mucho.',a:'Abu Clara'},{m:'Qué alegría acompañarlos. Ahí estaremos.',a:'Los Fernández'},{m:'Gracias por elegirnos como padrinos.',a:'Flor y Tomi'}],
@@ -680,7 +680,7 @@ const book=(saved?.book&&typeof saved.book==='object')?saved.book:{};
 function persistBook(){if(!store)return;try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.book=book;store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}}
 function getData(t){if(mem[t])return mem[t];const s=saved?.data?.[t];const b=deep(EV[t]);if(!s)return b;const o={...b,...s};o.sec={...b.sec,...(s.sec||{})};return o}
 let saveT;
-function persist(){mem[tipo]=d;if(!store){$('saveNote').textContent='Tus cambios se ven mientras tengas abierta esta página.';return}clearTimeout(saveT);saveT=setTimeout(()=>{try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.data=Object.assign(all.data||{},mem);all.est=est;all.tipo=tipo;store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}},250)}
+function persist(){mem[tipo]=d;editURL();if(!store){$('saveNote').textContent='Tus cambios se ven mientras tengas abierta esta página.';return}clearTimeout(saveT);saveT=setTimeout(()=>{try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.data=Object.assign(all.data||{},mem);all.at=Object.assign(all.at||{},{[tipo]:Date.now()});all.est=est;all.tipo=tipo;store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}},250)}
 const qs=new URLSearchParams(location.search);
 const invQ=qs.get('inv'),nQ=+qs.get('n')||0,mQ=qs.get('m');
 
@@ -695,17 +695,23 @@ function clean(t,o){const B=deep(EV[t]),r={};
   r[k]=typeof bv==='number'?(Math.max(1,Math.min(20,+v||bv))):String(v).slice(0,400)}
  return r}
 function shareLink(){return baseURL()+'#d='+enc()}
-function editLink(){return baseURL(new URLSearchParams('edit=1'))+'#d='+enc()}
-let linkT=null;
-if(location.hash.startsWith('#d=')){try{const o=JSON.parse(b64d(location.hash.slice(3)));if(EV[o.t]){mem[o.t]=clean(o.t,o.d);const e=+o.e;if(STY[o.t][e])est[o.t]=e;linkT=o.t}}catch(e){}}
+function editLink(){return baseURL(new URLSearchParams('edit=1'))+'#d='+enc(true)}
+/* en modo edición, la barra de direcciones siempre lleva lo último que editaste */
+let urlT;function editURL(){if(!(GUEST&&EDIT))return;clearTimeout(urlT);urlT=setTimeout(()=>{try{history.replaceState(null,'',location.pathname+location.search+'#d='+enc(true))}catch(e){}},300)}
+let linkT=null,recovered=false;
+if(location.hash.startsWith('#d=')){try{const o=JSON.parse(b64d(location.hash.slice(3)));if(EV[o.t]){linkT=o.t;
+ /* link de edición: si en este equipo hay cambios guardados más nuevos que el link, se usan esos */
+ const sv=saved?.data?.[o.t],newer=qs.has('edit')&&qs.get('edit')!=='0'&&+o.s>0&&sv&&+(saved?.at?.[o.t]||0)>+o.s;
+ if(newer){mem[o.t]=clean(o.t,sv);recovered=true}else{mem[o.t]=clean(o.t,o.d);const e=+o.e;if(STY[o.t][e])est[o.t]=e}}}catch(e){}}
 /* modo invitado: un link compartido (#d=, ?inv= o ?v=) se ve como una invitación real; ?edit=1 le devuelve el panel al comprador */
 const GUEST=!!linkT||!!invQ||qs.has('v'),EDIT=qs.has('edit')&&qs.get('edit')!=='0',GUESTV=GUEST&&!EDIT;
 if(GUEST)document.body.classList.add('ilink');if(GUESTV)document.body.classList.add('guest');
 if(GUEST&&EDIT)$('demoT').textContent='Editando tu invitación';
 /* base del link sin los parámetros de edición ni de grupo */
 function baseURL(p){const q=new URLSearchParams(location.search);['edit','inv','n','m','v'].forEach(k=>q.delete(k));if(p)p.forEach((v,k)=>q.set(k,v));const t=q.toString();return location.href.split(/[?#]/)[0]+(t?'?'+t:'')}
-const pub=()=>{const o={...d};delete o.lista;return o};
-const enc=()=>b64e(JSON.stringify({t:tipo,e:est[tipo],d:pub()}))
+/* el link general no lleva el grupo de prueba: el invitado ve «Tu nombre». El grupo viaja solo en ?inv=&n=&m= y en el link de edición */
+const pub=full=>{const o={...d};delete o.lista;if(!full){o.grupo='';o.miembros='';delete o.cupo}return o};
+const enc=full=>b64e(JSON.stringify(full?{t:tipo,e:est[tipo],s:Date.now(),d:pub(true)}:{t:tipo,e:est[tipo],d:pub()}))
 function load(t){tipo=t;d=getData(t);if(invQ){d.grupo=String(invQ).slice(0,60);if(nQ)d.cupo=Math.max(1,Math.min(20,nQ));d.miembros=mQ?String(mQ).split(',').map(x=>x.trim().slice(0,60)).filter(Boolean).join(', '):''}resetRsvp()}
 function resetRsvp(){const m=String(d.miembros||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,Math.max(1,+d.cupo||1));st={people:(m.length?m:['']).map(n=>({n,go:null,menu:[],otro:'',fixed:!!n})),song:'',msg:'',done:false,no:false,err:'',via:''}}
 function groupLink(g){g=g||{grupo:d.grupo,cupo:cupo(),miembros:d.miembros};const p=new URLSearchParams();if(g.grupo)p.set('inv',g.grupo);p.set('n',String(Math.max(1,Math.min(20,+g.cupo||1))));const m=String(g.miembros||'').split(',').map(x=>x.trim()).filter(Boolean);if(m.length)p.set('m',m.join(','));return baseURL(p)+'#d='+enc()}
@@ -954,6 +960,7 @@ async function sendRsvp(prev){if(sending)return;
  st.done=true;st.no=false;st.err='';renderRsvp();focusDone()}
 function renderRsvp(){
  const w=$('rsvp');if(!w)return;
+ if(GUESTV&&!epOK()&&!waNum())return w.innerHTML=`<div class="grp rv is-in" id="rNone"><b>${hostPl()?'Avisales':'Avisale'} directamente a ${esc(host())}</b><span>${lim()?'Confirmá hasta el '+esc(lim())+'. ':''}Desde esta invitación no se pueden enviar respuestas.</span></div>`;
  if(st.done)return w.innerHTML=doneHTML(),bindDone();
  const P=st.people,yes=P.filter(p=>p.go===true).length,single=!d.grupo,anyFixed=P.some(p=>p.fixed),me=i=>i===0&&(single||!anyFixed),left=cupo()-P.length,picked=P.some(p=>p.go!==null),viaWa=!epOK()&&!!waNum();
  w.innerHTML=`<div class="grp rv is-in">${single?`<b>¿Cómo te llamás?</b><span>${lim()?'Confirmá hasta el '+esc(lim()):'Contanos quién viene'}</span>`:`<b>${esc(d.grupo)}</b><span>${cupo()} ${cupo()===1?'lugar reservado':'lugares reservados'}</span>${lim()?'<span>Confirmá hasta el '+esc(lim())+'</span>':''}`}</div>
@@ -991,7 +998,7 @@ function bindRsvp(){
 }
 function rerender(sel){const y=$('sc').scrollTop;renderRsvp();$('sc').scrollTo({top:y,behavior:'instant'});if(sel)$('rsvp').querySelector(sel)?.focus({preventScroll:true})}
 function focusDone(){const h=$('rsvp').querySelector('h3');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});$('s-rsvp').scrollIntoView({block:'start'})}
-function waText(){const P=st.people,all=P.every(p=>p.go===false);let t=`Hola, ${all?`te escribo para avisar que no ${solo()?'voy':'vamos'} a poder ir a`:'confirmo asistencia para'} ${evTitle()}.`;
+function waText(){const P=st.people,all=P.every(p=>p.go===false);const ev=evTitle(),aEv=ev.startsWith('el ')?'al '+ev.slice(3):'a '+ev;let t=`Hola, ${all?`te escribo para avisar que no ${solo()?'voy':'vamos'} a poder ir ${aEv}`:'confirmo asistencia para '+ev}.`;
  t+='\n'+P.map(p=>`• ${p.n.trim()||'Invitado'}: ${p.go?'va':'no va'}${p.go&&p.menu.length?' ('+p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', ')+')':''}`).join('\n');
  if(st.song)t+=`\nCanción: ${st.song}`;if(st.msg)t+=`\nMensaje: ${st.msg}`;return t}
 function doneHTML(){const P=st.people,yes=P.filter(p=>p.go),f=fecha(),who=d.grupo||(P[0].n.trim().split(' ')[0]||'');
@@ -1073,14 +1080,16 @@ function renderPan(){
   const names=tipo==='casamiento'?`<div class="two">${F('n1','Nombre 1',{max:30})}${F('n2','Nombre 2',{max:30})}</div>`:tipo==='cumple'?`<div class="two">${F('n1','Nombre',{max:30})}${F('edad','Edad',{max:3})}</div>`:F('n1','Nombre',{max:30});
   h=`<fieldset class="pg" data-go="top"><legend>Portada</legend>${names}${F('kicker','Frase de portada',{max:40})}</fieldset>
   <fieldset class="pg" data-go="s-intro"><legend>Mensaje</legend>${F('frase','Mensaje de bienvenida',{area:1,max:220})}${F('firma','Firma',{max:40})}</fieldset>
-  <fieldset class="pg" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('grupo','Saludo del sobre (grupo invitado)',{ph:'Ej.: Familia Pérez. Vacío: se pregunta el nombre',max:40})}<div class="two">${F('cupo','Lugares del grupo',{type:'number',min:1,mx:20})}${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}</div>${F('miembros','Integrantes (separados por coma)',{max:200})}
+  <fieldset class="pg" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}
   ${F('endpoint','Dónde recibís las confirmaciones (app web de Apps Script o Formspree, opcional)',{type:'url',ph:'https://script.google.com/macros/s/…/exec',max:300})}
   <p class="pnote${epNote().warn?' warn':''}" id="epNote">${esc(epNote().t)}</p>
   <details class="pdet"><summary>Cómo armar tu planilla de confirmaciones</summary><div><ol class="psteps"><li>Creá una planilla nueva en Google Sheets.</li><li>Andá a <b>Extensiones › Apps Script</b>, borrá lo que haya y pegá este script.</li><li>Tocá <b>Implementar › Nueva implementación</b>, elegí el tipo <b>App web</b> y en «Quién tiene acceso» poné <b>Cualquier persona</b>. Implementá y autorizá el acceso.</li><li>Copiá la URL de la app web (termina en <b>/exec</b>) y pegala arriba. Cada respuesta suma una fila con fecha, grupo, nombres, asistencia, menú, mensaje y canción.</li></ol><pre class="pcode" id="gasCode">${esc(GAS)}</pre><button type="button" class="pbtn" id="cpGas">Copiar script</button></div></details></fieldset>
   <fieldset class="pg" data-go="s-rsvp"><legend>Links para cada grupo</legend><p class="pnote">Cada grupo recibe su propio link, con su saludo, sus lugares y sus integrantes. Escribí una familia por línea: nombre; lugares; integrantes. Los lugares y los integrantes son opcionales.</p>
   ${F('lista','Lista de invitados',{area:1,max:12000,rows:5,ph:'Familia Pérez; 4; Jorge, Ana\nTío Carlos; 1\nLos Gómez; 3'})}
   <div id="lstOut">${listHTML()}</div>
-  <p class="pnote">¿Querés ver cómo le llega a un grupo? El link de prueba usa el saludo, los lugares y los integrantes de arriba.</p><button type="button" class="pbtn" id="grpLink">Copiar link de prueba</button></fieldset>
+  </fieldset>
+  <fieldset class="pg" data-go="s-rsvp"><legend>Grupo de prueba</legend><p class="pnote">El link general pregunta el nombre; cada familia de tu lista recibe su saludo. Este grupo es solo para ver cómo le llega a una familia.</p>${F('grupo','Saludo del sobre',{ph:'Ej.: Familia Pérez',max:40})}<div class="two">${F('cupo','Lugares',{type:'number',min:1,mx:20})}${F('miembros','Integrantes (separados por coma)',{max:200})}</div>
+  <button type="button" class="pbtn" id="grpLink">Copiar link de prueba</button></fieldset>
   <fieldset class="pg" data-go="s-dress"><legend>Vestimenta</legend>${F('dress','Código de vestimenta',{max:30})}${F('dressNota','Detalle',{area:1,max:160})}</fieldset>
   <fieldset class="pg" data-go="s-gift"><legend>Regalos</legend>${F('regalo','Texto',{area:1,max:220})}${F('alias','Alias',{max:30})}${F('cbu','CBU o CVU',{max:26})}<div class="two">${F('titular','Titular',{max:40})}${F('cuenta','Cuenta',{max:40})}</div></fieldset>
   <fieldset class="pg" data-go="s-tag"><legend>Hashtag</legend>${F('tag','Hashtag',{max:40})}</fieldset>`;
@@ -1126,9 +1135,9 @@ $('pbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.id==='cpGas'){copy(GAS,'Script','Script copiado ✓');return}
  if(t.id==='longN'){if(tipo==='casamiento'){d.n1='María Victoria';d.n2='Juan Ignacio'}else if(tipo==='cumple'){d.n1='Maximiliano'}else d.n1=tipo==='quince'?'Valentina':'Maximiliano';persist();render(true);if(!opened)openEnv(false);$('sc').scrollTop=0;toast('Nombres largos aplicados');return}});
 $('copyLink').onclick=()=>canShare()&&copy(shareLink(),'Link',Object.keys(photos).length||audioURL?'Link copiado (sin fotos ni música)':'');
-$('reset').onclick=()=>{const keepL=d.lista;try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];delete book[tipo];persistBook();est[tipo]=0;load(tipo);if(keepL){d.lista=keepL;persist()}render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
+$('reset').onclick=()=>{const keepL=d.lista;try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];delete book[tipo];persistBook();est[tipo]=0;load(tipo);if(keepL){d.lista=keepL;persist()}else editURL();render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
 
-function setTipo(t){if(!EV[t])return;load(t);try{history.replaceState(null,'','#'+t)}catch(e){try{location.hash=t}catch(_){}}render(true);$('sc').scrollTop=0;musLabel();persist()}
+function setTipo(t){if(!EV[t])return;load(t);if(!(GUEST&&EDIT))try{history.replaceState(null,'','#'+t)}catch(e){try{location.hash=t}catch(_){}}render(true);$('sc').scrollTop=0;musLabel();persist()}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(GUESTV)return;if(EV[h]&&h!==tipo){setTipo(h);if($('pan').classList.contains('on'))renderPan()}});
 $('ctab').onclick=()=>{$('s-rsvp')?.scrollIntoView({block:'start'});setTimeout(()=>$('rsvp')?.querySelector('input,button')?.focus({preventScroll:true}),RM.matches?0:600)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#s-"]');if(!a)return;e.preventDefault();$(a.getAttribute('href').slice(1))?.scrollIntoView({block:'start'})});
@@ -1140,6 +1149,7 @@ load(linkT||(EV[h0]?h0:(saved?.tipo&&EV[saved.tipo]?saved.tipo:'casamiento')));
 $('sc').inert=true;$('dock').inert=true;
 render(false);
 if(!store)$('saveNote').textContent='Tus cambios se ven mientras tengas abierta esta página.';
+if(recovered){toast('Recuperamos tus últimos cambios');editURL()}
 }
 </script>
 </body>
