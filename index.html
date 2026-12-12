@@ -5,6 +5,11 @@
 <title>Invitación web de muestra</title>
 <meta name="claude:search" content="Demo de una invitación digital interactiva para casamiento, cumpleaños, 15 años y bautismo, con sobre animado con lacre, cuenta regresiva, ubicación, programa, regalos y confirmación de asistencia por grupo. Se ve como una columna de celular con estilo de papelería impresa, tipografía editorial y fotos propias. Un panel Personalizar permite cambiar textos, fechas, estilos, secciones, fotos y música en vivo, y copiar un link con los datos cargados.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#223026">
+<meta name="description" content="Invitación digital: fecha, lugar, regalos y confirmación de asistencia.">
+<meta property="og:title" content="Estás invitado">
+<meta property="og:description" content="Abrí la invitación para ver la fecha, el lugar y confirmar tu asistencia.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Jost:wght@400;500&family=Montserrat:wght@400;500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
@@ -34,7 +39,7 @@ img{display:block;max-width:100%}
 .lay{position:relative;height:100%;display:flex;justify-content:center;align-items:center;transition:padding .35s ease}
 .phone{position:relative;width:min(100%,440px);height:100%;overflow:hidden;container-type:size;background:var(--paper);color:var(--ink);font-family:var(--fb);isolation:isolate}
 @media(min-width:700px) and (min-height:700px){.phone{height:calc(100% - 48px);border-radius:26px;box-shadow:0 40px 90px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}}
-.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:calc(var(--bar) + 52px);scrollbar-width:none}
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-padding-top:calc(var(--bar) + 52px);scroll-padding-bottom:84px;scrollbar-width:none}
 .sc::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:no-preference){.sc{scroll-behavior:smooth}}
 
@@ -90,6 +95,7 @@ img{display:block;max-width:100%}
 .btn.line{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);color:var(--ink)}
 .btn.line:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:13.5px}
+.tb .btn.line{border-color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .txt{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--ink);font:500 14px var(--fb);text-decoration:underline;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--acc) 70%,transparent)}
 
@@ -106,7 +112,7 @@ img{display:block;max-width:100%}
 .hgr{background-image:var(--hg);opacity:1}
 .hfr{inset:calc(var(--bar) + 12px) 12px 12px;border:1px solid color-mix(in srgb,var(--hink) 42%,transparent)}
 .hfr::after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--hink) 20%,transparent)}
-.wm{display:flex;align-items:center;justify-content:center;font:italic 500 40cqw/1 var(--fd);color:color-mix(in srgb,var(--hink) 6%,transparent);white-space:nowrap;letter-spacing:-.02em}
+.wm{display:flex;align-items:center;justify-content:center;font:italic 500 40cqw/1 var(--fd);color:color-mix(in srgb,var(--hink) 3.5%,transparent);white-space:nowrap;letter-spacing:-.02em}
 .hin{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--bar) + 44px) 34px 132px}
 .kick{font:500 12px/1.4 var(--fb);letter-spacing:.32em;text-transform:uppercase;margin:0}
 .cue{position:absolute;z-index:3;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;min-width:72px;min-height:52px;justify-content:center;color:inherit;text-decoration:none;font:500 10.5px var(--fb);letter-spacing:.3em;text-transform:uppercase;opacity:.85}
@@ -122,6 +128,7 @@ img{display:block;max-width:100%}
 .names{margin:22px 0 26px;width:100%;font:italic 500 clamp(54px,19cqw,84px)/.92 var(--fd);letter-spacing:-.01em;text-wrap:balance}
 .names span{display:block;white-space:nowrap;overflow-wrap:normal;hyphens:none}
 .names .amp{font-size:.62em;line-height:1.15;color:var(--acc);font-style:italic}
+.names .amp::before{content:"&"}
 .dblock{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:300px}
 .dblock span{font:500 11px/1.2 var(--fb);letter-spacing:.24em;text-transform:uppercase;padding:10px 0}
 .dblock span:first-child{border-top:1px solid color-mix(in srgb,var(--hink) 40%,transparent);border-bottom:1px solid color-mix(in srgb,var(--hink) 40%,transparent)}
@@ -176,7 +183,7 @@ img{display:block;max-width:100%}
 .s{position:relative;padding:64px 24px;text-align:center;background:var(--gr),var(--bg);color:var(--ink)}
 .t1{--bg:var(--paper)}
 #main>section:has(+#s-rsvp){padding-bottom:96px}
-.t2{--bg:color-mix(in srgb,var(--paper2) 94%,var(--ink))}
+.t2{--bg:var(--t2,color-mix(in srgb,var(--paper2) 94%,var(--ink)));box-shadow:inset 0 1px 0 var(--line),inset 0 -1px 0 var(--line)}
 .tb{--bg:var(--band);--ink:var(--bink);--soft:color-mix(in srgb,var(--bink) 74%,transparent);--line:color-mix(in srgb,var(--bink) 22%,transparent);--accInk:var(--bacc);--acc:var(--bacc);--gr:var(--grb);--paper:var(--band);--card:color-mix(in srgb,var(--band) 90%,var(--bink))}
 .s p{margin:0 auto;max-width:34ch;font-size:16.5px;line-height:1.6;color:var(--soft);text-wrap:pretty}
 .sh{margin-bottom:34px}
@@ -213,18 +220,22 @@ img{display:block;max-width:100%}
 /* fotos */
 .ph{position:relative;overflow:hidden;background:var(--paper2)}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph .e{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--gr),radial-gradient(70% 60% at 30% 25%,color-mix(in srgb,#fff 30%,transparent),transparent 70%),linear-gradient(155deg,color-mix(in srgb,var(--paper2) 80%,var(--acc)),color-mix(in srgb,var(--paper2) 60%,var(--ink) 12%))}
-.ph .e svg{width:22px;height:22px;color:color-mix(in srgb,var(--ink) 45%,transparent)}
-.ph .e small{font:500 9.5px/1.2 var(--fb);letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 62%,transparent);white-space:nowrap}
+.ph .e{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--gr),radial-gradient(80% 70% at 30% 20%,color-mix(in srgb,#fff 22%,transparent),transparent 70%),color-mix(in srgb,var(--paper2) 86%,var(--acc))}
+.ph .e::before{content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:inherit;pointer-events:none}
+.ph .e::after{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);border-radius:inherit;pointer-events:none}
+.ph .e .pm{display:inline-flex;align-items:center;font:italic 500 clamp(30px,11cqw,46px)/1 var(--fd);color:color-mix(in srgb,var(--accInk) 70%,transparent);letter-spacing:.02em;white-space:nowrap}
+.ph .e .pm em{font-size:.7em;padding:0 4px;color:color-mix(in srgb,var(--acc) 80%,transparent)}
+[data-ev=cumple] .ph .e .pm,[data-ev=quince] .ph .e .pm{font-style:normal;font-stretch:125%}
+.gal.is-empty .ph .e .pm{font-size:clamp(40px,15cqw,60px)}
+.ph .e small{display:none;font:500 10.5px/1.2 var(--fb);letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,transparent);white-space:nowrap}
+body.pside .ph .e small{display:block}
 .pp.is-empty{width:min(52%,200px)}
 [data-ev=cumple] .pp.is-empty{width:100%;aspect-ratio:21/9}
-.gal.is-empty{max-width:300px;margin:0 auto;gap:10px}
-.gal.is-empty .ph{aspect-ratio:4/3!important;grid-row:auto!important;grid-column:auto!important}
+.gal.is-empty{display:block;max-width:380px;margin:0 auto}
+.gal.is-empty .ph{width:100%;aspect-ratio:16/9!important}
 [data-ev=cumple] .gal.is-empty{margin-inline:0;max-width:none}
-[data-ev=bautismo] .gal.is-empty{max-width:260px}
-[data-ev=bautismo] .gal.is-empty .ph{aspect-ratio:1!important}
-[data-ev=quince] .gal.is-empty .ph{aspect-ratio:4/5!important}
-[data-ev=quince] .gal.is-empty{max-width:240px}
+[data-ev=bautismo] .gal.is-empty .ph{border-radius:22px}
+[data-ev=quince] .gal.is-empty .ph,[data-ev=quince] .gal.is-empty .ph>*{border-radius:160px 160px 8px 8px}
 .pp{width:min(80%,300px);aspect-ratio:4/5;margin:34px auto 0;border:9px solid var(--pp);box-shadow:0 26px 40px -26px rgba(0,0,0,.5),0 0 0 1px var(--line)}
 [data-ev=quince] .pp{border-radius:999px 999px 10px 10px;border:1px solid var(--acc);padding:6px;background:transparent;box-shadow:none}
 [data-ev=quince] .pp .e,[data-ev=quince] .pp img{border-radius:999px 999px 6px 6px}
@@ -293,7 +304,7 @@ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 1
 
 /* padrinos */
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.duo div{padding:24px 10px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.duo div{padding:24px 10px;border:1px solid var(--line);border-radius:var(--rc);background:var(--card)}
 .duo b{display:block;margin-top:8px;font:400 22px/1.2 var(--fs);color:var(--ink);text-wrap:balance}
 
 /* vestimenta */
@@ -311,6 +322,7 @@ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 1
 .cheque dl{margin:0;display:grid;gap:14px}
 .cheque dt{font:500 10.5px var(--fb);letter-spacing:.26em;text-transform:uppercase;color:var(--accInk)}
 .cheque dd{margin:3px 0 0;font:500 16px/1.4 var(--fb);color:var(--ink);overflow-wrap:anywhere}
+.cheque dd.mono-t{text-wrap:balance}
 .mono-t{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace!important;letter-spacing:.08em;font-size:15.5px!important}
 .cheque .row{margin-top:20px;justify-content:stretch}
 .cheque .row .btn{flex:1 1 140px}
@@ -328,7 +340,7 @@ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 1
 /* formularios */
 .fl{display:block;font:500 11px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
 .fld{display:block;width:100%;min-height:48px;padding:11px 14px;font-size:16px;line-height:1.4;background:var(--field);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:var(--rf);transition:border-color .2s}
-.fld::placeholder{color:color-mix(in srgb,var(--ink) 42%,transparent)}
+.fld::placeholder{color:color-mix(in srgb,var(--ink) 60%,transparent)}
 .fld:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 textarea.fld{min-height:96px;resize:vertical}
 .err{margin:6px 0 0!important;font-size:13.5px!important;color:var(--err)!important;max-width:none!important;text-align:left}
@@ -366,6 +378,10 @@ fieldset.pr{margin:0;min-width:0}
 .count b{font-variant-numeric:tabular-nums}
 .extra{display:grid;gap:16px;text-align:left;margin-bottom:24px}
 .rs .send{width:100%;min-height:54px;font-size:15.5px}
+.send[aria-busy=true],#noYes[aria-busy=true]{opacity:.72;cursor:progress}
+.send:disabled{cursor:progress}
+.via{margin:-8px auto 22px!important;font-size:14.5px!important;color:var(--ink)!important}
+.demo-n{margin:14px auto 0!important;max-width:30ch!important;font-size:12.5px!important;letter-spacing:.02em;color:var(--soft)!important}
 .nogo{margin-top:8px;width:100%;justify-content:center}
 .confirm-no{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:var(--rc);background:var(--card)}
 .confirm-no p{margin-bottom:14px!important;color:var(--ink)!important}
@@ -391,7 +407,7 @@ fieldset.pr{margin:0;min-width:0}
 .foot p+p{margin-top:4px!important;letter-spacing:.24em;font-variant-numeric:lining-nums}
 
 /* dock */
-.dock{position:absolute;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.dock{position:absolute;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
 .dock.hide{transform:translateY(110%);opacity:0}
 .dock.hide>*{pointer-events:none}
 .dock.zone .mus{opacity:0;visibility:hidden;pointer-events:none}
@@ -405,23 +421,29 @@ fieldset.pr{margin:0;min-width:0}
 @keyframes eq{0%,100%{height:4px}50%{height:13px}}
 .dock.compact .mus{padding:0;width:44px;justify-content:center}.dock.compact #musL{display:none}
 .mus span{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ctab{flex:1;min-height:48px;border-radius:var(--r);background:var(--ink);color:var(--paper);font:600 15px var(--fb);letter-spacing:.03em;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .4s}
+.ctab{flex:1;min-height:46px;border-radius:var(--r);background:var(--ink);color:var(--paper);font:600 15px var(--fb);letter-spacing:.03em;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s .4s}
 .dock.cta .ctab{transform:none;opacity:1;visibility:visible;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility 0s}
-.toast{position:absolute;z-index:60;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:12px 18px;border-radius:999px;background:#1c1c1a;color:#f6f3ec;font:500 14px Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast{position:absolute;z-index:60;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,10px);padding:12px 18px;border-radius:999px;background:#1c1c1a;color:#f6f3ec;font:500 14px Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:calc(100% - 32px);text-align:center;line-height:1.35;border-radius:18px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- panel personalizar ---------- */
-.pan{position:fixed;z-index:80;left:50%;bottom:0;width:min(100%,520px);max-height:66dvh;max-height:66vh;display:flex;flex-direction:column;background:#faf9f6;color:#1c1c1a;font:15px/1.45 Inter,system-ui,sans-serif;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -10px rgba(0,0,0,.45);transform:translate(-50%,105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
+.pan{position:fixed;z-index:80;left:50%;bottom:0;width:min(100%,520px);max-height:56vh;max-height:56dvh;display:flex;flex-direction:column;background:#faf9f6;color:#1c1c1a;font:15px/1.45 Inter,system-ui,sans-serif;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -10px rgba(0,0,0,.45);transform:translate(-50%,105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
 .pan.on{transform:translate(-50%,0);visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s}
-@media(min-width:1000px){.pan{left:auto;right:0;top:0;bottom:0;width:400px;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-20px 0 60px -20px rgba(0,0,0,.5)}.pan.on{transform:none}body.pside .lay{padding-right:400px}}
+.pan.on.peek{transform:translate(-50%,calc(100% - 116px - env(safe-area-inset-bottom)))}
+@media(min-width:1000px){.pan{left:auto;right:0;top:0;bottom:0;width:400px;max-height:none;border-radius:0;transform:translateX(102%);box-shadow:-20px 0 60px -20px rgba(0,0,0,.5)}.pan.on{transform:none}body.pside .lay{padding-right:400px}.pan.on.peek{transform:none}.grab{display:none!important}.ph-h{cursor:default}}
 @media (prefers-reduced-motion:reduce){.pan,.lay{transition:none!important}}
 .pan :focus-visible{outline:2px solid #1c1c1a;outline-offset:2px}
-.ph-h{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 4px 20px}
+.pan h2:focus{outline:none}
+.ph-h{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 8px 4px 20px;cursor:pointer}
+.grab{position:absolute;left:50%;top:0;transform:translateX(-50%);width:72px;height:18px;display:grid;place-items:center;border-radius:0 0 10px 10px}
+.grab::before{content:"";width:38px;height:4px;border-radius:4px;background:#cfcabf}
+.pan.peek .grab::before{background:#8a867d}
 .ph-h h2{margin:0;font:600 17px Inter,sans-serif}
 .ph-h small{display:block;font-size:12.5px;color:#6a675f;font-weight:400}
-.ph-h button{width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#444}
-.ph-h button:hover{background:#eeebe4}
-.tabs{display:flex;gap:4px;padding:6px 14px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #e6e2d9;flex:none}
+#closePan{width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#444}
+#closePan:hover{background:#eeebe4}
+.tabs{display:flex;gap:4px;padding:6px 14px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #e6e2d9;flex:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.tabs::after{content:"";flex:none;width:36px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:44px;padding:0 12px;font:500 13.5px Inter,sans-serif;color:#6a675f;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:#1c1c1a;border-bottom-color:#1c1c1a}
@@ -476,6 +498,7 @@ fieldset.pr{margin:0;min-width:0}
 .up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .up:focus-within{outline:2px solid #1c1c1a;outline-offset:2px}
 .pnote{font-size:13px;color:#6a675f;margin:4px 0 14px}
+.pcode{display:block;margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#efece5;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#3b3934;overflow-wrap:anywhere}
 .linkish{min-height:44px;padding:0 4px;font:600 13.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;color:#1c1c1a}
 @media(max-width:999px){body.pside .dock{opacity:0;pointer-events:none}}
 </style>
@@ -521,7 +544,7 @@ fieldset.pr{margin:0;min-width:0}
 </div>
 
 <section class="pan" id="pan" role="dialog" aria-modal="false" aria-labelledby="panT">
-  <div class="ph-h"><div><h2 id="panT">Personalizar</h2><small>Los cambios se ven en vivo en la invitación</small></div><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
+  <div class="ph-h" id="panH"><button type="button" class="grab" id="panPeek" aria-controls="pbody" aria-expanded="true" aria-label="Achicar el panel para ver la invitación"></button><div><h2 id="panT" tabindex="-1">Personalizar</h2><small>Los cambios se ven en vivo en la invitación</small></div><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pb" id="pbody"></div>
   <div class="pf"><small id="saveNote">Tus cambios se guardan en este navegador.</small><div class="pfb"><button type="button" class="pbtn dark" id="copyLink">Copiar link de mi invitación</button><button type="button" class="pbtn" id="reset">Volver al ejemplo</button></div></div>
@@ -580,7 +603,7 @@ const EV={
   padr:[{rol:'Testigo',nombre:'Carolina Díaz'},{rol:'Testigo',nombre:'Federico Ruiz'}],
   dress:'Elegante sport',dressNota:'Colores de estancia y tierra. Te pedimos dejar el blanco para la pareja.',sug:['#5C6B4E','#C8B08A','#9C5B3F','#2E3A4F'],sugN:['Oliva','Arena','Teja','Azul noche'],evitar:['#FFFFFF'],evitarN:['Blanco'],
   regalo:'Lo más importante es que estés. Si además querés hacernos un regalo, nos ayuda mucho para la luna de miel.',alias:'LUCIA.MARTIN.BODA',cbu:'0000003100012345678901',titular:'Lucía Fernández',cuenta:'Caja de ahorro en pesos',
-  tag:'#LuYMartiSeCasan',galT:'Un poco de nosotros',bookH:'Dejanos unas palabras',progH:'Cómo va a ser la noche',padrH:'Nuestros testigos',wa:'',tema:'',
+  tag:'#LuYMartiSeCasan',galT:'Un poco de nosotros',bookH:'Dejanos unas palabras',progH:'Cómo va a\u00a0ser la noche',padrH:'Nuestros testigos',wa:'',endpoint:'',tema:'',
   firmas:[{m:'¡Por fin! Los queremos muchísimo y ya estamos contando los días.',a:'Tía Marta'},{m:'Que sea la fiesta del año. Yo llevo las zapatillas para el final.',a:'Caro'},{m:'Gracias por hacernos parte. Allá vamos a estar desde temprano.',a:'Familia Ruiz'}],
   sec:{...BASE_SEC}},
  cumple:{n1:'Valen',edad:'30',kicker:'Te invito a mi cumple',frase:'Treinta merecen una noche a la altura: comida rica, buena música y la gente que quiero cerca.',firma:'Valen',
@@ -590,7 +613,7 @@ const EV={
   padr:[{rol:'Anfitriona',nombre:'Mica'},{rol:'Anfitrión',nombre:'Tomi'}],
   dress:'Black & gold',dressNota:'Negro, dorado o algo que brille. Zapatillas permitidas.',sug:['#111111','#E8C07A','#6B6B6B','#B9925A'],sugN:['Negro','Champagne','Gris humo','Bronce'],evitar:[],evitarN:[],
   regalo:'Tu presencia es el mejor regalo. Si igual querés sumar, estoy juntando para un viaje a Japón.',alias:'VALEN.CUMPLE.30',cbu:'0000003100098765432109',titular:'Valentina Sosa',cuenta:'Caja de ahorro en pesos',
-  tag:'#Valen30',galT:'Treinta años en fotos',bookH:'Dejame unas palabras',progH:'Cómo va a ser la noche',padrH:'Organizan',wa:'',tema:'',
+  tag:'#Valen30',galT:'Treinta años en fotos',bookH:'Dejame unas palabras',progH:'Cómo va a\u00a0ser la noche',padrH:'Organizan',wa:'',endpoint:'',tema:'',
   firmas:[{m:'Treinta y más linda que nunca. Ahí estaremos.',a:'Las del colegio'},{m:'Ya reservé el sábado. Llevo el parlante por las dudas.',a:'Fede'},{m:'Feliz cumple adelantado, amiga. Te quiero.',a:'Sol'}],
   sec:{...BASE_SEC}},
  quince:{n1:'Sofía',kicker:'Mis quince',frase:'Hay noches que se esperan toda la vida. Esta es una, y quiero que estés conmigo.',firma:'Sofi',
@@ -600,7 +623,7 @@ const EV={
   padr:[{rol:'Madrina',nombre:'Paula Romero'},{rol:'Padrino',nombre:'Andrés Gil'}],
   dress:'Formal',dressNota:'El rosa queda reservado para la quinceañera.',sug:['#1F2A44','#0E2A22','#D4B26A','#2B2B2B'],sugN:['Azul noche','Esmeralda','Dorado','Grafito'],evitar:['#E7B9C4'],evitarN:['Rosa'],
   regalo:'Si querés hacerme un regalo, me ayuda mucho para mi viaje de quince.',alias:'SOFI.MIS.XV',cbu:'0000003100055554444333',titular:'Laura Romero',cuenta:'Caja de ahorro en pesos',
-  tag:'#LosXVdeSofi',galT:'Quince años de historia',bookH:'Dejame unas palabras',progH:'Cómo va a ser la noche',padrH:'Mis padrinos',wa:'',tema:'',
+  tag:'#LosXVdeSofi',galT:'Quince años de historia',bookH:'Dejame unas palabras',progH:'Cómo va a\u00a0ser la noche',padrH:'Mis padrinos',wa:'',endpoint:'',tema:'',
   firmas:[{m:'¡Sofi! Ya tenemos el vestido y la coreo lista.',a:'Tus amigas'},{m:'Estamos orgullosos de vos. Va a ser una noche hermosa.',a:'Abuela Nelly'},{m:'Contá con nosotros para el vals.',a:'Tío Gustavo'}],
   sec:{...BASE_SEC}},
  bautismo:{n1:'Bautista',kicker:'Mi bautismo',frase:'Con mucha alegría queremos que nos acompañes en un día muy especial para nuestra familia.',firma:'Paula y Diego',
@@ -610,7 +633,7 @@ const EV={
   padr:[{rol:'Madrina',nombre:'Florencia Gómez'},{rol:'Padrino',nombre:'Tomás Ruiz'}],
   dress:'Informal',dressNota:'Vení cómodo: el almuerzo es en el jardín.',sug:['#DCE7F1','#F2E3D5','#E4ECDF','#C9D6E3'],sugN:['Celeste','Durazno','Salvia','Azul niebla'],evitar:[],evitarN:[],
   regalo:'Tu presencia es el mejor regalo. Si querés dejarle algo a Bauti, acá están los datos.',alias:'BAUTI.BAUTISMO',cbu:'0000003100011112222333',titular:'Paula Méndez',cuenta:'Caja de ahorro en pesos',
-  tag:'#BautismoDeBauti',galT:'Sus primeros meses',bookH:'Unas palabras para Bauti',progH:'Cómo va a ser el día',padrH:'Sus padrinos',wa:'',tema:'',
+  tag:'#BautismoDeBauti',galT:'Sus primeros meses',bookH:'Unas palabras para Bauti',progH:'Cómo va a\u00a0ser el día',padrH:'Sus padrinos',wa:'',endpoint:'',tema:'',
   firmas:[{m:'Bienvenido a la familia de la fe, Bauti. Te queremos mucho.',a:'Abu Clara'},{m:'Qué alegría acompañarlos. Ahí estaremos.',a:'Los Fernández'},{m:'Gracias por elegirnos como padrinos.',a:'Flor y Tomi'}],
   sec:{...BASE_SEC,padr:1,song:0,tag:0}}
 };
@@ -625,11 +648,13 @@ let store=null;try{store=window.localStorage;store.setItem('_t','1');store.remov
 const saved=(()=>{try{return JSON.parse(store?.getItem('invitacion-v3')||'null')}catch(e){return null}})();
 if(saved?.est)Object.assign(est,saved.est);
 const mem={};
+const book=(saved?.book&&typeof saved.book==='object')?saved.book:{};
+function persistBook(){if(!store)return;try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.book=book;store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}}
 function getData(t){if(mem[t])return mem[t];const s=saved?.data?.[t];const b=deep(EV[t]);if(!s)return b;const o={...b,...s};o.sec={...b.sec,...(s.sec||{})};return o}
 let saveT;
 function persist(){mem[tipo]=d;if(!store){$('saveNote').textContent='Tus cambios se ven mientras tengas abierta esta página.';return}clearTimeout(saveT);saveT=setTimeout(()=>{try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.data=Object.assign(all.data||{},mem);all.est=est;all.tipo=tipo;store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}},250)}
 const qs=new URLSearchParams(location.search);
-const invQ=qs.get('inv'),nQ=+qs.get('n')||0;
+const invQ=qs.get('inv'),nQ=+qs.get('n')||0,mQ=qs.get('m');
 
 /* link con los datos (sin fotos ni música) */
 const b64e=str=>{const by=new TextEncoder().encode(str);let b='';by.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -644,8 +669,9 @@ function clean(t,o){const B=deep(EV[t]),r={};
 function shareLink(){return location.href.split('#')[0]+'#d='+b64e(JSON.stringify({t:tipo,e:est[tipo],d}))}
 let linkT=null;
 if(location.hash.startsWith('#d=')){try{const o=JSON.parse(b64d(location.hash.slice(3)));if(EV[o.t]){mem[o.t]=clean(o.t,o.d);const e=+o.e;if(STY[o.t][e])est[o.t]=e;linkT=o.t}}catch(e){}}
-function load(t){tipo=t;d=getData(t);if(invQ){d.grupo=invQ;if(nQ)d.cupo=nQ;d.miembros=''}resetRsvp()}
-function resetRsvp(){const m=String(d.miembros||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,Math.max(1,+d.cupo||1));st={people:(m.length?m:['']).map(n=>({n,go:null,menu:[],otro:'',fixed:!!n})),song:'',msg:'',done:false,no:false,err:'',book:[]}}
+function load(t){tipo=t;d=getData(t);if(invQ){d.grupo=String(invQ).slice(0,60);if(nQ)d.cupo=Math.max(1,Math.min(20,nQ));d.miembros=mQ?String(mQ).split(',').map(x=>x.trim().slice(0,60)).filter(Boolean).join(', '):''}resetRsvp()}
+function resetRsvp(){const m=String(d.miembros||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,Math.max(1,+d.cupo||1));st={people:(m.length?m:['']).map(n=>({n,go:null,menu:[],otro:'',fixed:!!n})),song:'',msg:'',done:false,no:false,err:'',via:''}}
+function groupLink(){const p=new URLSearchParams();if(d.grupo)p.set('inv',d.grupo);p.set('n',String(cupo()));const m=String(d.miembros||'').split(',').map(x=>x.trim()).filter(Boolean);if(m.length)p.set('m',m.join(','));return location.href.split(/[?#]/)[0]+'?'+p.toString()+'#d='+b64e(JSON.stringify({t:tipo,e:est[tipo],d}))}
 
 /* ---------- utilidades de texto ---------- */
 const nm=()=>tipo==='casamiento'?[d.n1,d.n2].filter(s=>String(s||'').trim()):[d.n1];
@@ -661,10 +687,10 @@ const mapsURL=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 const wazeURL=l=>'https://waze.com/ul?q='+encodeURIComponent(l.dir||l.nombre)+'&navigate=yes';
 const calStamp=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
 function gcal(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(evCal())+'&dates='+calStamp(f)+'/'+calStamp(e)+'&ctz=America/Argentina/Buenos_Aires&location='+encodeURIComponent([l.nombre,l.dir].filter(Boolean).join(', '))+'&details='+encodeURIComponent('Te esperamos.')}
-function outlook(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();const iso=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}T${pad(x.getHours())}:${pad(x.getMinutes())}:00`;return 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+encodeURIComponent(evCal())+'&startdt='+iso(f)+'&enddt='+iso(e)+'&location='+encodeURIComponent([l.nombre,l.dir].filter(Boolean).join(', '))}
-let framed=true;try{framed=window.top!==window.self}catch(e){framed=true}
-function ics(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','BEGIN:VEVENT','UID:'+Date.now()+'@invitacion','DTSTAMP:'+calStamp(new Date()),'DTSTART:'+calStamp(f),'DTEND:'+calStamp(e),'SUMMARY:'+evCal(),'LOCATION:'+[l.nombre,l.dir].filter(Boolean).join(', ').replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='invitacion.ics';document.body.append(a);a.click();a.remove()}
-const cbuFmt=s=>String(s||'').replace(/\s+/g,'').replace(/(.{4})/g,'$1 ').trim();
+const icsEsc=x=>String(x||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n');
+function icsText(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+calStamp(f)+'-'+tipo+'@invitacion','DTSTAMP:'+calStamp(new Date()),'DTSTART:'+calStamp(f),'DTEND:'+calStamp(e),'SUMMARY:'+icsEsc(evCal()),'LOCATION:'+icsEsc([l.nombre,l.dir].filter(Boolean).join(', ')),'DESCRIPTION:'+icsEsc('Te esperamos.'),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+const icsURL=()=>'data:text/calendar;charset=utf-8,'+encodeURIComponent(icsText());
+const cbuFmt=s=>{const x=String(s||'').replace(/\D/g,'');return x.length===22?x.slice(0,8)+' '+x.slice(8):x.replace(/(.{4})/g,'$1 ').trim()};
 const lim=()=>{if(!d.limite)return '';const f=parse(d.limite+'T12:00');return `${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}`};
 
 /* ---------- tema ---------- */
@@ -674,7 +700,7 @@ function applyTheme(){
  const v={paper:s.paper,paper2:s.paper2,ink:s.ink,soft:s.soft,acc:s.acc,accInk:s.accInk,seal:s.seal,h1:s.h1,h2:s.h2,hink:s.hink,band:s.band,bink:s.bink,bacc:s.bacc,
   line:`color-mix(in srgb,${s.ink} 17%,transparent)`,card:s.dark?`color-mix(in srgb,${s.paper} 88%,#fff)`:`color-mix(in srgb,${s.paper} 45%,#fff)`,cardS:s.dark?`color-mix(in srgb,${s.paper2} 90%,#fff)`:'#fffdf9',sealInk:isLight(s.seal)?'rgba(45,34,22,.78)':'#f6efe4',sealSh:isLight(s.seal)?'0 1px 0 rgba(255,255,255,.4)':'0 1px 0 rgba(0,0,0,.35)',
   field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',pp:s.dark?s.paper2:'#fff',envc:s.dark?s.paper2:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?s.paper:'#fffdf9',
-  err:s.dark?'#FFB4A8':'#A3362A',gr:s.dark?'var(--gl)':'var(--gd)',grb:(s.dark?(isLight(s.band)?'var(--gd)':'var(--gl)'):'var(--gl)'),hg:isLight(s.h1)?'var(--gd)':'var(--gl)',vig:isLight(s.h1)?'rgba(40,50,60,.16)':'rgba(0,0,0,.5)',
+  err:s.dark?'#FFB4A8':'#A3362A',t2:t2Tone(s),gr:s.dark?'var(--gl)':'var(--gd)',grb:(s.dark?(isLight(s.band)?'var(--gd)':'var(--gl)'):'var(--gl)'),hg:isLight(s.h1)?'var(--gd)':'var(--gl)',vig:isLight(s.h1)?'rgba(40,50,60,.16)':'rgba(0,0,0,.5)',
   fd:F.fd,fs:F.fs,fb:F.fb,h2W:F.h2W,h2S:F.h2S,h2L:F.h2L,h2T:F.h2T,nameW:F.nameW,nameS:F.nameS,nameT:F.nameT,nameL:F.nameL,r:F.r,rf:F.rf,rc:F.rc};
  for(const k in v){ph.style.setProperty('--'+k,v[k]);if(['h1','h2','acc'].includes(k))r.setProperty('--'+k,v[k])}
  if(isLight(s.band)&&!s.dark)ph.style.setProperty('--grb','var(--gd)');
@@ -682,11 +708,16 @@ function applyTheme(){
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',s.h1);
  $('sideT').textContent=`${LABEL[tipo]} · estilo ${s.n}`;
 }
+const hx3=h=>{h=String(h).replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const hmix=(a,b,p)=>{a=hx3(a);b=hx3(b);return '#'+a.map((v,i)=>Math.round(v*p+b[i]*(1-p)).toString(16).padStart(2,'0')).join('')};
+const lum=h=>{const c=hx3(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function t2Tone(s){for(const p of [.86,.88,.9,.92]){const c=hmix(s.paper2,s.ink,p);if(cr(s.soft,c)>=4.6&&cr(s.accInk,c)>=3.1&&cr(s.ink,c)>=7)return c}return hmix(s.paper2,s.ink,.94)}
 function isLight(hex){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);const r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150}
 
 /* ---------- render ---------- */
-const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5h3l1.6-2.2h7.8l1.6 2.2h3v10h-17z"/><circle cx="12" cy="13.2" r="3.4"/><circle cx="17.6" cy="10.6" r=".35" fill="currentColor"/></svg>';
-const slot=(key,cls)=>{const u=photos[key];return `<div class="ph ${cls||''}${u||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:`<div class="e" aria-hidden="true">${CAM}<small>Tu foto acá</small></div>`}</div>`};
+const emptyPh=cap=>`<div class="e" aria-hidden="true"><span class="pm">${monoHTML()}</span><small>${cap}</small></div>`;
+const slot=(key,cls)=>{const u=photos[key];return `<div class="ph ${cls||''}${u||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:emptyPh('Tu foto acá')}</div>`};
 const sh=(k,h)=>`<div class="sh rv"><div class="orn" aria-hidden="true"><i></i></div><span class="k">${esc(k)}</span>${h?`<h2>${esc(h)}</h2>`:''}</div>`;
 
 function heroHTML(){
@@ -697,7 +728,7 @@ function heroHTML(){
   bg+=u?'':`<div class="wm" aria-hidden="true">${monoHTML()}</div>`;bg+='<div class="hfr"></div>';
   const ns=nm();
   inner=`<p class="kick">${esc(d.kicker)}</p>
-  <h1 class="names fit">${ns.map((n,i)=>(i?'<span class="amp" aria-hidden="true">&amp;</span><span class="vh">y</span>':'')+`<span>${esc(n)}</span>`).join('')}</h1>
+  <h1 class="names fit">${ns.map((n,i)=>(i?'<span class="amp" aria-hidden="true"></span><span class="vh"> y </span>':'')+`<span>${esc(n)}</span>`).join('')}</h1>
   <div class="dblock" aria-label="${esc(cap(fLarga(f)))}"><span>${DIA[f.getDay()]}</span><b>${f.getDate()}</b><span>${MES[f.getMonth()]}</span></div>
   <p class="dsub">${f.getFullYear()} · ${hora(f)} h</p>
   <p class="hplace">${esc(l.nombre)}${l.dir?' · '+esc(l.dir.split(',').pop().trim()):''}</p>`;
@@ -731,11 +762,11 @@ function render(fromPanel){
  $('seal').textContent=sealTxt();$('lmono').innerHTML=monoHTML();
  // secciones
  if(S.intro)out.push(['intro',`<section class="s" id="s-intro"><div class="rv"><span class="mono" aria-hidden="true">${monoHTML()}</span><p class="quote">“${esc(d.frase)}”</p><span class="sign">— ${esc(d.firma)}</span></div><div class="rv">${slot('intro','pp')}</div></section>`]);
- if(S.count)out.push(['count',`<section class="s" id="s-count">${sh('Falta poco','')}<div class="rv" id="cdw"></div><p class="when rv">${esc(fLarga(f))} · ${hora(f)} h</p><div class="row rv"><a class="btn solid sm" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a><a class="btn line sm" href="${esc(outlook())}" target="_blank" rel="noopener">Outlook</a>${framed?'':'<button type="button" class="btn line sm" id="icsB">Apple (.ics)</button>'}</div></section>`]);
+ if(S.count)out.push(['count',`<section class="s" id="s-count">${sh('Falta poco','')}<div class="rv" id="cdw"></div><p class="when rv">${esc(fLarga(f))} · ${hora(f)} h</p><div class="row rv"><a class="btn solid sm" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a><a class="btn line sm" href="${esc(icsURL())}" download="invitacion.ics">iPhone / Outlook (.ics)</a></div></section>`]);
  if(S.place)out.push(['place',`<section class="s" id="s-place">${sh('Cuándo y dónde',d.lug.length>1?'Dos momentos, un mismo día':'Te espero acá')}<div class="cards">${d.lug.map(l=>`<article class="card rv"><span class="k">${esc(l.tipo)}</span><h3>${esc(l.nombre)}</h3><div class="hr">${esc(l.hora)} h</div><p>${esc(l.dir)}</p><a class="map" href="${esc(mapsURL(l))}" target="_blank" rel="noopener" aria-label="Ver ${esc(l.nombre)} en Google Maps"><i class="mg"></i><i class="pin"><b>${tipo==='casamiento'?monoHTML():esc(ini()[0]||'')}</b></i></a><div class="row"><a class="btn solid sm" href="${esc(mapsURL(l))}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line sm" href="${esc(wazeURL(l))}" target="_blank" rel="noopener">Waze</a></div></article>`).join('')}</div></section>`]);
  if(S.prog)out.push(['prog',`<section class="s" id="s-prog">${sh('Programa',d.progH)}<ol class="prog">${d.prog.map(p=>`<li class="rv"><time>${esc(p.h)}</time><div><b>${esc(p.t)}</b><small>${esc(p.x)}</small></div></li>`).join('')}</ol></section>`]);
  if(S.padr)out.push(['padr',`<section class="s" id="s-padr">${sh(tipo==='casamiento'?'Testigos':'Padrinos',d.padrH)}<div class="duo rv">${d.padr.map(p=>`<div><span class="k">${esc(p.rol)}</span><b>${esc(p.nombre)}</b></div>`).join('')}</div></section>`]);
- if(S.gal)out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${[1,2,3,4].some(i=>photos['g'+i])?'':' is-empty'}">${[1,2,3,4].map(i=>slot('g'+i,'')).join('')}</div>${tipo==='cumple'?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`]);
+ if(S.gal){const any=[1,2,3,4].some(i=>photos['g'+i]);out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${any?'':' is-empty'}">${any?[1,2,3,4].map(i=>slot('g'+i,'')).join(''):`<div class="ph" data-slot="g1">${emptyPh('Tu galería · hasta 4 fotos')}</div>`}</div>${tipo==='cumple'?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`])}
  if(S.dress)out.push(['dress',`<section class="s" id="s-dress">${sh('Vestimenta',d.dress)}<p class="rv">${esc(d.dressNota)}</p>${d.sug.length?`<div class="rv"><div class="swl">Colores sugeridos</div><ul class="sw">${d.sug.map((c,i)=>`<li><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.sugN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}${d.evitar.length?`<div class="rv"><div class="swl">Mejor evitar</div><ul class="sw">${d.evitar.map((c,i)=>`<li class="avoid"><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.evitarN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}</section>`]);
  if(S.gift)out.push(['gift',`<section class="s" id="s-gift">${sh('Regalos','Un regalo, si querés')}<p class="rv">${esc(d.regalo)}</p><div class="cheque rv"><dl><div><dt>Alias</dt><dd class="mono-t">${esc(d.alias)}</dd></div><div><dt>CBU</dt><dd class="mono-t">${esc(cbuFmt(d.cbu))}</dd></div><div><dt>Titular</dt><dd>${esc(d.titular)}</dd></div><div><dt>Cuenta</dt><dd>${esc(d.cuenta)}</dd></div></dl><div class="row"><button type="button" class="btn solid sm" data-copy="alias">Copiar alias</button><button type="button" class="btn line sm" data-copy="cbu">Copiar CBU</button></div></div></section>`]);
  if(S.tag)out.push(['tag',`<section class="s" id="s-tag">${sh('Compartí tus fotos','')}<strong class="htag rv">${esc(d.tag)}</strong><p class="rv">Subilas con este hashtag y armamos el álbum entre todos.</p><div class="row rv" style="margin-top:22px"><button type="button" class="btn line sm" data-copy="tag">Copiar hashtag</button></div></section>`]);
@@ -751,10 +782,10 @@ function render(fromPanel){
  $('nav').innerHTML=N.map(([k,l])=>`<a href="#s-${k}" data-k="${k}">${l}</a>`).join('');$('nav').hidden=!N.length;
  $('ctab').hidden=!S.rsvp;
  renderBook();renderRsvp();tick(true);
- const ib=$('icsB');if(ib)ib.onclick=ics;
  if(fromPanel||!opened)document.querySelectorAll('.rv').forEach(x=>x.classList.add('is-in'));
  observe();fitAll();watchDock();navActive();
  if(document.fonts)document.fonts.ready.then(fitAll);
+ document.title=evCal()+' · Invitación';
 }
 
 /* nombres que nunca desbordan */
@@ -789,11 +820,13 @@ function watchDock(){dockObs?.disconnect();vis.rsvp=false;vis.foot=false;if(!('I
  dockObs.observe($('top'));dockObs.observe($('foot'));const r=$('s-rsvp');if(r)dockObs.observe(r);updDock()}
 /* zona RSVP y pie: nada fijo encima de los botones */
 function updDock(){const k=$('dock'),zone=vis.rsvp||vis.foot;k.classList.toggle('zone',zone);k.classList.toggle('cta',!!d.sec.rsvp&&opened&&!vis.top&&!zone);k.classList.toggle('compact',!vis.top&&!audioURL);if(vis.top)k.classList.remove('hide')}
-/* se esconde al bajar, vuelve al subir o al frenar */
-let lastY=0,stopT,navRaf=0;
+/* se esconde al bajar y vuelve solo al subir; una única vez se asoma 2,5 s para que se sepa que existe */
+let lastY=0,stopT,peekT,peeked=false,upAt=0,navRaf=0;
+function peekDock(){const k=$('dock');if(peeked||vis.top||!opened||!k.classList.contains('hide'))return;peeked=true;const t0=Date.now();k.classList.remove('hide');
+ peekT=setTimeout(()=>{if(upAt<t0&&!vis.top)k.classList.add('hide')},2500)}
 $('sc').addEventListener('scroll',()=>{const y=$('sc').scrollTop,k=$('dock');
- if(y>lastY+6&&!vis.top)k.classList.add('hide');else if(y<lastY-6)k.classList.remove('hide');
- lastY=y;clearTimeout(stopT);stopT=setTimeout(()=>k.classList.remove('hide'),700);
+ if(y>lastY+6&&!vis.top)k.classList.add('hide');else if(y<lastY-6){k.classList.remove('hide');upAt=Date.now()}
+ lastY=y;clearTimeout(stopT);if(!peeked)stopT=setTimeout(peekDock,450);
  if(!navRaf)navRaf=requestAnimationFrame(()=>{navRaf=0;navActive()})},{passive:true});
 /* nav activa */
 function navActive(){const sc=$('sc'),line=sc.getBoundingClientRect().top+sc.clientHeight*.38;let id='';
@@ -801,32 +834,54 @@ function navActive(){const sc=$('sc'),line=sc.getBoundingClientRect().top+sc.cli
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.k===id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
 
 /* libro */
-function renderBook(){const b=$('book');if(!b)return;b.innerHTML=[...st.book,...d.firmas].map(x=>`<figure class="note rv is-in"><q>${esc(x.m)}</q><cite>${esc(x.a)}</cite></figure>`).join('');
- $('bookF').onsubmit=e=>{e.preventDefault();const m=$('bkM').value.trim(),a=$('bkA').value.trim();if(!m||!a){$('bkE').textContent=!m?'Escribí un mensaje antes de firmar.':'Contanos quién firma.';(!m?$('bkM'):$('bkA')).focus();return}$('bkE').textContent='';st.book.unshift({m,a});$('bkM').value='';$('bkA').value='';renderBook();toast('¡Gracias! Tu mensaje quedó en el libro')}}
+function renderBook(){const b=$('book');if(!b)return;const mine=Array.isArray(book[tipo])?book[tipo]:[];b.innerHTML=[...mine,...d.firmas].map(x=>`<figure class="note rv is-in"><q>${esc(x.m)}</q><cite>${esc(x.a)}</cite></figure>`).join('');
+ $('bookF').onsubmit=async e=>{e.preventDefault();const m=$('bkM').value.trim(),a=$('bkA').value.trim();if(!m||!a){$('bkE').textContent=!m?'Escribí un mensaje antes de firmar.':'Contanos quién firma.';(!m?$('bkM'):$('bkA')).focus();return}$('bkE').textContent='';
+  const btn=$('bookF').querySelector('[type=submit]'),live=epOK();
+  if(live){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Enviando…';
+   try{await post({tipo:'firma',evento:evCal(),nombre:a,mensaje:m,enviado:new Date().toISOString()})}catch(err){btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent='Firmar el libro';$('bkE').textContent='No pudimos enviar tu mensaje. Revisá tu conexión y probá de nuevo.';return}}
+  (book[tipo]=Array.isArray(book[tipo])?book[tipo]:[]).unshift({m,a});book[tipo]=book[tipo].slice(0,20);persistBook();$('bkM').value='';$('bkA').value='';renderBook();
+  toast(live?'¡Gracias! Los anfitriones van a ver tu mensaje':'¡Gracias! Demo: en tu invitación el mensaje les llega a los anfitriones')}}
 
 /* ---------- RSVP ---------- */
 const cupo=()=>Math.max(1,Math.min(20,+d.cupo||1));
+/* adónde llegan las respuestas */
+const epOK=()=>/^https:\/\/[^\s"'<>]+$/i.test(String(d.endpoint||'').trim());
+const waNum=()=>{let x=String(d.wa||'').replace(/\D/g,'');if(x.length<8)return '';if(x.startsWith('54'))return x;x=x.replace(/^0/,'');return '549'+x};
+const waURL=()=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(waText());
+async function post(obj){const u=String(d.endpoint).trim(),fs=/(^|\.)formspree\.io$/i.test(new URL(u).hostname);const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+ try{const r=await fetch(u,fs?{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(obj),signal:ac.signal}:{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),signal:ac.signal});if(fs&&!r.ok)throw new Error('HTTP '+r.status)}finally{clearTimeout(t)}}
+function payload(){return {tipo:'confirmacion',evento:evCal(),grupo:d.grupo||'',lugares:cupo(),van:st.people.filter(p=>p.go).length,personas:st.people.map(p=>({nombre:p.n.trim(),va:p.go===true,menu:p.go?p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', '):''})),cancion:st.song||'',mensaje:st.msg||'',enviado:new Date().toISOString()}}
+let sending=false;
+async function sendRsvp(){if(sending)return;
+ if(epOK()){sending=true;const bs=[$('rf')?.querySelector('.send'),$('noYes')].filter(Boolean);bs.forEach(b=>{b.disabled=true;b.setAttribute('aria-busy','true');b.dataset.t=b.textContent;b.textContent='Enviando…'});$('rErr').textContent='';
+  try{await post(payload());st.via='ep';st.done=true;st.no=false;st.err='';renderRsvp();focusDone()}
+  catch(e){st.no=false;st.err='No pudimos enviar tu respuesta. Revisá tu conexión y probá de nuevo'+(waNum()?', o tocá «Avisar por WhatsApp».':'.');rerender('#rErr');$('rErr')?.scrollIntoView({block:'center'})}
+  finally{sending=false}
+  return}
+ if(waNum()){try{window.open(waURL(),'_blank','noopener')}catch(e){}st.via='wa'}else st.via='demo';
+ st.done=true;st.no=false;st.err='';renderRsvp();focusDone()}
 function renderRsvp(){
  const w=$('rsvp');if(!w)return;
  if(st.done)return w.innerHTML=doneHTML(),bindDone();
- const P=st.people,yes=P.filter(p=>p.go===true).length,single=!d.grupo;
+ const P=st.people,yes=P.filter(p=>p.go===true).length,single=!d.grupo,anyFixed=P.some(p=>p.fixed),me=i=>i===0&&(single||!anyFixed),left=cupo()-P.length,picked=P.some(p=>p.go!==null),viaWa=!epOK()&&!!waNum();
  w.innerHTML=`<div class="grp rv is-in">${single?`<b>¿Cómo te llamás?</b><span>${lim()?'Confirmá hasta el '+esc(lim()):'Contanos quién viene'}</span>`:`<b>${esc(d.grupo)}</b><span>${cupo()} ${cupo()===1?'lugar reservado':'lugares reservados'}</span>${lim()?'<span>Confirmá hasta el '+esc(lim())+'</span>':''}`}</div>
- <form id="rf" novalidate><div class="people">${P.map((p,i)=>`<fieldset class="pr" data-i="${i}"><legend class="vh">Invitado ${i+1}</legend><header><label class="fl" for="pn${i}">${single&&i===0?'Tu nombre':'Invitado '+(i+1)}</label>${!p.fixed&&P.length>1?`<button type="button" class="rm-p" data-rm="${i}" aria-label="Quitar invitado ${i+1}">×</button>`:''}</header>
+ <form id="rf" novalidate><div class="people">${P.map((p,i)=>`<fieldset class="pr" data-i="${i}"><legend class="vh">Invitado ${i+1}</legend><header><label class="fl" for="pn${i}">${me(i)?'Tu nombre':'Invitado '+(i+1)}</label>${!p.fixed&&P.length>1?`<button type="button" class="rm-p" data-rm="${i}" aria-label="Quitar invitado ${i+1}">×</button>`:''}</header>
  <input class="fld" id="pn${i}" data-n="${i}" value="${esc(p.n)}" placeholder="Nombre y apellido" autocomplete="off" maxlength="60">
- <div class="seg" role="group" aria-label="¿${esc(p.n||'Esta persona')} viene?"><button type="button" data-go="${i}" data-v="1" aria-pressed="${p.go===true}">${single&&i===0?'Voy':'Va'}</button><button type="button" class="no" data-go="${i}" data-v="0" aria-pressed="${p.go===false}">${single&&i===0?'No voy':'No va'}</button></div>
+ <div class="seg" role="group" aria-label="¿${esc(p.n||'Esta persona')} viene?"><button type="button" data-go="${i}" data-v="1" aria-pressed="${p.go===true}">${me(i)?'Voy':'Va'}</button><button type="button" class="no" data-go="${i}" data-v="0" aria-pressed="${p.go===false}">${me(i)?'No voy':'No va'}</button></div>
  ${p.go===true?`<div class="chips" role="group" aria-label="Menú especial"><span class="fl">Menú especial (opcional)</span>${MENU.map(m=>`<button type="button" class="chip" data-m="${i}" data-v="${m}" aria-pressed="${p.menu.includes(m)}">${m}</button>`).join('')}</div>${p.menu.includes('Otro')?`<input class="fld" style="margin-top:10px" data-o="${i}" value="${esc(p.otro)}" placeholder="Contanos cuál" aria-label="Otra restricción alimentaria" maxlength="60">`:''}`:''}
  <p class="err" id="pe${i}"></p></fieldset>`).join('')}</div>
- <button type="button" class="add" id="addP" ${P.length>=cupo()?'disabled':''}>${P.length>=cupo()?`Completaste ${cupo()===1?'tu lugar':`los ${cupo()} lugares`}`:'+ Sumar a otra persona'}</button>
- <p class="count" aria-live="polite"><b>${yes}</b> de ${cupo()} ${cupo()===1?'lugar confirmado':'lugares confirmados'}</p>
+ <button type="button" class="add" id="addP" ${P.length>=cupo()?'disabled':''}>${P.length>=cupo()?`Completaste ${cupo()===1?'tu lugar':`los ${cupo()} lugares`}`:`+ Sumar a otra persona · ${left===1?'queda 1 lugar':`quedan ${left} lugares`}`}</button>
+ <p class="count" aria-live="polite">${picked?`<b>${yes}</b> de ${cupo()} ${cupo()===1?'lugar confirmado':'lugares confirmados'}`:`Indicá quiénes vienen · ${cupo()} ${cupo()===1?'lugar':'lugares'}`}</p>
  <div class="extra">${d.sec.song?`<div><label class="fl" for="rSong">¿Qué canción no puede faltar?</label><input class="fld" id="rSong" value="${esc(st.song)}" placeholder="Tema y artista (opcional)" maxlength="80"></div>`:''}<div><label class="fl" for="rMsg">Un mensaje para ${esc(nombres())}</label><textarea class="fld" id="rMsg" maxlength="300" placeholder="Opcional">${esc(st.msg)}</textarea></div></div>
  <p class="err" id="rErr" aria-live="assertive" style="text-align:center;margin-bottom:12px!important">${esc(st.err)}</p>
- <button type="submit" class="btn solid send">Confirmar asistencia</button>
- ${st.no?`<div class="confirm-no" id="cno"><p>¿${single?'Avisamos':'Les avisamos'} que no ${single?'vas':'van'} a poder venir?</p><div class="row"><button type="button" class="btn solid sm" id="noYes">Sí, avisar</button><button type="button" class="btn line sm" id="noBack">Volver</button></div></div>`:`<button type="button" class="txt nogo" id="noGo">${single?'No voy a poder ir':'No vamos a poder ir'}</button>`}
+ <button type="submit" class="btn solid send">${viaWa?'Confirmar por WhatsApp':'Confirmar asistencia'}</button>
+ ${st.err&&viaWa===false&&waNum()?`<a class="btn line nogo" href="${esc(waURL())}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`:''}
+ ${st.no?`<div class="confirm-no" id="cno"><p>¿${single?'Avisamos':'Les avisamos'} que no ${single?'vas':'van'} a poder venir?</p><div class="row"><button type="button" class="btn solid sm" id="noYes">${viaWa?'Sí, avisar por WhatsApp':'Sí, avisar'}</button><button type="button" class="btn line sm" id="noBack">Volver</button></div></div>`:`<button type="button" class="txt nogo" id="noGo">${single?'No voy a poder ir':'No vamos a poder ir'}</button>`}
  </form>`;
  bindRsvp();
 }
 function bindRsvp(){
- const w=$('rsvp'),P=st.people,single0=i=>!d.grupo&&i===0;
+ const w=$('rsvp'),P=st.people,single0=i=>i===0&&(!d.grupo||!P.some(p=>p.fixed));
  w.querySelectorAll('[data-n]').forEach(x=>x.oninput=()=>{P[+x.dataset.n].n=x.value;$('pe'+x.dataset.n).textContent=''});
  w.querySelectorAll('[data-o]').forEach(x=>x.oninput=()=>{P[+x.dataset.o].otro=x.value});
  w.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;P[i].go=b.dataset.v==='1';st.err='';rerender('[data-go="'+i+'"][data-v="'+b.dataset.v+'"]')});
@@ -837,28 +892,29 @@ function bindRsvp(){
  $('rMsg').oninput=()=>st.msg=$('rMsg').value;
  const ng=$('noGo');if(ng)ng.onclick=()=>{st.no=true;rerender('#noYes')};
  const nb=$('noBack');if(nb)nb.onclick=()=>{st.no=false;rerender('#noGo')};
- const ny=$('noYes');if(ny)ny.onclick=()=>{if(!P[0].n.trim()&&!d.grupo){st.no=false;rerender('#pn0');$('pe0').textContent='Escribí tu nombre así sabemos quién avisa.';return}P.forEach(p=>p.go=false);st.done=true;st.no=false;renderRsvp();focusDone()};
+ const ny=$('noYes');if(ny)ny.onclick=()=>{if(!P[0].n.trim()&&!d.grupo){st.no=false;rerender('#pn0');$('pe0').textContent='Escribí tu nombre así sabemos quién avisa.';return}P.forEach(p=>p.go=false);sendRsvp()};
  $('rf').onsubmit=e=>{e.preventDefault();let bad=null;P.forEach((p,i)=>{let m='';if(!p.n.trim())m='Escribí el nombre.';else if(p.go===null)m=single0(i)?'Elegí si vas o no.':`Elegí si ${p.n.trim().split(' ')[0]} va o no.`;$('pe'+i).textContent=m;if(m&&!bad)bad=!p.n.trim()?'#pn'+i:'[data-go="'+i+'"]'});
   if(bad){$('rErr').textContent='Revisá los datos marcados para poder confirmar.';w.querySelector(bad)?.focus();return}
-  st.done=true;st.err='';renderRsvp();focusDone()};
+  sendRsvp()};
 }
 function rerender(sel){const y=$('sc').scrollTop;renderRsvp();$('sc').scrollTo({top:y,behavior:'instant'});if(sel)$('rsvp').querySelector(sel)?.focus({preventScroll:true})}
 function focusDone(){const h=$('rsvp').querySelector('h3');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});$('s-rsvp').scrollIntoView({block:'start'})}
 function waText(){const P=st.people,all=P.every(p=>p.go===false);let t=`Hola, ${all?'te escribo para avisar que no vamos a poder ir a':'confirmo asistencia para'} ${evTitle()}.`;
  t+='\n'+P.map(p=>`• ${p.n.trim()||'Invitado'}: ${p.go?'va':'no va'}${p.go&&p.menu.length?' ('+p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', ')+')':''}`).join('\n');
  if(st.song)t+=`\nCanción: ${st.song}`;if(st.msg)t+=`\nMensaje: ${st.msg}`;return t}
-function doneHTML(){const P=st.people,yes=P.filter(p=>p.go),f=fecha(),who=d.grupo||(P[0].n.trim().split(' ')[0]||'');const num=String(d.wa||'').replace(/\D/g,'');
+function doneHTML(){const P=st.people,yes=P.filter(p=>p.go),f=fecha(),who=d.grupo||(P[0].n.trim().split(' ')[0]||'');
  const ok=yes.length>0;
  return `<div class="done"><svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="38" cy="38" r="34"/><path d="M24 39l9 9 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <h3>${ok?`¡Gracias, ${esc(who)}!`:`Gracias por avisar, ${esc(who)}`}</h3>
  <p>${ok?`Te esperamos el ${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}. Va a ser una noche para recordar.`.replace('noche',tipo==='bautismo'?'jornada':'noche'):`Los vamos a extrañar. Gracias por tomarse el momento de responder.`}</p>
  <div class="sum">${P.map(p=>`<div><b>${esc(p.n.trim()||'Invitado')}</b><span>${p.go?'Va'+(p.menu.length?' · '+esc(p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', ')):''):'No va'}</span></div>`).join('')}${st.song?`<div><b>Canción</b><span>${esc(st.song)}</span></div>`:''}</div>
- <div class="row"><a class="btn solid" href="https://wa.me/${num}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">Enviar también por WhatsApp</a>${ok?`<a class="btn line" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a>`:''}<button type="button" class="txt" id="chg" style="justify-content:center">Cambiar mi respuesta</button></div></div>`}
+ ${st.via==='wa'?'<p class="via">Listo: se abrió WhatsApp con tu respuesta. Tocá Enviar para que les llegue.</p>':st.via==='ep'?'<p class="via">Tu respuesta ya les llegó a los anfitriones.</p>':''}
+ <div class="row">${st.via==='wa'?`<a class="btn solid" href="${esc(waURL())}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`:''}${ok?`<a class="btn line" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a>`:''}<button type="button" class="txt" id="chg" style="justify-content:center">Cambiar mi respuesta</button></div>${st.via==='demo'?'<p class="demo-n">Demo: en tu invitación esto le llega a los anfitriones.</p>':''}</div>`}
 function bindDone(){$('chg').onclick=()=>{st.done=false;renderRsvp();$('rsvp').querySelector('.seg button')?.focus({preventScroll:true})}}
 
 /* copiar */
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
-async function copy(txt,label){try{await navigator.clipboard.writeText(txt);toast(label+' copiado ✓')}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?label+' copiado ✓':label+': '+txt)}}
+async function copy(txt,label,okMsg){try{await navigator.clipboard.writeText(txt);toast(okMsg||label+' copiado ✓')}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(okMsg||label+' copiado ✓'):label+': '+txt)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const k=b.dataset.copy;copy(k==='cbu'?String(d.cbu).replace(/\s/g,''):d[k],{alias:'Alias',cbu:'CBU',tag:'Hashtag'}[k])}
  const p=e.target.closest('[data-ev=cumple] .gal .ph');if(p)p.classList.toggle('c')});
 
@@ -889,9 +945,11 @@ function replayEnv(){opened=false;$('sc').inert=true;$('dock').inert=true;const 
 
 /* ---------- panel ---------- */
 let tab='evento',lastFocus=null;
-const TABS=[['evento','Evento'],['estilo','Estilo'],['textos','Textos'],['fecha','Fecha y lugar'],['fotos','Fotos y música'],['secs','Secciones']];
-function openPan(){lastFocus=document.activeElement;$('pan').classList.add('on');document.body.classList.add('pside');$('openPan').setAttribute('aria-expanded','true');renderPan();setTimeout(()=>$('tabs').querySelector('[aria-selected=true]')?.focus(),60)}
-function closePan(){if(!$('pan').classList.contains('on'))return;$('pan').classList.remove('on');document.body.classList.remove('pside');$('openPan').setAttribute('aria-expanded','false');(lastFocus&&document.contains(lastFocus)?lastFocus:$('openPan')).focus({preventScroll:true})}
+const TABS=[['evento','Evento'],['estilo','Estilo'],['textos','Textos'],['fecha','Fecha'],['fotos','Fotos'],['secs','Secciones']];
+function peek(on){const p=$('pan');p.classList.toggle('peek',on);const g=$('panPeek');g.setAttribute('aria-expanded',String(!on));g.setAttribute('aria-label',on?'Agrandar el panel':'Achicar el panel para ver la invitación')}
+function openPan(){lastFocus=document.activeElement;peek(false);$('pan').classList.add('on');document.body.classList.add('pside');$('openPan').setAttribute('aria-expanded','true');renderPan();setTimeout(()=>$('panT').focus({preventScroll:true}),60)}
+$('panH').onclick=e=>{if(e.target.closest('#closePan'))return;if(matchMedia('(min-width:1000px)').matches)return;peek(!$('pan').classList.contains('peek'))};
+function closePan(){if(!$('pan').classList.contains('on'))return;peek(false);$('pan').classList.remove('on');document.body.classList.remove('pside');$('openPan').setAttribute('aria-expanded','false');(lastFocus&&document.contains(lastFocus)?lastFocus:$('openPan')).focus({preventScroll:true})}
 $('openPan').onclick=()=>$('pan').classList.contains('on')?closePan():openPan();$('sideBtn').onclick=openPan;$('closePan').onclick=closePan;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pan').classList.contains('on'))closePan()});
 const F=(k,l,o={})=>`<label class="pfi"><span>${l}</span>${o.area?`<textarea data-k="${k}" maxlength="${o.max||300}">${esc(getK(k))}</textarea>`:`<input data-k="${k}" type="${o.type||'text'}" value="${esc(getK(k))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.mx}"`:''} maxlength="${o.max||80}" ${o.type==='tel'?'inputmode="tel"':''}>`}</label>`;
@@ -912,7 +970,10 @@ function renderPan(){
   const names=tipo==='casamiento'?`<div class="two">${F('n1','Nombre 1',{max:30})}${F('n2','Nombre 2',{max:30})}</div>`:tipo==='cumple'?`<div class="two">${F('n1','Nombre',{max:30})}${F('edad','Edad',{max:3})}</div>`:F('n1','Nombre',{max:30});
   h=`<fieldset class="pg" data-go="top"><legend>Portada</legend>${names}${F('kicker','Frase de portada',{max:40})}</fieldset>
   <fieldset class="pg" data-go="s-intro"><legend>Mensaje</legend>${F('frase','Mensaje de bienvenida',{area:1,max:220})}${F('firma','Firma',{max:40})}</fieldset>
-  <fieldset class="pg" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('grupo','Saludo del sobre (grupo invitado)',{ph:'Ej.: Familia Pérez. Vacío: se pregunta el nombre',max:40})}<div class="two">${F('cupo','Lugares del grupo',{type:'number',min:1,mx:20})}${F('wa','WhatsApp para respuestas',{type:'tel',ph:'11 2345 6789',max:20})}</div>${F('miembros','Integrantes (separados por coma)',{max:200})}<p class="pnote">En tu versión final, cada grupo recibe su propio link con su saludo y sus lugares.</p></fieldset>
+  <fieldset class="pg" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('grupo','Saludo del sobre (grupo invitado)',{ph:'Ej.: Familia Pérez. Vacío: se pregunta el nombre',max:40})}<div class="two">${F('cupo','Lugares del grupo',{type:'number',min:1,mx:20})}${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}</div>${F('miembros','Integrantes (separados por coma)',{max:200})}
+  ${F('endpoint','Dónde recibís las confirmaciones (URL de Google Sheets/Formspree, opcional)',{type:'url',ph:'https://…',max:300})}
+  <p class="pnote">${epOK()?'Las confirmaciones y el libro de firmas se envían a ese link.':String(d.endpoint||'').trim()?'El link tiene que empezar con https://':waNum()?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, la confirmación queda en modo demo.'}</p>
+  <p class="pnote">Cada grupo recibe su propio link, con su saludo, sus lugares y sus integrantes:</p><code class="pcode">?inv=Familia%20Pérez&amp;n=4&amp;m=Jorge,Ana</code><button type="button" class="pbtn" id="grpLink">Copiar link para este grupo</button></fieldset>
   <fieldset class="pg" data-go="s-dress"><legend>Vestimenta</legend>${F('dress','Código de vestimenta',{max:30})}${F('dressNota','Detalle',{area:1,max:160})}</fieldset>
   <fieldset class="pg" data-go="s-gift"><legend>Regalos</legend>${F('regalo','Texto',{area:1,max:220})}${F('alias','Alias',{max:30})}${F('cbu','CBU o CVU',{max:26})}<div class="two">${F('titular','Titular',{max:40})}${F('cuenta','Cuenta',{max:40})}</div></fieldset>
   <fieldset class="pg" data-go="s-tag"><legend>Hashtag</legend>${F('tag','Hashtag',{max:40})}</fieldset>`;
@@ -922,20 +983,22 @@ function renderPan(){
   <fieldset class="pg" data-go="s-prog"><legend>Programa</legend>${d.prog.map((p,i)=>`<div class="sub"><div class="three">${F(`prog.${i}.h`,'Hora',{max:5})}${F(`prog.${i}.t`,'Momento',{max:30})}${F(`prog.${i}.x`,'Detalle',{max:60})}</div></div>`).join('')}</fieldset>`;
  }else if(tab==='fotos'){
   const SL=[['hero','Portada','Foto a sangre detrás de los nombres'],['intro','Foto principal','Junto al mensaje de bienvenida'],['g1','Galería 1',''],['g2','Galería 2',''],['g3','Galería 3',''],['g4','Galería 4','']];
-  h=`<div class="pg"><h3>Tus fotos</h3><p class="pnote">Elegí fotos de tu celular o compu: aparecen al instante en la invitación.</p>${SL.map(([k,l,x])=>`<div class="slot"><span class="th" ${photos[k]?`style="background-image:url('${esc(photos[k])}')"`:''}>${photos[k]?'':'—'}</span><span><b>${l}</b>${x?`<small>${x}</small>`:''}</span><span class="acts"><label class="up">${photos[k]?'Cambiar':'Subí tu foto'}<input type="file" accept="image/*" data-ph="${k}" aria-label="Subí tu foto: ${l}"></label>${photos[k]?`<button type="button" class="pbtn" data-rmph="${k}" aria-label="Quitar ${l}">Quitar</button>`:''}</span></div>`).join('')}</div>
+  h=`<div class="pg"><h3>Tus fotos</h3><p class="pnote">Elegí fotos de tu celular o compu: aparecen al instante en la invitación. Las fotos y la canción se suman en tu versión final; el link copiado lleva textos, fechas y estilo.</p>${SL.map(([k,l,x])=>`<div class="slot"><span class="th" ${photos[k]?`style="background-image:url('${esc(photos[k])}')"`:''}>${photos[k]?'':`<span style="font:italic 500 15px/1 ${esc(FONTS[tipo].fd)};color:#8a867d">${monoHTML()}</span>`}</span><span><b>${l}</b>${x?`<small>${x}</small>`:''}</span><span class="acts"><label class="up">${photos[k]?'Cambiar':'Subí tu foto'}<input type="file" accept="image/*" data-ph="${k}" aria-label="Subí tu foto: ${l}"></label>${photos[k]?`<button type="button" class="pbtn" data-rmph="${k}" aria-label="Quitar ${l}">Quitar</button>`:''}</span></div>`).join('')}</div>
   <div class="pg"><h3>Música</h3><p class="pnote">Subí un mp3 y suena al abrir el sobre. Sin archivo, suena una música ambiente suave.</p><div class="slot"><span class="th">♪</span><span><b>${audioURL?esc(audioName):'Sin canción cargada'}</b><small>${audioURL?'Lista para sonar':'Formato mp3 o m4a'}</small></span><span class="acts"><label class="up">${audioURL?'Cambiar':'Subir canción'}<input type="file" accept="audio/*" id="audIn" aria-label="Subir canción"></label>${audioURL?'<button type="button" class="pbtn" id="audRm">Quitar</button>':''}</span></div>${F('tema','Nombre del tema (se ve en el botón de música)',{ph:'Ej.: Perfect, Ed Sheeran',max:50})}</div>`;
  }else{
   h=`<div class="pg"><h3>Qué secciones mostrar</h3>${SECS.map(([k,l,x])=>`<label class="tog"><span>${l}${x?`<small>${x}</small>`:''}</span><input type="checkbox" data-sec="${k}" ${d.sec[k]?'checked':''}></label>`).join('')}</div>`;
  }
  $('pbody').innerHTML=h;
 }
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderPan();$('tab-'+tab).focus();$('pbody').scrollTop=0}};
-$('tabs').onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=TABS.findIndex(t=>t[0]===tab);tab=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];renderPan();$('tab-'+tab).focus()};
+const showTab=()=>{const b=$('tab-'+tab);b.focus({preventScroll:true});b.scrollIntoView({inline:'nearest',block:'nearest'})};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;peek(false);renderPan();showTab();$('pbody').scrollTop=0}};
+$('tabs').onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=TABS.findIndex(t=>t[0]===tab);tab=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];renderPan();showTab()};
 let rT;
 $('pbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;let v=t.value;if(k==='fecha'&&!v)return;if(k==='cupo'){v=Math.max(1,Math.min(20,+v||1))}
  setK(k,v);if(k==='lug.0.hora'&&d.lug.length){}
  if(k==='miembros'||k==='cupo'||k==='grupo')resetRsvp();
  if(k==='tema')musLabel();
+ if(k==='endpoint'||k==='wa'){const n=t.closest('.pfi')?.nextElementSibling;if(n?.classList.contains('pnote'))n.textContent=epOK()?'Las confirmaciones y el libro de firmas se envían a ese link.':String(d.endpoint||'').trim()?'El link tiene que empezar con https://':waNum()?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, la confirmación queda en modo demo.'}
  persist();clearTimeout(rT);rT=setTimeout(()=>render(true),k==='fecha'?0:90)});
 $('pbody').addEventListener('focusin',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(!opened)openEnv(false);const s=$(g.dataset.go);if(s)s.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})});
 $('pbody').addEventListener('change',e=>{const t=e.target;
@@ -948,9 +1011,10 @@ $('pbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.dataset.rmph){URL.revokeObjectURL(photos[t.dataset.rmph]);delete photos[t.dataset.rmph];render(true);renderPan();return}
  if(t.id==='audRm'){music(false);URL.revokeObjectURL(audioURL);audioURL=null;audioName='';audio.removeAttribute('src');renderPan();musLabel();return}
  if(t.id==='replay'){replayEnv();return}
+ if(t.id==='grpLink'){copy(groupLink(),'Link',`Link de ${d.grupo||'este grupo'} copiado ✓`);return}
  if(t.id==='longN'){if(tipo==='casamiento'){d.n1='María Victoria';d.n2='Juan Ignacio'}else if(tipo==='cumple'){d.n1='Maximiliano'}else d.n1=tipo==='quince'?'Valentina':'Maximiliano';persist();render(true);if(!opened)openEnv(false);$('sc').scrollTop=0;toast('Nombres largos aplicados');return}});
-$('copyLink').onclick=()=>copy(shareLink(),'Link');
-$('reset').onclick=()=>{try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];est[tipo]=0;load(tipo);render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
+$('copyLink').onclick=()=>copy(shareLink(),'Link',Object.keys(photos).length||audioURL?'Link copiado (sin fotos ni música)':'');
+$('reset').onclick=()=>{try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];delete book[tipo];persistBook();est[tipo]=0;load(tipo);render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
 
 function setTipo(t){if(!EV[t])return;load(t);try{history.replaceState(null,'','#'+t)}catch(e){try{location.hash=t}catch(_){}}render(true);$('sc').scrollTop=0;musLabel();persist()}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(EV[h]&&h!==tipo){setTipo(h);if($('pan').classList.contains('on'))renderPan()}});
