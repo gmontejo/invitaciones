@@ -74,6 +74,9 @@ img{display:block;max-width:100%}
 .pt strong{display:block;width:100%;font:var(--nameW) var(--nameS) clamp(30px,10cqw,40px)/1.05 var(--fd);text-transform:var(--nameT);letter-spacing:var(--nameL);white-space:nowrap;overflow:hidden}
 [data-ev=cumple] .pt strong{font-stretch:125%}
 .pt em{font-style:normal;font-size:13px;color:var(--soft);letter-spacing:.04em}
+.fsw{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;filter:blur(2px);pointer-events:none;transition:opacity .2s ease .15s}
+.fsw i{position:absolute;inset:0 -1% -5%;background:rgba(0,0,0,.22);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.open .fsw{opacity:0}
 .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.45,0,.2,1) .15s,z-index 0s linear .45s}
 .flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 4px 0 0}
 .flap .ff{background:var(--gd),linear-gradient(180deg,color-mix(in srgb,var(--envc) 92%,#fff),var(--envc) 70%,color-mix(in srgb,var(--envc) 92%,#000))}
@@ -552,7 +555,7 @@ pre.pcode{white-space:pre;overflow:auto;max-height:220px;font-size:11.5px;overfl
       <div class="eb"></div>
       <div class="letter"><span class="mono" id="lmono"></span><small>Con cariño</small></div>
       <div class="pw"><i class="ps"></i><span class="pbw"><i class="pb"></i></span></div>
-      <div class="flap"><i class="ff"></i><i class="fbk"></i></div>
+      <span class="fsw"><i></i></span><div class="flap"><i class="ff"></i><i class="fbk"></i></div>
       <div class="seal"><b id="seal"></b></div>
     </div>
     <div class="pt"><small id="ek"></small><strong id="en"></strong><em id="ed"></em></div>
@@ -754,7 +757,7 @@ function applyTheme(){
  ph.dataset.ev=tipo;ph.dataset.tone=s.dark?'dark':'light';
  const v={paper:s.paper,paper2:s.paper2,ink:s.ink,soft:s.soft,acc:s.acc,accInk:s.accInk,seal:s.seal,h1:s.h1,h2:s.h2,hink:s.hink,band:s.band,bink:s.bink,bacc:s.bacc,
   line:`color-mix(in srgb,${s.ink} 17%,transparent)`,card:s.dark?`color-mix(in srgb,${s.paper} 88%,#fff)`:`color-mix(in srgb,${s.paper} 45%,#fff)`,cardS:s.dark?`color-mix(in srgb,${s.paper2} 90%,#fff)`:'#fffdf9',sealInk:isLight(s.seal)?'rgba(45,34,22,.78)':'#f6efe4',sealSh:isLight(s.seal)?'0 1px 0 rgba(255,255,255,.4)':'0 1px 0 rgba(0,0,0,.35)',
-  field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',pp:s.dark?s.paper2:'#fff',envc:s.dark?s.paper2:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?s.paper:'#fffdf9',
+  field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',pp:s.dark?s.paper2:'#fff',envc:s.dark?`color-mix(in srgb,${s.paper2} 84%,${s.ink})`:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?s.paper:'#fffdf9',
   err:s.dark?'#FFB4A8':'#A3362A',t2:t2Tone(s),gr:s.dark?'var(--gl)':'var(--gd)',grb:(s.dark?(isLight(s.band)?'var(--gd)':'var(--gl)'):'var(--gl)'),hg:isLight(s.h1)?'var(--gd)':'var(--gl)',vig:isLight(s.h1)?'rgba(40,50,60,.16)':'rgba(0,0,0,.5)',
   fd:F.fd,fs:F.fs,fb:F.fb,h2W:F.h2W,h2S:F.h2S,h2L:F.h2L,h2T:F.h2T,nameW:F.nameW,nameS:F.nameS,nameT:F.nameT,nameL:F.nameL,r:F.r,rf:F.rf,rc:F.rc};
  for(const k in v){ph.style.setProperty('--'+k,v[k]);if(['h1','h2','acc'].includes(k))r.setProperty('--'+k,v[k])}
