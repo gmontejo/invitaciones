@@ -26,6 +26,7 @@
      p:TAB      abre Personalizar en esa pestaña: evento, estilo, textos, fecha, fotos, secs
      s:SEL      deja el elemento SEL arriba, justo debajo de la barra y la nav (cambia solo el scrollTop de la invitación)
      ok         completa y envía la confirmación de asistencia y deja el resultado a la vista (también con scrollTop)
+     z          congela los temporizadores desde ahí (para que un aviso no se vaya antes de la captura)
      k:SEL      clic en el primer elemento que coincide con SEL (en la invitación o en el panel)
      f:SEL=VAL  escribe VAL en el campo SEL y dispara input (el último «=» separa selector y valor)
      w:MS       espera MS milisegundos antes del paso siguiente
@@ -55,7 +56,7 @@ async function freeze(D,steps,l){const ms=+steps[0].slice(2);const W=D.defaultVi
  if(dbg){const L=D.getElementById('letter'),cs=W.getComputedStyle(L),r=L.getBoundingClientRect(),lh=L.firstElementChild,p=D.getElementById('ph').getBoundingClientRect();
   l.textContent+=' | card '+Math.round(r.left-p.left)+','+Math.round(r.top-p.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' tf:'+cs.transform.slice(0,40)+' rise:'+e.style.getPropertyValue('--rise')+' drop:'+e.style.getPropertyValue('--drop')+(lh?' lh:'+lh.style.width+'x'+lh.style.height+' ls:'+L.style.getPropertyValue('--ls'):'')+' flap z:'+W.getComputedStyle(D.querySelector('.env-flap')).zIndex+' morph:'+(D.querySelector('.env-morph')?'sí':'no')}}
 
-async function run(D,steps,l){const W=D.defaultView;
+async function run(D,steps,l){const W=D.defaultView;let hold=0;if(steps.includes('z')){const st0=W.setTimeout.bind(W);W.setTimeout=(f,t,...x)=>st0((...b)=>{if(!hold)f(...b)},t,...x)}
  if(steps[0]&&steps[0].startsWith('o:'))return freeze(D,steps,l);
  const closed=steps.includes('c');
  if(!closed)D.getElementById('openEnv')?.click();
@@ -77,6 +78,7 @@ async function run(D,steps,l){const W=D.defaultView;
    toEl(D.querySelector('#rsvp .done')||D.getElementById('s-rsvp'),8);await sleep(300)}
   else if(s.startsWith('k:')){const el=D.querySelector(s.slice(2));el?el.click():miss(s);await sleep(500)}
   else if(s.startsWith('f:')){const j=s.lastIndexOf('=');const el=j>2?D.querySelector(s.slice(2,j)):null;if(el){el.value=s.slice(j+1);el.dispatchEvent(new W.Event('input',{bubbles:true}))}else miss(s);await sleep(350)}
+  else if(s==='z'){hold=1;D.getAnimations().forEach(a=>a.finish?0:0)}
   else if(s.startsWith('w:'))await sleep(+s.slice(2)||0);
   else l.textContent+=' [paso desconocido '+s+']';
  }}
