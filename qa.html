@@ -44,7 +44,7 @@ const P={};raw.split('&').forEach(kv=>{if(!kv)return;const i=kv.indexOf('=');P[i
 const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
 const g=k=>P[k]==null?null:dec(P[k].replace(/\+/g,' '));
 const w=+g('w')||375,h=+g('h')||760,ev=g('ev')||'casamiento',extra=g('q')||'',css=g('css'),dbg=g('dbg');
-const STEP=/\+(?=(?:up|p|s|k|f|w|o):|ok(?:\+|$)|c(?:\+|$)|\d+(?:\+|$))/;
+const STEP=/\+(?=(?:up|p|s|k|f|w|o):|ok(?:\+|$)|z(?:\+|$)|c(?:\+|$)|\d+(?:\+|$))/;
 const views=(P.v!=null?P.v:'c,0').split(',').filter(Boolean).map(v0=>{let v=dec(v0),e=ev;const m=v.match(/^(casamiento|cumple|quince|bautismo)@/);if(m){e=m[1];v=v.slice(m[0].length)}return {ev:e,label:v,steps:v.split(STEP).filter(Boolean)}});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ready=0;const box=document.getElementById('w');
