@@ -92,16 +92,14 @@ try {
     await shot(page, "04-editor", false);
     // Cambiar un dato desde el panel de personalización y ver que se guarde.
     const saved = page.waitForResponse((r) => r.url().includes(`/api/inv/${id}`) && r.request().method() === "PUT", { timeout: 20000 });
-    const f = page.frames().find((fr) => fr.url().includes("/editor"));
-    await f.evaluate(() => {
-      const input = [...document.querySelectorAll("input[type=text], input:not([type])")].find((i) => i.offsetParent !== null || true);
-      if (!input) throw new Error("sin campos");
-      input.value = (input.value || "") + " ";
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    await frame.locator("#openPan").click();
+    await frame.locator("#tab-textos").click();
+    await frame.locator("[data-k=n1]").fill("Sofía Inés");
+    await page.waitForTimeout(400);
+    await shot(page, "04b-editor-panel", false);
     const res = await saved;
     if (!res.ok()) throw new Error(`guardar devolvió ${res.status()}`);
+    await page.getByText(/guardad/i).first().waitFor({ timeout: 5000 }).catch(() => {});
   });
 
   await step("resumen y vista previa", async () => {
