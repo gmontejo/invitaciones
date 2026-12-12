@@ -105,7 +105,9 @@ export function DoorList({ token, title }: { token: string; title: string }) {
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{g.name}</p>
               <p className="truncate text-sm text-muted">
-                {g.going === null ? `${g.seats} invitados · sin confirmar` : `${g.going} confirmados`}
+                {g.going === null
+                  ? `${g.seats} ${g.seats === 1 ? "invitado" : "invitados"} · sin confirmar`
+                  : `${g.going} ${g.going === 1 ? "confirmado" : "confirmados"}`}
                 {g.table ? ` · Mesa ${g.table}` : ""}
               </p>
             </div>
