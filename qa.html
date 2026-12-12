@@ -1,21 +1,25 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>QA</title>
-<style>html,body{margin:0;background:#888}#f{display:block;border:0;background:#fff}</style></head>
-<body>
-<iframe id="f"></iframe>
+<style>html,body{margin:0;background:#6b6b6b;font:12px system-ui;color:#fff}#w{display:flex;gap:10px;padding:8px;align-items:flex-start}.c{display:flex;flex-direction:column;gap:3px}iframe{display:block;border:0;background:#fff}</style></head>
+<body><div id="w" aria-hidden="true"></div>
 <script>
+/* Página de control: varias vistas de celular lado a lado.
+   ?ev=casamiento&w=375&h=760&v=c,0,700,1400&q=inv=...  (c = sobre cerrado, número = scroll en px con el sobre abierto, p:tab = panel Personalizar en esa pestaña, s:#selector = ir a esa sección) */
 const q=new URLSearchParams(location.search);
-const w=+q.get('w')||375,h=+q.get('h')||760,ev=q.get('ev')||'casamiento',y=+q.get('y')||0,open=q.get('open')==='1',sel=q.get('sel'),pan=q.get('pan'),extra=q.get('q')||'';
-const f=document.getElementById('f');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
-f.src='index.html'+(extra?'?'+extra:'')+'#'+ev;
-f.onload=()=>{const W=f.contentWindow,D=f.contentDocument;
- setTimeout(()=>{
-  if(open){D.getElementById('openEnv')?.click()}
-  setTimeout(()=>{const sc=D.getElementById('sc');
-   if(sel){D.querySelector(sel)?.scrollIntoView({block:'start'})}else if(sc){sc.scrollTop=y}
-   if(pan){D.getElementById('openPan')?.click();setTimeout(()=>{D.querySelector('[data-tab="'+pan+'"],[data-t="'+pan+'"]')?.click()},300)}
-   document.title='QA ready';
-  },open?1600:200)
- },500)};
+const w=+q.get('w')||375,h=+q.get('h')||760,ev=q.get('ev')||'casamiento',extra=q.get('q')||'';
+const views=(q.get('v')||'c,0').split(',');
+let ready=0;const box=document.getElementById('w');
+views.forEach(v=>{const c=document.createElement('div');c.className='c';const l=document.createElement('div');l.textContent=ev+' · '+w+'px · '+v;
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
+ f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+ev;
+ f.onload=()=>{const D=f.contentDocument;try{D.defaultView.localStorage.clear()}catch(e){}
+  setTimeout(()=>{if(v!=='c')D.getElementById('openEnv')?.click();
+   setTimeout(()=>{const sc=D.getElementById('sc');
+    if(v.startsWith('p:')){D.getElementById('openPan')?.click();setTimeout(()=>D.querySelector('[data-tab="'+v.slice(2)+'"]')?.click(),300)}
+    else if(v.startsWith('s:')){D.querySelector(v.slice(2))?.scrollIntoView({block:'start'})}
+    else if(v!=='c'&&sc){sc.scrollTop=+v; l.textContent+=' / '+sc.scrollHeight}
+    if(++ready===views.length)document.title='QA listo';
+   },v==='c'?100:1700)},400)};
+ c.append(l,f);box.append(c)});
 </script></body></html>
