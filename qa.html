@@ -14,7 +14,7 @@ setTimeout(()=>views.forEach(v0=>{let ev2=ev,v=v0;if(v0.includes('@')){[ev2,v]=v
  const f=document.createElement('iframe');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
  f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+ev2;
  f.onload=()=>{const D=f.contentDocument;try{D.defaultView.localStorage.clear()}catch(e){}
-  setTimeout(()=>{if(v.startsWith('o:')){const e=D.getElementById('env');const add=e.classList.add.bind(e.classList);e.classList.add=(...a)=>a.includes('gone')?0:add(...a);D.getElementById('openEnv')?.click();setTimeout(()=>D.getAnimations().forEach(a=>a.pause()),+v.slice(2));if(++ready===views.length)document.title='QA listo';return}
+  setTimeout(()=>{if(v.startsWith('o:')){const e=D.getElementById('env');const add=e.classList.add.bind(e.classList);let fz=0;e.classList.add=(...a)=>(fz||a.includes('gone'))?0:add(...a);D.getElementById('openEnv')?.click();setTimeout(()=>{fz=1;D.getAnimations().forEach(a=>a.pause())},+v.slice(2));if(++ready===views.length)document.title='QA listo';return}
         if(v!=='c')D.getElementById('openEnv')?.click();
    setTimeout(()=>{const sc=D.getElementById('sc');
     if(v.startsWith('p:')){D.getElementById('openPan')?.click();setTimeout(()=>D.querySelector('[data-tab="'+v.slice(2)+'"]')?.click(),300)}
