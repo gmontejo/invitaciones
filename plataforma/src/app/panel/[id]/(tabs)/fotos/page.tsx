@@ -70,7 +70,6 @@ export default async function PhotosPage({ params }: { params: Promise<{ id: str
         <div className="card p-6">
           <h2 className="display text-2xl">QR para las mesas</h2>
           <p className="mt-2 text-sm text-muted">Los invitados lo escanean y se abre la cámara para sacar y subir fotos.</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qr} alt="Código QR para subir fotos" width={240} height={240} className="mx-auto mt-5 rounded-lg border border-line" />
           <p className="mt-2 break-all text-center text-xs text-muted" data-testid="upload-url">{uploadUrl}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -118,7 +117,6 @@ export default async function PhotosPage({ params }: { params: Promise<{ id: str
           <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {rows.map((p, i) => (
               <li key={p.id} className={`card overflow-hidden ${p.hidden ? "opacity-50" : ""}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={thumbs[i]} alt={p.author ? `Foto de ${p.author}` : "Foto de un invitado"} className="aspect-square w-full object-cover" loading="lazy" />
                 <div className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
                   <span className="truncate text-muted">{p.author || "Anónimo"}</span>

@@ -99,9 +99,7 @@ export function PhotoWall({ token, title, qrSvg }: { token: string; title: strin
             style={{ opacity: front === i ? 1 : 0 }}
           >
             {/* Fondo desenfocado para fotos verticales en una pantalla horizontal */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={shot.url} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={shot.url} alt={shot.author ? `Foto de ${shot.author}` : "Foto de un invitado"} className="relative h-full w-full object-contain" />
             {shot.author ? (
               <figcaption className="absolute bottom-8 left-8 rounded-full bg-black/45 px-5 py-2 text-xl backdrop-blur">

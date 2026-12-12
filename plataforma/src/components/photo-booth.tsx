@@ -40,13 +40,9 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
   const [phase, setPhase] = useState<Phase>("starting");
   const [facing, setFacing] = useState<"environment" | "user">("environment");
   const [shot, setShot] = useState<{ big: HTMLCanvasElement; url: string } | null>(null);
-  const [name, setName] = useState("");
+  const nameInput = useRef<HTMLInputElement | null>(null);
   const [count, setCount] = useState(0);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setName(localStorage.getItem("inv-foto-nombre") ?? "");
-  }, []);
 
   const stop = () => {
     stream.current?.getTracks().forEach((t) => t.stop());
@@ -73,8 +69,11 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
   }, []);
 
   useEffect(() => {
-    start(facing);
-    return stop;
+    const t = setTimeout(() => start(facing), 0);
+    return () => {
+      clearTimeout(t);
+      stop();
+    };
   }, [facing, start]);
 
   function capture() {
@@ -98,14 +97,15 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
     if (!shot) return;
     setPhase("sending");
     setError("");
-    localStorage.setItem("inv-foto-nombre", name.trim());
+    const name = nameInput.current?.value.trim() ?? "";
+    localStorage.setItem("inv-foto-nombre", name);
     try {
       const big = await toBlob(shot.big, 0.86);
       const thumb = await toBlob(draw(shot.big, shot.big.width, shot.big.height, THUMB), 0.75);
       const res = await fetch(`/api/f/${token}/subir`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ author: name.trim(), width: shot.big.width, height: shot.big.height, bytes: big.size }),
+        body: JSON.stringify({ author: name, width: shot.big.width, height: shot.big.height, bytes: big.size }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "No se pudo subir.");
@@ -151,7 +151,6 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
           className={`h-full w-full object-cover ${phase === "live" ? "" : "invisible"} ${facing === "user" ? "-scale-x-100" : ""}`}
         />
         {shot ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={shot.url} alt="Tu foto" className="absolute inset-0 h-full w-full bg-black object-contain" />
         ) : null}
         {phase === "starting" ? <p className="absolute inset-0 grid place-items-center text-white/70">Abriendo la cámara…</p> : null}
@@ -204,8 +203,13 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
         {phase === "preview" || phase === "sending" || phase === "error" ? (
           <div className="space-y-3">
             <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              ref={(el) => {
+                nameInput.current = el;
+                if (el && !el.dataset.ready) {
+                  el.dataset.ready = "1";
+                  el.value = localStorage.getItem("inv-foto-nombre") ?? "";
+                }
+              }}
               maxLength={40}
               placeholder="Tu nombre (opcional)"
               aria-label="Tu nombre"
