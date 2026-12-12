@@ -61,7 +61,9 @@ img{display:block;max-width:100%}
 .eb{position:absolute;inset:0;background:var(--envc);border-radius:4px;box-shadow:0 30px 50px -28px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.08)}
 .eb::before{content:"";position:absolute;inset:0 0 42%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--envc) 86%,#000),color-mix(in srgb,var(--envc) 94%,#000))}
 .letter{position:absolute;left:6%;right:6%;top:6%;height:88%;z-index:2;background:var(--gd),var(--cardS);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:16px;gap:4px;transition:transform .65s cubic-bezier(.2,.7,.2,1) .55s}
-.letter .mono{transform:scale(.8)}
+.letter .mono{transform:scale(.62);margin:-10px 0 -12px}
+.lnm{font:var(--nameW) var(--nameS) 26px/1.05 var(--fd);text-transform:var(--nameT);letter-spacing:var(--nameL);color:var(--ink);white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .35s ease .75s}
+.env.open .lnm{opacity:1}
 .letter small{font:500 10.5px var(--fb);letter-spacing:.3em;text-transform:uppercase;color:var(--accInk);transition:opacity .3s ease .6s}
 .env:not(.open) .letter small{opacity:0;transition:none}
 .pw{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.12))}
@@ -94,7 +96,7 @@ img{display:block;max-width:100%}
 .env.open .seal{transform:translateX(-50%) scale(.6);opacity:0}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
 .env.open .letter{transform:translateY(-68%)}
-.env.zoom .letter{transform:translateY(-74%) scale(1.7);opacity:0;transition:transform .6s cubic-bezier(.5,0,.3,1),opacity .45s ease .15s}
+.env.zoom .letter{transform:translateY(-80%) scale(1.08);opacity:0;transition:transform .55s cubic-bezier(.4,0,.3,1),opacity .4s ease .1s}
 .env.zoom .eb,.env.zoom .pw,.env.zoom .flap{opacity:0;transform:translateY(10%);transition:opacity .4s ease,transform .5s ease}
 .env.zoom .flap{transform:rotateX(180deg) translateY(-10%)}
 .env.open{opacity:0}
@@ -561,7 +563,7 @@ pre.pcode{white-space:pre;overflow:auto;max-height:220px;font-size:11.5px;overfl
     <p class="hello" id="hello"></p>
     <div class="envl" id="envl" aria-hidden="true">
       <div class="eb"></div>
-      <div class="letter"><span class="mono" id="lmono"></span><small>Con cariño</small></div>
+      <div class="letter"><span class="mono" id="lmono"></span><b class="lnm" id="lnm"></b><small id="ldt"></small></div>
       <div class="pw"><i class="ps"></i><span class="pbw"><i class="pb"></i></span></div>
       <span class="fsw"><i></i></span><div class="flap"><i class="ff"></i><i class="fbk"></i></div>
       <div class="seal"><b id="seal"></b></div>
@@ -826,7 +828,7 @@ function render(fromPanel){
  // sobre
  $('hello').innerHTML=d.grupo?`Hola, <b>${esc(d.grupo)}</b>${+d.cupo?` · ${+d.cupo} ${+d.cupo===1?'lugar':'lugares'}`:''}`:'Te damos la bienvenida';
  $('ek').textContent=d.kicker;$('en').textContent=tipo==='casamiento'?nm().join(' & '):d.n1;$('ed').textContent=`${f.getDate()} · ${pad(f.getMonth()+1)} · ${f.getFullYear()}`;
- $('seal').textContent=sealTxt();$('lmono').innerHTML=monoHTML();
+ $('seal').textContent=sealTxt();$('lmono').innerHTML=monoHTML();$('lnm').textContent=$('en').textContent;$('ldt').textContent=$('ed').textContent;
  // secciones
  if(S.intro)out.push(['intro',`<section class="s" id="s-intro"><div class="rv"><span class="mono" aria-hidden="true">${monoHTML()}</span><p class="quote">“${esc(d.frase)}”</p><span class="sign">— ${esc(d.firma)}</span></div>${photos.intro||!GUESTV?`<div class="rv">${slot('intro','pp')}</div>`:''}</section>`]);
  if(S.count)out.push(['count',`<section class="s" id="s-count">${sh('Falta poco','')}<div class="rv" id="cdw"></div><p class="when rv">${esc(fLarga(f))} · ${hora(f)} h</p><div class="row rv"><a class="btn solid sm" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a><a class="btn line sm" href="${esc(icsURL())}" download="invitacion.ics">iPhone / Outlook (.ics)</a></div></section>`]);
