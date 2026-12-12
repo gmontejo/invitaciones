@@ -847,7 +847,7 @@ function applyTheme(){
  ph.dataset.ev=tipo;ph.dataset.tone=s.dark?'dark':'light';
  const v={paper:s.paper,paper2:s.paper2,ink:s.ink,soft:s.soft,acc:s.acc,accInk:s.accInk,seal:s.seal,h1:s.h1,h2:s.h2,hink:s.hink,band:s.band,bink:s.bink,bacc:s.bacc,
   line:`color-mix(in srgb,${s.ink} 17%,transparent)`,card:s.dark?`color-mix(in srgb,${s.paper} 88%,#fff)`:`color-mix(in srgb,${s.paper} 45%,#fff)`,cardS:s.dark?`color-mix(in srgb,${s.paper2} 90%,#fff)`:'#fffdf9',sealInk:isLight(s.seal)?'rgba(45,34,22,.78)':'#f6efe4',sealSh:isLight(s.seal)?'0 1px 0 rgba(255,255,255,.4)':'0 1px 0 rgba(0,0,0,.35)',
-  field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',pp:s.dark?`color-mix(in srgb,${s.ink} 86%,${s.paper})`:'#fff',envc:s.dark?`color-mix(in srgb,color-mix(in srgb,${s.paper2} 84%,${s.ink}) 82%,#fff)`:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?`color-mix(in srgb,${s.paper2} 78%,${s.acc})`:'#fffdf9',
+  field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',ilD:s.dark?s.paper2:s.ink,ilL:s.dark?s.ink:s.paper,pp:s.dark?`color-mix(in srgb,${s.ink} 86%,${s.paper})`:'#fff',envc:s.dark?`color-mix(in srgb,color-mix(in srgb,${s.paper2} 84%,${s.ink}) 82%,#fff)`:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?`color-mix(in srgb,${s.paper2} 78%,${s.acc})`:'#fffdf9',
   err:s.dark?'#FFB4A8':'#A3362A',t2:t2Tone(s),gr:s.dark?'var(--gl)':'var(--gd)',grb:(s.dark?(isLight(s.band)?'var(--gd)':'var(--gl)'):'var(--gl)'),hg:isLight(s.h1)?'var(--gd)':'var(--gl)',vig:isLight(s.h1)?'rgba(40,50,60,.16)':'rgba(0,0,0,.5)',
   fd:F.fd,fs:F.fs,fb:F.fb,h2W:F.h2W,h2S:F.h2S,h2L:F.h2L,h2T:F.h2T,nameW:F.nameW,nameS:F.nameS,nameT:F.nameT,nameL:F.nameL,r:F.r,rf:F.rf,rc:F.rc};
  for(const k in v){ph.style.setProperty('--'+k,v[k]);if(['h1','h2','acc'].includes(k))r.setProperty('--'+k,v[k])}
@@ -865,7 +865,7 @@ function isLight(hex){const h=hex.replace('#','');const n=parseInt(h.length===3?
 
 /* ---------- ilustraciones de ejemplo (solo en el editor, nunca en el link de invitados) ---------- */
 const ART=(()=>{
- const A='var(--acc)',AI='var(--accInk)',I='var(--ink)',P='var(--paper)',P2='var(--paper2)',H='var(--h2)';
+ const A='var(--acc)',AI='var(--accInk)',I='var(--ink)',P='var(--paper)',P2='var(--paper2)',H='var(--h2)',D='var(--ilD)',L='var(--ilL)';
  const f=(c,o)=>`style="fill:${c}${o!=null?';fill-opacity:'+o:''}"`;
  const s=(c,w,o,x)=>`style="fill:none;stroke:${c};stroke-width:${w}${o!=null?';stroke-opacity:'+o:''};stroke-linecap:round;stroke-linejoin:round${x?';'+x:''}"`;
  const r=n=>Math.round(n*10)/10;
@@ -890,12 +890,12 @@ const ART=(()=>{
    <path d="M0 448C120 428 250 450 400 430V500H0Z" ${f(I,.5)}/>
    <g ${s(I,2,.5)}><path d="M120 150q7-6 14 0q7-6 14 0"/><path d="M160 126q5-4 10 0q5-4 10 0"/></g>
    <g transform="translate(176 452) scale(1.3) translate(-176 -452)"><ellipse cx="176" cy="452" rx="44" ry="5" ${f(I,.3)}/>
-   <path d="M187 348q24 22 36 72q-16-30-32-44z" ${f(P,.55)}/>
-   <g ${f(I,.86)}><circle cx="160" cy="352" r="9.5"/><path d="M146 367q14-7 28 0l-2 41h-24z"/><path d="M149 406h22l-1 46h-8.5l-1.5-32-1.5 32h-8.5z"/></g>
-   <path d="M171 372q7 13 11 26" ${s(I,5.5,.86)}/>
-   <g ${f(P,.97)}><circle cx="190" cy="356" r="8.5"/><circle cx="190" cy="347.5" r="5"/><path d="M182.5 366q7.5-4 15 0l-1.5 24h-12z"/><path d="M184 388h12q11 32 27 64h-66q16-32 27-64z"/></g>
+   <path d="M187 348q24 22 36 72q-16-30-32-44z" ${f(L,.55)}/>
+   <g ${f(D,.9)}><circle cx="160" cy="352" r="9.5"/><path d="M146 367q14-7 28 0l-2 41h-24z"/><path d="M149 406h22l-1 46h-8.5l-1.5-32-1.5 32h-8.5z"/></g>
+   <path d="M171 372q7 13 11 26" ${s(D,5.5,.9)}/>
+   <g ${f(L,.97)}><circle cx="190" cy="356" r="8.5"/><circle cx="190" cy="347.5" r="5"/><path d="M182.5 366q7.5-4 15 0l-1.5 24h-12z"/><path d="M184 388h12q11 32 27 64h-66q16-32 27-64z"/></g>
    <path d="M184 388h12q11 32 27 64h-66q16-32 27-64z" ${s(AI,1.4,.35)}/><path d="M190 392q-3 30-12 58M192 394q6 28 18 56" ${s(AI,1.2,.22)}/>
-   <path d="M183.5 372q-3 13-3.5 25" ${s(P,4.5,.97)}/></g>`),
+   <path d="M183.5 372q-3 13-3.5 25" ${s(L,4.5,.97)}/></g>`),
   g1:p=>{seed=7;const st=[236,0,250,220,150,520,196,800];let b='';
    for(let i=1;i<15;i++){const t=i/15,[x,y]=bz(st,t),[x2,y2]=bz(st,Math.min(1,t+.01)),ang=Math.atan2(y2-y,x2-x)*180/Math.PI,side=i%2?1:-1;
     b+=leaf(x,y,58+rnd()*22,11,ang+side*(38+rnd()*14),i%3?I:H,i%3?.5:.7);
@@ -914,11 +914,11 @@ const ART=(()=>{
    for(let i=0;i<=14;i++){const[x,y]=bz(wire,i/14);b+=`<circle cx="${r(x)}" cy="${r(y+9)}" r="15" ${f(A,.16)}/><path d="M${r(x)} ${r(y)}v4" ${s(I,1.5,.5)}/><circle cx="${r(x)}" cy="${r(y+9)}" r="5.5" ${f(A,.95)}/>`}
    return wrap(400,250,p,lg(p+'n',I,.16,I,0),`<rect width="400" height="250" fill="url(#${p}n)"/><path d="M${wire[0]} ${wire[1]}C${wire.slice(2).join(' ')}" ${s(I,1.6,.5)}/>${b}
    <ellipse cx="200" cy="241" rx="70" ry="5" ${f(I,.28)}/>
-   <g ${f(I,.86)}><circle cx="186" cy="150" r="8"/><path d="M175 162q11-6 22 0l-2 36h-18z"/><path d="M177 196h17l-1 44h-6.5l-1.5-30-1.5 30h-6.5z"/></g>
-   <path d="M196 166q10-4 16 4" ${s(I,4.5,.86)}/>
-   <path d="M214 146q14 18 22 50q-12-22-24-34z" ${f(P,.5)}/>
-   <g ${f(P,.97)}><circle cx="214" cy="153" r="7.5"/><circle cx="217" cy="146" r="4.2"/><path d="M207.5 161q6.5-3.5 13 0l-1 21h-11z"/><path d="M208 180h12q12 28 30 60h-56q4-30 14-60z"/></g>
-   <path d="M208 180h12q12 28 30 60h-56q4-30 14-60z" ${s(AI,1.3,.35)}/><path d="M209 166q-5 4-11 4" ${s(P,4,.97)}/>
+   <g ${f(D,.9)}><circle cx="186" cy="150" r="8"/><path d="M175 162q11-6 22 0l-2 36h-18z"/><path d="M177 196h17l-1 44h-6.5l-1.5-30-1.5 30h-6.5z"/></g>
+   <path d="M196 166q10-4 16 4" ${s(D,4.5,.9)}/>
+   <path d="M214 146q14 18 22 50q-12-22-24-34z" ${f(L,.5)}/>
+   <g ${f(L,.97)}><circle cx="214" cy="153" r="7.5"/><circle cx="217" cy="146" r="4.2"/><path d="M207.5 161q6.5-3.5 13 0l-1 21h-11z"/><path d="M208 180h12q12 28 30 60h-56q4-30 14-60z"/></g>
+   <path d="M208 180h12q12 28 30 60h-56q4-30 14-60z" ${s(AI,1.3,.35)}/><path d="M209 166q-5 4-11 4" ${s(L,4,.97)}/>
    <path d="M60 236q4-12 10 0M330 236q4-12 10 0" ${s(I,2,.4)}/>`)}
  },
  /* ---- cumple: bola de espejos, globos, torta, serpentinas, botella ---- */
@@ -1021,7 +1021,7 @@ const ART=(()=>{
 /* ---------- render ---------- */
 const CAM='<svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5a3 3 0 0 1 3-3h5.5l3-4h11l3 4H34a3 3 0 0 1 3 3V26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><circle cx="20" cy="17.5" r="6.5"/></svg>';
 const emptyPh=(cap,cam)=>`<div class="e" aria-hidden="true">${cam?`<span class="cam">${CAM}</span>`:`<span class="pm">${monoHTML()}</span>`}<small>${cap}</small></div>`;
-const thVars=()=>{const t=STY[tipo][est[tipo]]||STY[tipo][0];return `style="--acc:${t.acc};--accInk:${t.accInk};--ink:${t.ink};--paper:${t.paper};--paper2:${t.paper2};--h2:${t.h2};--seal:${t.seal}"`};
+const thVars=()=>{const t=STY[tipo][est[tipo]]||STY[tipo][0];return `style="--ilD:${t.dark?t.paper2:t.ink};--ilL:${t.dark?t.ink:t.paper};--acc:${t.acc};--accInk:${t.accInk};--ink:${t.ink};--paper:${t.paper};--paper2:${t.paper2};--h2:${t.h2};--seal:${t.seal}"`};
 const SLN={hero:'Portada',intro:'Foto principal',g1:'Galería 1',g2:'Galería 2',g3:'Galería 3',g4:'Galería 4'};
 const slot=(key,cls)=>{const u=photos[key],art=u||GUESTV?'':ART(tipo,key,'s');return `<div class="ph ${cls||''}${art?' has-art':''}${u||art||cls!=='pp'?'':' is-empty'}" data-slot="${key}"${GUESTV?'':` role="button" tabindex="0" aria-label="${u?'Cambiar':'Poner tu'} foto: ${SLN[key]}"`}>${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:art||emptyPh('Tu foto acá',cls==='pp')}</div>`};
 const sh=(k,h)=>`<div class="sh rv"><div class="orn" aria-hidden="true"><i></i></div><span class="k">${esc(k)}</span>${h?`<h2>${esc(h)}</h2>`:''}</div>`;
