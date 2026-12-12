@@ -40,7 +40,7 @@ describe("priceCart", () => {
   it("el cartel necesita fotos en vivo", () => {
     expect(priceCart(["cartel"], true, [])).toMatchObject({ ok: false });
     expect(priceCart(["cartel"], true, ["combo"])).toMatchObject({ ok: false });
-    expect(priceCart(["fotos_1a"], false, ["combo"])).toMatchObject({ ok: true });
+    expect(priceCart(["fotos_1a"], false, ["combo"])).toMatchObject({ ok: false });
   });
 
   it("rechaza productos desconocidos", () => {
@@ -51,6 +51,12 @@ describe("priceCart", () => {
 describe("owned", () => {
   it("expande el combo", () => {
     const have = owned(false, ["combo"]);
-    expect([...have].sort()).toEqual(["base", "cartel", "checkin", "combo", "fotos", "recordatorios"]);
+    expect([...have].sort()).toEqual(["base", "cartel", "checkin", "combo", "fotos", "fotos_1a"]);
+  });
+});
+
+describe("productos que todavía no se venden", () => {
+  it("no deja pagar los recordatorios", () => {
+    expect(priceCart(["recordatorios"], true, [])).toMatchObject({ ok: false });
   });
 });

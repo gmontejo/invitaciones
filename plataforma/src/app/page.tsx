@@ -102,7 +102,9 @@ export default function Home() {
                       <b className="font-semibold">{PRODUCTS[k].name}</b>
                       <span className="block text-sm text-muted">{PRODUCTS[k].short}</span>
                     </span>
-                    <span className="shrink-0 font-semibold">{formatPesos(PRODUCTS[k].priceCents)}</span>
+                    <span className="shrink-0 font-semibold">
+                      {PRODUCTS[k].soon ? <span className="chip bg-paper-2 text-muted">Próximamente</span> : formatPesos(PRODUCTS[k].priceCents)}
+                    </span>
                   </li>
                 ))}
               </ul>

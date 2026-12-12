@@ -5,7 +5,7 @@ import { useActionState, useMemo, useState } from "react";
 import type { ProductKey } from "@/domain/pricing";
 import { checkoutAction } from "@/lib/actions/invitations";
 
-type Item = { key: ProductKey; name: string; short: string; priceCents: number; requires?: ProductKey[]; includes?: ProductKey[] };
+type Item = { key: ProductKey; name: string; short: string; priceCents: number; requires?: ProductKey[]; includes?: ProductKey[]; soon?: boolean };
 
 const pesos = (cents: number) =>
   new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(cents / 100);
@@ -56,7 +56,7 @@ export function CheckoutForm({
         {items.map((i) => {
           const owns = have.has(i.key);
           const inCombo = combo && comboIncludes.has(i.key);
-          const disabled = owns || inCombo || !available(i);
+          const disabled = owns || inCombo || Boolean(i.soon) || !available(i);
           return (
             <li key={i.key}>
               <label
@@ -76,7 +76,8 @@ export function CheckoutForm({
                   <span className="block text-sm text-muted">{i.short}</span>
                   {owns ? <span className="chip mt-2 bg-ok-soft text-ok">Ya lo tenés</span> : null}
                   {inCombo && !owns ? <span className="chip mt-2 bg-accent-soft text-accent-deep">Incluido en el combo</span> : null}
-                  {!owns && !inCombo && !available(i) ? (
+                  {i.soon && !owns ? <span className="chip mt-2 bg-paper-2 text-muted">Próximamente</span> : null}
+                  {!owns && !inCombo && !i.soon && !available(i) ? (
                     <span className="mt-1 block text-xs text-muted">
                       Necesita {(i.requires ?? []).map((r) => items.find((x) => x.key === r)?.name ?? r).join(" y ")}.
                     </span>

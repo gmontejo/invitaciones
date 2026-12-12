@@ -54,7 +54,10 @@ export async function createInvitationAction(_prev: FormState, formData: FormDat
 
   const hora = { casamiento: "20:00", cumple: "21:00", quince: "21:30", bautismo: "11:30" }[tipo];
   const data: Record<string, unknown> = { n1, fecha: `${fecha}T${hora}` };
-  if (tipo === "casamiento") data.n2 = n2;
+  if (tipo === "casamiento") {
+    data.n2 = n2;
+    data.firma = `${n1} y ${n2}`;
+  }
   const inv = await createInvitation(user.id, tipo, data);
   redirect(`/panel/${inv.id}/editar`);
 }
@@ -145,9 +148,16 @@ export async function togglePhotoAction(formData: FormData) {
 
 export async function rotateWallTokenAction(formData: FormData) {
   const { inv } = await ownedOrThrow(String(formData.get("id")));
-  const field = formData.get("which") === "wall" ? { wallToken: randomToken(18) } : { photoToken: randomToken(18) };
+  const which = formData.get("which");
+  const field =
+    which === "wall"
+      ? { wallToken: randomToken(18) }
+      : which === "door"
+        ? { doorToken: randomToken(18) }
+        : { photoToken: randomToken(18) };
   await db.update(invitations).set(field).where(eq(invitations.id, inv.id));
   revalidatePath(`/panel/${inv.id}/fotos`);
+  revalidatePath(`/panel/${inv.id}/invitados`);
 }
 
 /* ------------------------------------------------------------------ *

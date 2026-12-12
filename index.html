@@ -815,6 +815,7 @@ if(location.hash.startsWith('#d=')){try{const o=JSON.parse(b64d(location.hash.sl
  if(newer){mem[o.t]=clean(o.t,sv);recovered=true}else{mem[o.t]=clean(o.t,o.d);const e=+o.e;if(STY[o.t][e])est[o.t]=e}}}catch(e){}}
 if(PLAT&&EV[INV.tipo]){mem[INV.tipo]=clean(INV.tipo,INV.data||{});const e=+INV.est;if(STY[INV.tipo][e])est[INV.tipo]=e;if(!PED)linkT=INV.tipo;
  invQ=null;nQ=0;mQ=null;if(INV.group){invQ=String(INV.group.grupo||'');nQ=+INV.group.cupo||1;mQ=String(INV.group.miembros||'')}
+ if(Array.isArray(INV.firmas))book[INV.tipo]=INV.firmas.filter(x=>x&&x.m).slice(0,40).map(x=>({m:String(x.m),a:String(x.a||'')}));
  for(const k in INV.media||{}){const m=INV.media[k];if(!m||!m.url)continue;if(k==='music'){audioURL=m.url;audioName=m.name||'Tu canción'}else photos[k]=m.url}}
 /* modo invitado: un link compartido (#d=, ?inv= o ?v=) se ve como una invitación real; ?edit=1 le devuelve el panel al comprador */
 const GUEST=!!linkT||!!invQ||qs.has('v'),EDIT=qs.has('edit')&&qs.get('edit')!=='0',GUESTV=GUEST&&!EDIT;

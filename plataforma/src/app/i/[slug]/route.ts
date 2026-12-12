@@ -1,3 +1,7 @@
+import { and, desc, eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { guestbook } from "@/db/schema";
 import { TIPO_LABEL, mediaUrls } from "@/domain/invitations";
 import { groupByToken, invitationBySlug, isLive } from "@/invitation/load";
 import { notAvailableHtml } from "@/invitation/pages";
@@ -35,6 +39,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
   const group = await groupByToken(inv.id, token);
   const q = group ? `?g=${group.token}` : "";
 
+  const firmas = await db.query.guestbook.findMany({
+    where: and(eq(guestbook.invitationId, inv.id), eq(guestbook.hidden, false)),
+    orderBy: desc(guestbook.createdAt),
+    limit: 40,
+    columns: { name: true, message: true },
+  });
+
   const html = renderInvitation(
     {
       mode: "guest",
@@ -43,6 +54,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
       data: inv.data,
       media: await mediaUrls(inv),
       group: group ? { grupo: group.name, cupo: group.seats, miembros: group.members } : null,
+      firmas: firmas.map((f) => ({ m: f.message, a: f.name })),
       publicUrl: appUrl(`/i/${inv.slug}`),
       api: live ? { rsvp: `/api/i/${inv.slug}/rsvp${q}`, firma: `/api/i/${inv.slug}/firma` } : {},
     },

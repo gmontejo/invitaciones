@@ -218,7 +218,7 @@ export function PhotoBooth({ token, title }: { token: string; title: string }) {
             {error ? <p role="alert" className="text-sm text-[#ffb4a8]">{error}</p> : null}
             <div className="grid grid-cols-2 gap-3">
               <button className="btn border border-white/30 text-white" onClick={retake} disabled={phase === "sending"}>Otra</button>
-              <button className="btn btn-primary" onClick={send} disabled={phase === "sending"}>
+              <button className="btn btn-accent" onClick={send} disabled={phase === "sending"}>
                 {phase === "sending" ? "Subiendo…" : "Subir foto"}
               </button>
             </div>

@@ -9,6 +9,7 @@ export type InvConfig = {
   group?: { grupo: string; cupo: number; miembros: string } | null;
   final?: boolean;
   publicUrl?: string;
+  firmas?: { m: string; a: string }[];
   api: { save?: string; media?: string; rsvp?: string; firma?: string };
 };
 

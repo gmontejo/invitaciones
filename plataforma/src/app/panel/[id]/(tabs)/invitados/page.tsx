@@ -1,4 +1,5 @@
 import { asc, desc, eq } from "drizzle-orm";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AddGroupsForm } from "@/components/add-groups-form";
@@ -6,10 +7,11 @@ import { CopyButton } from "@/components/copy-button";
 import { db } from "@/db";
 import { guestbook, guestGroups, rsvps } from "@/db/schema";
 import { rsvpTotals } from "@/domain/groups";
-import { getOwnedInvitation, stageOf } from "@/domain/invitations";
-import { deleteGroupAction, toggleGuestbookAction, updateGroupAction } from "@/lib/actions/invitations";
+import { getOwnedInvitation, hasProduct, stageOf } from "@/domain/invitations";
+import { PRODUCTS } from "@/domain/pricing";
+import { deleteGroupAction, rotateWallTokenAction, toggleGuestbookAction, updateGroupAction } from "@/lib/actions/invitations";
 import { requireUser } from "@/lib/session";
-import { appUrl } from "@/lib/utils";
+import { appUrl, formatPesos } from "@/lib/utils";
 
 const fmt = new Intl.DateTimeFormat("es-AR", {
   day: "numeric",
@@ -49,7 +51,9 @@ export default async function GuestsPage({ params }: { params: Promise<{ id: str
           <div>
             <h2 className="display text-3xl">Respuestas</h2>
             <p className="mt-1 text-muted">
-              {totals.going} van · {totals.notGoing} no pueden · {totals.pendingGroups} grupos sin responder
+              {totals.going} {totals.going === 1 ? "va" : "van"} · {totals.notGoing} no{" "}
+              {totals.notGoing === 1 ? "puede" : "pueden"} · {totals.pendingGroups}{" "}
+              {totals.pendingGroups === 1 ? "grupo sin responder" : "grupos sin responder"}
             </p>
           </div>
           {answers.length ? (
@@ -103,6 +107,7 @@ export default async function GuestsPage({ params }: { params: Promise<{ id: str
                       <span>
                         <b className="font-semibold">{g.name}</b>{" "}
                         <span className="text-sm text-muted">· {g.seats} {g.seats === 1 ? "lugar" : "lugares"}{g.tableName ? ` · Mesa ${g.tableName}` : ""}</span>
+                        {g.checkedInAt ? <span className="chip ml-2 bg-ok-soft text-ok">Llegó</span> : null}
                         <span className={`chip ml-2 ${answer ? (answer.going ? "bg-ok-soft text-ok" : "bg-paper-2 text-muted") : "bg-warn-soft text-warn"}`}>
                           {answer ? (answer.going ? `Van ${answer.going}` : "No van") : "Sin responder"}
                         </span>
@@ -132,6 +137,38 @@ export default async function GuestsPage({ params }: { params: Promise<{ id: str
             })}
           </ul>
         ) : null}
+      </section>
+
+      <section>
+        <h2 className="display text-3xl">Lista de puerta</h2>
+        {hasProduct(inv, "checkin") ? (
+          <div className="card mt-5 p-6">
+            <p className="max-w-2xl text-muted">
+              Mandale este link a quien reciba en la entrada. Busca el apellido, toca Llegaron y ve la mesa en
+              grande. Cargá la mesa de cada grupo abriéndolo en la lista de arriba.
+            </p>
+            <p className="mt-3 text-sm">
+              Llegaron <b>{groups.filter((g) => g.checkedInAt).length}</b> de {groups.length}{" "}
+              {groups.length === 1 ? "grupo" : "grupos"}.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href={`/puerta/${inv.doorToken}`} target="_blank" className="btn btn-primary btn-sm">Abrir lista de puerta</a>
+              <CopyButton text={appUrl(`/puerta/${inv.doorToken}`)} label="Copiar link" className="btn btn-line btn-sm" />
+            </div>
+            <form action={rotateWallTokenAction} className="mt-4">
+              <input type="hidden" name="id" value={inv.id} />
+              <input type="hidden" name="which" value="door" />
+              <button className="text-sm text-muted underline underline-offset-4">Generar un link nuevo (el anterior deja de andar)</button>
+            </form>
+          </div>
+        ) : (
+          <div className="card mt-5 flex flex-wrap items-center justify-between gap-4 p-6">
+            <p className="max-w-xl text-muted">{PRODUCTS.checkin.short}</p>
+            <Link href={`/panel/${inv.id}/pagar?sumar=checkin`} className="btn btn-line btn-sm">
+              Sumar por {formatPesos(PRODUCTS.checkin.priceCents)}
+            </Link>
+          </div>
+        )}
       </section>
 
       <section>

@@ -117,6 +117,8 @@ export const invitations = pgTable(
     photoToken: text("photo_token").notNull(),
     /** Secreto de la pantalla que muestra las fotos en vivo. */
     wallToken: text("wall_token").notNull(),
+    /** Secreto de la lista de puerta (check-in). */
+    doorToken: text("door_token").notNull(),
     /** Hasta cuándo se guardan las fotos de los invitados. */
     photosExpireAt: timestamp("photos_expire_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -126,6 +128,7 @@ export const invitations = pgTable(
     uniqueIndex("invitations_slug_unique").on(t.slug),
     uniqueIndex("invitations_photo_token_unique").on(t.photoToken),
     uniqueIndex("invitations_wall_token_unique").on(t.wallToken),
+    uniqueIndex("invitations_door_token_unique").on(t.doorToken),
     index("invitations_owner_idx").on(t.ownerId),
   ],
 );

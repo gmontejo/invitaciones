@@ -22,7 +22,7 @@ export default async function PayPage({
   const keys: ProductKey[] = [...(have.has("base") ? [] : (["base"] as ProductKey[])), ...EXTRA_KEYS, ...(have.has("base") ? [] : (["combo"] as ProductKey[]))];
   const preselect: ProductKey[] = [];
   if (!have.has("base")) preselect.push("base");
-  if (isProductKey(sumar) && !have.has(sumar)) preselect.push(sumar);
+  if (isProductKey(sumar) && !have.has(sumar) && !PRODUCTS[sumar].soon) preselect.push(sumar);
 
   return (
     <div className="max-w-3xl">

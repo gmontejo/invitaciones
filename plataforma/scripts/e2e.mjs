@@ -114,10 +114,11 @@ try {
     await guest.close();
   });
 
-  await step("pagar base + fotos + cartel (prueba)", async () => {
+  await step("pagar base + fotos + cartel + puerta (prueba)", async () => {
     await page.goto(`${BASE}/panel/${id}/pagar`);
     await page.locator('input[name="items"][value="fotos"]').check({ force: true });
     await page.locator('input[name="items"][value="cartel"]').check({ force: true });
+    await page.locator('input[name="items"][value="checkin"]').check({ force: true });
     await shot(page, "06-pagar");
     await page.getByRole("button", { name: /pagar/i }).click();
     await page.waitForURL(/\/pago-prueba\//);
@@ -142,6 +143,10 @@ try {
     await page.getByText("Familia Pérez").first().waitFor();
     const wa = await page.locator('a[href*="wa.me"]').first().getAttribute("href");
     groupUrl = decodeURIComponent(wa).match(/https?:\/\/\S+\?g=[a-z0-9]+/)[0];
+    await page.getByText("Familia Pérez").first().click();
+    await page.locator('input[name="tableName"]').first().fill("4");
+    await page.getByRole("button", { name: "Guardar" }).first().click();
+    await page.waitForTimeout(500);
   });
 
   await step("invitado abre su link y confirma", async () => {
@@ -220,6 +225,21 @@ try {
     await page.getByRole("button", { name: "Mostrar" }).first().waitFor();
     const cartel = await page.request.get(`${BASE}/panel/${id}/fotos/cartel`);
     if (!cartel.ok()) throw new Error(`cartel ${cartel.status()}`);
+  });
+
+  await step("lista de puerta", async () => {
+    await page.goto(`${BASE}/panel/${id}/invitados`);
+    const href = await page.getByRole("link", { name: /abrir lista de puerta/i }).getAttribute("href");
+    const door = await browser.newPage(phone);
+    watch(door, "puerta");
+    await door.goto(BASE + href);
+    await door.getByLabel("Buscar").fill("perez");
+    await door.getByRole("button", { name: "Llegaron" }).first().click();
+    await door.getByText("Bienvenidos").waitFor();
+    await door.screenshot({ path: `${OUT}/15b-puerta.png` });
+    await door.close();
+    await page.reload();
+    await page.getByText("Llegó").first().waitFor();
   });
 
   await step("panel en el celu", async () => {

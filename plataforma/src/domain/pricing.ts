@@ -1,6 +1,6 @@
 /**
  * Precios en centavos de peso. La base es barata a propósito; lo que suma
- * valor (fotos en vivo, recordatorios, check-in) se cobra aparte.
+ * valor (fotos en vivo, lista de puerta) se cobra aparte.
  */
 
 export type ProductKey =
@@ -21,6 +21,8 @@ export type Product = {
   includes?: ProductKey[];
   /** Hace falta tener antes estos productos. */
   requires?: ProductKey[];
+  /** Se muestra pero todavía no se vende. */
+  soon?: boolean;
 };
 
 export const PRODUCTS: Record<ProductKey, Product> = {
@@ -45,11 +47,13 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     short: "Aviso por WhatsApp a quien no confirmó, y el recordatorio del día anterior.",
     priceCents: 6_990_00,
     requires: ["base"],
+    // Necesita la API de WhatsApp Business: hasta tenerla no se cobra.
+    soon: true,
   },
   checkin: {
     key: "checkin",
-    name: "Check-in con QR y mesa",
-    short: "Cada grupo recibe su QR; en la puerta se escanea y le dice su mesa.",
+    name: "Lista de puerta con mesas",
+    short: "En la entrada buscan el apellido, marcan que llegaron y les dicen su mesa. Vos ves quién llegó.",
     priceCents: 9_990_00,
     requires: ["base"],
   },
@@ -70,9 +74,9 @@ export const PRODUCTS: Record<ProductKey, Product> = {
   combo: {
     key: "combo",
     name: "Combo fiesta completa",
-    short: "Invitación + fotos en vivo + recordatorios + check-in + cartel.",
+    short: "Invitación + fotos en vivo + fotos por 1 año + lista de puerta + cartel.",
     priceCents: 44_990_00,
-    includes: ["base", "fotos", "recordatorios", "checkin", "cartel"],
+    includes: ["base", "fotos", "fotos_1a", "checkin", "cartel"],
   },
 };
 
@@ -111,6 +115,7 @@ export function priceCart(
   const items: ProductKey[] = [];
   for (const raw of requested) {
     if (!isProductKey(raw)) return { ok: false, error: `Producto desconocido: ${raw}` };
+    if (PRODUCTS[raw].soon) return { ok: false, error: `${PRODUCTS[raw].name} todavía no está disponible.` };
     if (have.has(raw) || items.includes(raw)) continue;
     items.push(raw);
   }

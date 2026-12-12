@@ -66,6 +66,7 @@ export async function createInvitation(
       slug,
       photoToken: randomToken(18),
       wallToken: randomToken(18),
+      doorToken: randomToken(18),
     })
     .returning();
   return row!;
