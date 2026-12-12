@@ -1009,8 +1009,8 @@ function epNote(){const k=epKind(),w=waNum(),then=w?' Mientras tanto, las respue
   google:'Ese link de Google no recibe respuestas. Pegá el link de la app web de Apps Script (termina en /exec).'+then,
   dev:'Ese es el link de prueba (/dev), que solo te funciona a vos. Usá el de la implementación, que termina en /exec.'+then,
   gasbad:'Al link de Apps Script le falta el final: tiene que terminar en /exec.'+then,fsbad:'El link de Formspree tiene que ser el del formulario: https://formspree.io/f/…'+then,
-  none:w?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, las respuestas no le llegan a nadie. Cargá al menos tu WhatsApp antes de compartir.'};
- return {t:M[k],warn:!['gas','fs'].includes(k)&&!(k==='none'&&w)}}
+  none:w?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Opcional: con tu WhatsApp alcanza para recibir las respuestas.'};
+ return {t:M[k],warn:!['gas','fs','none'].includes(k)}}
 function updEpNote(){const n=$('epNote');if(!n)return;const o=epNote();n.textContent=o.t;n.classList.toggle('warn',o.warn)}
 /* script listo para pegar en Apps Script */
 const GAS=`function doPost(e) {
