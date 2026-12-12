@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>QA</title>
+<style>html,body{margin:0;background:#888}#f{display:block;border:0;background:#fff}</style></head>
+<body>
+<iframe id="f"></iframe>
+<script>
+const q=new URLSearchParams(location.search);
+const w=+q.get('w')||375,h=+q.get('h')||760,ev=q.get('ev')||'casamiento',y=+q.get('y')||0,open=q.get('open')==='1',sel=q.get('sel'),pan=q.get('pan'),extra=q.get('q')||'';
+const f=document.getElementById('f');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
+f.src='index.html'+(extra?'?'+extra:'')+'#'+ev;
+f.onload=()=>{const W=f.contentWindow,D=f.contentDocument;
+ setTimeout(()=>{
+  if(open){D.getElementById('openEnv')?.click()}
+  setTimeout(()=>{const sc=D.getElementById('sc');
+   if(sel){D.querySelector(sel)?.scrollIntoView({block:'start'})}else if(sc){sc.scrollTop=y}
+   if(pan){D.getElementById('openPan')?.click();setTimeout(()=>{D.querySelector('[data-tab="'+pan+'"],[data-t="'+pan+'"]')?.click()},300)}
+   document.title='QA ready';
+  },open?1600:200)
+ },500)};
+</script></body></html>
