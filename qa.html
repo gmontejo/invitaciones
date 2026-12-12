@@ -17,7 +17,8 @@ setTimeout(()=>views.forEach(v0=>{let ev2=ev,v=v0;if(v0.includes('@')){[ev2,v]=v
   setTimeout(()=>{if(v!=='c')D.getElementById('openEnv')?.click();
    setTimeout(()=>{const sc=D.getElementById('sc');
     if(v.startsWith('p:')){D.getElementById('openPan')?.click();setTimeout(()=>D.querySelector('[data-tab="'+v.slice(2)+'"]')?.click(),300)}
-    else if(v.startsWith('s:')){D.querySelector(v.slice(2))?.scrollIntoView({block:'start'})}
+    else if(v==='ok'){const i=D.getElementById('pn0');if(i){i.value='Carla Gomez';i.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(()=>{D.querySelector('[data-go="0"][data-v="1"]')?.click();setTimeout(()=>{const f=D.getElementById('rf');f?.requestSubmit?f.requestSubmit():f?.dispatchEvent(new Event('submit',{cancelable:true}));setTimeout(()=>D.getElementById('s-rsvp')?.scrollIntoView({block:'start'}),900)},300)},200)}
+         else if(v.startsWith('s:')){D.querySelector(v.slice(2))?.scrollIntoView({block:'start'})}
     else if(v!=='c'&&sc){sc.scrollTop=+v; l.textContent+=' / '+sc.scrollHeight}
     if(++ready===views.length)document.title='QA listo';
    },v==='c'?100:3200)},600)};
