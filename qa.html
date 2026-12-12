@@ -10,9 +10,9 @@ const q=new URLSearchParams(location.search);
 const w=+q.get('w')||375,h=+q.get('h')||760,ev=q.get('ev')||'casamiento',extra=q.get('q')||'';
 const views=(q.get('v')||'c,0').split(',');
 let ready=0;const box=document.getElementById('w');
-setTimeout(()=>views.forEach(v=>{const c=document.createElement('div');c.className='c';const l=document.createElement('div');l.textContent=ev+' · '+w+'px · '+v;
+setTimeout(()=>views.forEach(v0=>{let ev2=ev,v=v0;if(v0.includes('@')){[ev2,v]=v0.split('@')}const c=document.createElement('div');c.className='c';const l=document.createElement('div');l.textContent=ev2+' · '+w+'px · '+v;
  const f=document.createElement('iframe');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
- f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+ev;
+ f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+ev2;
  f.onload=()=>{const D=f.contentDocument;try{D.defaultView.localStorage.clear()}catch(e){}
   setTimeout(()=>{if(v!=='c')D.getElementById('openEnv')?.click();
    setTimeout(()=>{const sc=D.getElementById('sc');
