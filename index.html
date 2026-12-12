@@ -147,6 +147,10 @@ img{display:block;max-width:100%}
 .cue i{display:block;width:1px;height:26px;margin-top:8px;background:linear-gradient(currentColor,transparent);transform-origin:top}
 @media (prefers-reduced-motion:no-preference){.cue i{animation:cue 2.4s ease-in-out infinite}}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* «Deslizá» no viaja en la tarjeta del sobre: aparece con un fundido cuando la tarjeta ya es la portada */
+.hero>.cue{transition:opacity .4s ease}
+.phone.opened:not(.settled) .hero>.cue{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero>.cue{transition:none}}
 .anim .hin>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .anim .hin>*:nth-child(2){animation-delay:.08s}.anim .hin>*:nth-child(3){animation-delay:.16s}.anim .hin>*:nth-child(4){animation-delay:.24s}.anim .hin>*:nth-child(5){animation-delay:.32s}.anim .hin>*:nth-child(6){animation-delay:.4s}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
@@ -481,6 +485,10 @@ body.guest .pan{display:none!important}
 .pan-h small{min-width:0;font-size:12.5px;color:#6a675f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #closePan{flex:none;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1;color:#444}
 #closePan:hover{background:#eeebe4}
+/* «Ver cómo queda»: mientras se edita, achica el panel para mirar la invitación */
+.pan-look{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #1c1c1a;background:#fff;color:#1c1c1a;font:600 13px Inter,sans-serif;white-space:nowrap}
+.pan-look[hidden]{display:none}
+@media(min-width:1000px){.pan-look{display:none!important}}
 /* pista del modo peek (la primera vez) */
 .pan-hint{position:absolute;left:50%;top:22px;transform:translate(-50%,-4px);padding:6px 12px;border-radius:999px;background:#1c1c1a;color:#faf9f6;font:600 12px/1.2 Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .pan-hint::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
@@ -501,6 +509,19 @@ body.guest .pan{display:none!important}
 .pan-b::-webkit-scrollbar{width:6px}
 .pan-b::-webkit-scrollbar-thumb{background:#cfcabf;border-radius:6px}
 .pan-b::-webkit-scrollbar-track{background:transparent}
+/* recuadro para copiar a mano cuando el navegador no deja copiar solo */
+.pan-cbox{flex:none;margin:0;padding:12px 16px 12px;border-top:1px solid #e6e2d9;background:#fff}
+.pan-cbox[hidden]{display:none}
+.pan-cbox-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.pan-cbox-h b{font-size:14px}
+.pan-cbox-h button{flex:none;width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:50%;font-size:22px;line-height:1;color:#444}
+.pan-cbox .pnote{margin:0 0 8px}
+.pan-cbox input,.pan-cbox textarea{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #d6d1c6;border-radius:10px;background:#faf9f6;color:#1c1c1a;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;text-overflow:ellipsis}
+.pan-cbox textarea{height:96px;resize:none;white-space:pre;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfcabf transparent}
+.pan-cbox input:focus,.pan-cbox textarea:focus{outline:none;border-color:#1c1c1a;box-shadow:0 0 0 3px rgba(28,28,26,.12)}
+.pan-wa{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;text-decoration:none;background:#1f6b45;border-color:#1f6b45;color:#fff}
+.pan-wa:hover{border-color:#14492f;background:#14492f}
+.pan-wa[hidden]{display:none}
 .pan-f{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e6e2d9;background:#f4f2ed}
 .pan-f .pbtn{display:block;width:100%;min-height:48px;font-size:14.5px;white-space:nowrap}
 .pan-fb{display:flex;flex-wrap:wrap;gap:8px}
@@ -512,8 +533,14 @@ body.guest .pan{display:none!important}
 .pan-fi{display:block;margin-bottom:12px}
 .pan-fi>span{display:block;font-size:13px;font-weight:500;margin-bottom:5px;color:#3b3934}
 .pan-fi input,.pan-fi textarea{display:block;width:100%;min-height:44px;padding:10px 12px;font-size:16px;border:1px solid #d6d1c6;border-radius:10px;background:#fff;color:#1c1c1a}
-.pan-fi textarea{min-height:80px;resize:vertical}
+/* los textos largos crecen con lo que se escribe: sin barra interna hasta 220 px */
+.pan-fi textarea{min-height:80px;max-height:220px;resize:none;field-sizing:content;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cfcabf transparent}
+.pan-fi textarea::-webkit-scrollbar{width:6px}
+.pan-fi textarea::-webkit-scrollbar-thumb{background:#cfcabf;border-radius:6px}
+.pan-fi textarea::-webkit-scrollbar-track{background:transparent}
 .pan-fi input:focus,.pan-fi textarea:focus{outline:none;border-color:#1c1c1a;box-shadow:0 0 0 3px rgba(28,28,26,.12)}
+.pan-fi input[aria-invalid=true],.pan-fi input[aria-invalid=true]:focus{border-color:#9a3a2a;box-shadow:0 0 0 3px rgba(154,58,42,.15)}
+.pan-err{margin:-6px 0 12px;font-size:13px;line-height:1.4;color:#9a3a2a}
 .pan-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .pan-three{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
 .pan-three .pan-fi:last-child{grid-column:1/-1}
@@ -578,6 +605,7 @@ pre.pcode{white-space:pre;overflow:auto;max-height:220px;font-size:11.5px;overfl
 .toast{position:fixed;z-index:90;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,10px);display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:min(calc(100% - 32px),408px);padding:12px 18px;border-radius:18px;background:#1c1c1a;color:#f6f3ec;font:500 14px/1.35 Inter,sans-serif;text-align:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.show.act{pointer-events:auto;padding:8px 8px 8px 18px}
+.toast span{min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:#f6f3ec;color:#1c1c1a;font:600 13px Inter,sans-serif}
 .toast button:focus-visible{outline:2px solid #f6f3ec;outline-offset:2px}
 @media(min-width:700px) and (min-height:700px){.toast{bottom:110px}}
@@ -628,9 +656,10 @@ body.guest .demo,body.ilink .stage-copy{display:none!important}
 </div>
 
 <section class="pan" id="pan" role="dialog" aria-modal="false" aria-labelledby="panT">
-  <div class="pan-h" id="panH"><button type="button" class="pan-grab" id="panPeek" aria-controls="pbody" aria-expanded="true" aria-label="Achicar el panel para ver la invitación"></button><div class="pan-ttl"><h2 id="panT" tabindex="-1">Personalizar</h2><small id="panSub" hidden></small></div><span class="pan-hint" id="phint" aria-hidden="true">Los cambios se ven en vivo: tocá acá para verlos</span><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
+  <div class="pan-h" id="panH"><button type="button" class="pan-grab" id="panPeek" aria-controls="pbody" aria-expanded="true" aria-label="Achicar el panel para ver la invitación"></button><div class="pan-ttl"><h2 id="panT" tabindex="-1">Personalizar</h2><small id="panSub" hidden></small></div><span class="pan-hint" id="phint" aria-hidden="true">Los cambios se ven en vivo: tocá acá para verlos</span><button type="button" class="pan-look" id="panLook" hidden>Ver cómo queda</button><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
   <div class="pan-tabs at-start" role="tablist" id="tabs" aria-label="Partes de la invitación"></div>
   <div class="pan-b" id="pbody"></div>
+  <div class="pan-cbox" id="cbox" role="group" aria-labelledby="cboxT" hidden><div class="pan-cbox-h"><b id="cboxT">Tu link</b><button type="button" id="cboxX" aria-label="Cerrar el recuadro">×</button></div><p class="pnote" id="cboxN"></p><div id="cboxF"></div><a class="pbtn pan-wa" id="cboxW" href="#" target="_blank" rel="noopener" hidden>Compartir por WhatsApp</a></div>
   <div class="pan-f"><button type="button" class="pbtn dark" id="copyLink">Copiar link para invitados</button></div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -722,7 +751,7 @@ const EV={
   firmas:[{m:'Bienvenido a la familia de la fe, Bauti. Te queremos mucho.',a:'Abu Clara'},{m:'Qué alegría acompañarlos. Ahí estaremos.',a:'Los Fernández'},{m:'Gracias por elegirnos como padrinos.',a:'Flor y Tomi'}],
   sec:{...BASE_SEC,padr:1,song:0,tag:0}}
 };
-const SECS=[['intro','Mensaje de bienvenida','Monograma, frase y foto principal'],['count','Cuenta regresiva','Con botones para agendar'],['place','Cuándo y dónde','Lugares con mapa y Waze'],['prog','Programa','Horarios de la noche'],['padr','Padrinos o testigos',''],['gal','Galería de fotos',''],['dress','Vestimenta','Con colores sugeridos'],['gift','Regalos','Alias y CBU para copiar'],['tag','Hashtag para fotos',''],['book','Libro de firmas','Mensajes de los invitados'],['rsvp','Confirmar asistencia','Por grupo, con menú especial'],['song','Pedir una canción','Dentro de la confirmación']];
+const SECS=[['intro','Mensaje de bienvenida','Monograma, frase y foto principal'],['count','Cuenta regresiva','Con botones para agendar'],['place','Cuándo y dónde','Lugares con mapa y Waze'],['prog','Programa',{bautismo:'Horarios del día',x:'Horarios de la noche'}],['padr','Padrinos o testigos',{casamiento:'Quiénes los acompañan',cumple:'Quiénes te acompañan',quince:'Padrinos y madrinas de la fiesta',bautismo:'Padrino y madrina'}],['gal','Galería de fotos','Hasta 4 fotos'],['dress','Vestimenta','Con colores sugeridos'],['gift','Regalos','Alias y CBU para copiar'],['tag','Hashtag para fotos','Para armar el álbum entre todos'],['book','Libro de firmas','Dedicatorias y buenos deseos'],['rsvp','Confirmar asistencia','Por grupo, con menú especial'],['song','Pedir una canción','Dentro de la confirmación']];
 const MENU=['Sin TACC','Vegetariano','Vegano','Otro'];
 
 /* ---------- estado ---------- */
@@ -1085,7 +1114,28 @@ function toast(t,ms,act){const e=$('toast'),sp=document.createElement('span');sp
  const p=$('pan'),onPan=p.classList.contains('on')&&!matchMedia('(min-width:1000px)').matches;
  e.style.bottom=onPan?(p.classList.contains('peek')?'calc(124px + env(safe-area-inset-bottom))':(p.offsetHeight+12)+'px'):'';
  e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show','act'),ms||Math.min(6000,2200+Math.max(0,t.length-40)*40))}
-async function copy(txt,label,okMsg){try{await navigator.clipboard.writeText(txt);toast(okMsg||label+' copiado ✓')}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(okMsg||label+' copiado ✓'):label+': '+txt)}}
+/* copia; si el navegador no deja, nunca vuelca un link largo en el aviso: lo deja en un campo seleccionado dentro del panel */
+async function copy(txt,label,okMsg,o={}){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+ if(ok){hideCbox();toast(okMsg||label+' copiado ✓');return}
+ const short=txt.length<=60&&!/\n/.test(txt);
+ if(!$('pan').classList.contains('on')||(short&&!o.title)){toast(short?label+': '+txt:'No pudimos copiarlo. Probá de nuevo.');return}
+ showCbox(txt,o)}
+const coarse=()=>matchMedia('(pointer:coarse)').matches;
+function showCbox(txt,o){const b=$('cbox'),multi=/\n/.test(txt),f=document.createElement(multi?'textarea':'input');
+ f.readOnly=true;f.value=txt;f.id='cboxI';f.setAttribute('aria-labelledby','cboxT');f.setAttribute('aria-describedby','cboxN');if(!multi){f.type='text';f.spellcheck=false}
+ $('cboxF').replaceChildren(f);$('cboxT').textContent=o.title||'Copialo desde acá';
+ $('cboxN').textContent=coarse()?`Mantené apretado ${multi?'el texto':'el link'} y elegí Copiar.`:`Ya está seleccionado: copialo con Ctrl+C (⌘C en Mac).`;
+ const w=$('cboxW');if(o.wa){w.href='https://wa.me/?text='+encodeURIComponent(o.wa);w.hidden=false}else{w.hidden=true;w.setAttribute('href','#')}
+ peek(false);b.hidden=false;f.focus({preventScroll:true});f.select();try{f.setSelectionRange(0,txt.length)}catch(e){}f.onfocus=()=>{f.select()};
+ toast('No pudimos copiarlo solo: te lo dejamos abajo para copiarlo a mano',5000)}
+function hideCbox(){const b=$('cbox');if(b&&!b.hidden){b.hidden=true;$('cboxF').replaceChildren()}}
+$('cboxX').onclick=()=>{hideCbox();$('copyLink').focus({preventScroll:true})};
+/* en el celular, el botón principal abre el menú de compartir del teléfono (que también ofrece Copiar) */
+const canNative=()=>typeof navigator.share==='function'&&coarse();
+const shareTxt=()=>`Invitación ${EVDE[tipo]} de ${nombres()}`;
+async function shareMain(){if(!canShare())return;const url=shareLink(),noMedia=Object.keys(photos).length||audioURL;
+ if(canNative()){try{await navigator.share({title:'Abrí tu invitación',text:shareTxt(),url});hideCbox();if(noMedia)toast('Listo: el link va sin fotos ni música');return}catch(e){if(e&&e.name==='AbortError')return}}
+ copy(url,'Link',noMedia?'Link copiado (sin fotos ni música)':'',{title:'Tu link para invitados',wa:shareTxt()+': '+url})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const k=b.dataset.copy;copy(k==='cbu'?String(d.cbu).replace(/\s/g,''):d[k],{alias:'Alias',cbu:'CBU',tag:'Hashtag'}[k])}
  const p=e.target.closest('[data-ev=cumple] .gal .ph');if(p)p.classList.toggle('c')});
 
@@ -1110,7 +1160,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)mu
 /* la tarjeta es la portada real en miniatura, desde debajo de la barra: mismas proporciones, así nada se corta y el morph es continuo */
 function fillLetter(){const L=$('letter'),t=$('top'),ph=$('ph'),e=$('env'),el=$('envl');if(!L||!t)return;
  const bar=e.offsetTop,W=ph.clientWidth,H=t.offsetHeight||ph.clientHeight,V=Math.max(1,H-bar);
- const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.style.height=H+'px';c.style.marginTop=-bar+'px';
+ const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.setAttribute('aria-hidden','true');c.inert=true;c.querySelector('.cue')?.remove();c.style.height=H+'px';c.style.marginTop=-bar+'px';
  const w=document.createElement('div');w.className='env-lh';w.style.width=W+'px';w.style.height=V+'px';w.append(c);L.replaceChildren(w);
  if(!W||!H)return;
  L.style.aspectRatio=W+' / '+V;const lw=L.offsetWidth,lh=L.offsetHeight;L.style.setProperty('--ls',(lw/W).toFixed(4));
@@ -1126,35 +1176,55 @@ function morphOut(done){const L=$('letter'),ph=$('ph'),t=$('top'),bar=$('env').o
 function openEnv(withMusic){if(opened)return;opened=true;const e=$('env');fillLetter();e.classList.add('open');$('ph').classList.add('opened');$('sc').inert=false;$('dock').inert=false;if(RM.matches){$('ph').classList.add('anim');setTimeout(()=>$('ph').classList.remove('anim'),1600)}
  if(withMusic)music(true);
  document.querySelectorAll('.rv').forEach(x=>x.classList.remove('is-in'));observe();
- const fin=()=>{e.classList.add('gone');updDock();$('top').querySelector('h1')?.setAttribute('tabindex','-1');if(withMusic!==false)$('top').querySelector('h1')?.focus({preventScroll:true})};
+ const fin=()=>{e.classList.add('gone');$('ph').classList.add('settled');updDock();$('top').querySelector('h1')?.setAttribute('tabindex','-1');if(withMusic!==false)$('top').querySelector('h1')?.focus({preventScroll:true})};
  if(RM.matches)setTimeout(fin,320);else{setTimeout(()=>e.classList.add('zoom'),1150);setTimeout(()=>morphOut(fin),1350)}}
 $('openEnv').onclick=()=>openEnv(true);$('envl').onclick=()=>openEnv(true);
-function replayEnv(){opened=false;$('sc').inert=true;$('dock').inert=true;const e=$('env');e.classList.add('nt');e.classList.remove('gone','open','zoom');$('letter').style.visibility='';document.querySelectorAll('.env-morph').forEach(x=>x.remove());void e.offsetWidth;e.classList.remove('nt');$('ph').classList.remove('opened');$('sc').scrollTop=0;updDock();closePan();setTimeout(()=>$('openEnv').focus(),50)}
+function replayEnv(){opened=false;$('sc').inert=true;$('dock').inert=true;const e=$('env');e.classList.add('nt');e.classList.remove('gone','open','zoom');$('letter').style.visibility='';document.querySelectorAll('.env-morph').forEach(x=>x.remove());void e.offsetWidth;e.classList.remove('nt');$('ph').classList.remove('opened','settled');$('sc').scrollTop=0;updDock();closePan();setTimeout(()=>$('openEnv').focus(),50)}
 
 /* ---------- panel ---------- */
 let tab='evento',lastFocus=null;
 const TABS=[['evento','Evento'],['estilo','Estilo'],['textos','Textos'],['fecha','Fecha'],['fotos','Fotos'],['secs','Secciones']];
-function peek(on){const p=$('pan');p.classList.toggle('peek',on);const sb=$('panSub');sb.textContent=on?'Tocá para seguir editando':'';sb.hidden=!on;if(on)$('panH').classList.remove('hinting');const g=$('panPeek');g.setAttribute('aria-expanded',String(!on));g.setAttribute('aria-label',on?'Agrandar el panel':'Achicar el panel para ver la invitación')}
+function peek(on){const p=$('pan');p.classList.toggle('peek',on);if(on)hideLook();const sb=$('panSub');sb.textContent=on?'Tocá para seguir editando':'';sb.hidden=!on;if(on)$('panH').classList.remove('hinting');const g=$('panPeek');g.setAttribute('aria-expanded',String(!on));g.setAttribute('aria-label',on?'Agrandar el panel':'Achicar el panel para ver la invitación')}
 /* marcas sueltas dentro del mismo objeto guardado */
 const flags={};
 function flag(k,set){if(set){flags[k]=1;if(store)try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.flags=Object.assign(all.flags||{},{[k]:1});store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}return}if(flags[k])return true;try{return !!JSON.parse(store?.getItem('invitacion-v3')||'{}').flags?.[k]}catch(e){return false}}
 let hintT;
 function peekHint(){if(matchMedia('(min-width:1000px)').matches||flag('peekHint'))return;flag('peekHint',1);const h=$('panH');h.classList.add('hinting');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('hinting'),3000)}
 function openPan(){if(GUESTV)return;lastFocus=document.activeElement;peek(false);$('pan').classList.add('on');document.body.classList.add('pside');$('openPan').setAttribute('aria-expanded','true');renderPan();requestAnimationFrame(()=>showTab(false));peekHint();setTimeout(()=>$('panT').focus({preventScroll:true}),60)}
-$('panH').onclick=e=>{if(e.target.closest('#closePan'))return;if(matchMedia('(min-width:1000px)').matches)return;peek(!$('pan').classList.contains('peek'))};
-function closePan(){if(!$('pan').classList.contains('on'))return;peek(false);$('pan').classList.remove('on');document.body.classList.remove('pside');$('openPan').setAttribute('aria-expanded','false');(lastFocus&&document.contains(lastFocus)?lastFocus:$('openPan')).focus({preventScroll:true})}
+$('panH').onclick=e=>{if(e.target.closest('#closePan,#panLook'))return;if(matchMedia('(min-width:1000px)').matches)return;const back=$('pan').classList.contains('peek');peek(!back);
+ if(back&&lookK){const f=$('pbody').querySelector(`[data-k="${lookK}"]`);lookK=null;f?.focus({preventScroll:true})}};
+function closePan(){if(!$('pan').classList.contains('on'))return;peek(false);hideLook();hideCbox();lookK=null;$('pan').classList.remove('on');document.body.classList.remove('pside');$('openPan').setAttribute('aria-expanded','false');(lastFocus&&document.contains(lastFocus)?lastFocus:$('openPan')).focus({preventScroll:true})}
 $('openPan').onclick=()=>{if(GUESTV)return;$('pan').classList.contains('on')?closePan():openPan()};$('sideBtn').onclick=openPan;$('closePan').onclick=closePan;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pan').classList.contains('on'))closePan()});
 const F=(k,l,o={})=>`<label class="pan-fi"><span>${l}</span>${o.area?`<textarea data-k="${k}" maxlength="${o.max||300}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.rows?` rows="${o.rows}"`:''}>${esc(getK(k))}</textarea>`:`<input data-k="${k}" type="${o.type||'text'}" value="${esc(getK(k))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.mx}"`:''} maxlength="${o.max||80}" ${o.type==='tel'?'inputmode="tel"':''}>`}</label>`;
 function listHTML(){const G=parseLista();if(!G.length)return '';return `<div class="gbar"><span>${G.length} ${G.length===1?'grupo':'grupos'}</span><button type="button" class="pbtn dark" id="glAll">Copiar todos</button></div><ul class="glist">${G.map((g,i)=>`<li><span><b>${esc(g.grupo)}</b><small>${g.cupo} ${g.cupo===1?'lugar':'lugares'}${g.miembros?' · '+esc(g.miembros):''}</small></span><button type="button" class="pbtn" data-gl="${i}" aria-label="Copiar link de ${esc(g.grupo)}">Copiar</button></li>`).join('')}</ul>`}
-/* no se comparte un link que no puede recibir respuestas */
+/* no se comparte un link que no puede recibir respuestas: el campo queda marcado hasta que tenga un número */
+let waBad=false;
+const waInv=()=>waBad&&!waNum()&&!epOK();
+function updWa(){const f=$('pbody').querySelector('[data-k=wa]'),m=$('waErr');if(waBad&&!waInv())waBad=false;const bad=waInv();if(f){if(bad){f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','waErr')}else{f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby')}}if(m)m.hidden=!bad}
 function canShare(){if(!d.sec.rsvp||epOK()||waNum())return true;
- tab='textos';peek(false);renderPan();showTab(false);const f=$('pbody').querySelector('[data-k=wa]');panTo(f);f?.focus({preventScroll:true});
+ waBad=true;tab='textos';peek(false);renderPan();showTab(false);updWa();const f=$('pbody').querySelector('[data-k=wa]');panTo(f);f?.focus({preventScroll:true});
  toast('Antes de compartir, cargá tu WhatsApp o el link de confirmaciones: si no, las respuestas no te llegan',6000);return false}
+/* edición en vivo: lo que se edita queda a la vista en la franja de arriba del panel; si no entra, «Ver cómo queda» achica el panel */
+const EDIT_EL={n1:'#top h1',n2:'#top h1',edad:'#top h1',kicker:'#top .kick',frase:'#s-intro .quote',firma:'#s-intro .sign',dress:'#s-dress .sh h2',dressNota:'#s-dress>p',regalo:'#s-gift>p',alias:'#s-gift .cheque',cbu:'#s-gift .cheque',titular:'#s-gift .cheque',cuenta:'#s-gift .cheque',tag:'#s-tag .htag',fecha:'#s-count'};
+function editEl(k){const m=/^(lug|prog)\.(\d+)\./.exec(k||'');if(m)return document.querySelectorAll(m[1]==='lug'?'#s-place .card':'#s-prog .prog li')[+m[2]]||null;return EDIT_EL[k]?document.querySelector(EDIT_EL[k]):null}
+let editK=null,editGo=null,lookK=null;
+const isDesk=()=>matchMedia('(min-width:1000px)').matches;
+function showEdit(k,go,smooth){if(!opened)return;const sc=$('sc'),p=$('pan'),el=editEl(k)||$(go);if(!el||!sc)return;editK=k||null;editGo=go;
+ const b=sc.getBoundingClientRect(),mob=p.classList.contains('on')&&!isDesk(),strip=mob&&!p.classList.contains('peek');
+ /* la franja va de debajo de la barra y la nav hasta 12 px antes del panel (el alto del panel no depende de su animación) */
+ const top=b.top+scOff()+8,bot=Math.min(b.bottom,mob?innerHeight-(strip?p.offsetHeight:112):b.bottom)-12,room=bot-top,r=el.getBoundingClientRect();
+ const y=r.height<=room?(strip?r.bottom-bot:(r.top+r.bottom-top-bot)/2):r.top-top;
+ scrollBox(sc,sc.scrollTop+y,smooth);$('panLook').hidden=!strip}
+function hideLook(){$('panLook').hidden=true}
+$('panLook').onclick=e=>{e.stopPropagation();lookK=editK;peek(true);showEdit(editK,editGo,!RM.matches)};
+/* los textos largos crecen solos (respaldo para navegadores sin field-sizing) */
+const FSZ=!!(window.CSS&&CSS.supports&&CSS.supports('field-sizing','content'));
+function grow(t){if(FSZ||!t||t.tagName!=='TEXTAREA')return;t.style.height='auto';const h=t.scrollHeight;if(h)t.style.height=Math.min(220,Math.max(80,h+2))+'px'}
 function getK(k){return k.split('.').reduce((o,p)=>o==null?'':o[p],d)??''}
 function setK(k,v){const p=k.split('.');let o=d;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=v}
 function renderPan(){
- renderTabs();
+ renderTabs();hideLook();editK=null;
  $('pbody').setAttribute('role','tabpanel');$('pbody').setAttribute('aria-labelledby','tab-'+tab);
  let h='';
  if(tab==='evento'){
@@ -1163,7 +1233,7 @@ function renderPan(){
   <div class="pan-g"><h3>Tu link de edición</h3><p class="pnote">Guardá este link para seguir editando más tarde. No se lo mandes a tus invitados.</p><button type="button" class="pbtn" id="edLink">Copiar mi link de edición</button></div>
   ${QA?`<div class="pan-g"><h3>Prueba · Textos largos</h3><p class="pnote">Solo en modo de prueba: mirá cómo se acomodan nombres largos sin cortarse.</p><button type="button" class="pbtn" id="longN">Probar nombres largos</button></div>`:''}
   <div class="pan-g pan-end"><p class="pnote" id="saveNote">${saveTxt()}</p><button type="button" class="linkish danger" id="reset" aria-expanded="false" aria-controls="resetQ">Volver al ejemplo</button>
-  <div class="pan-confirm" id="resetQ" hidden><p id="resetQt" tabindex="-1">¿Borrar tus cambios ${EVDE[tipo]}? Se pierden textos, fechas, estilo y firmas.</p><div class="pan-fb"><button type="button" class="pbtn dark" id="resetYes">Sí, volver al ejemplo</button><button type="button" class="pbtn" id="resetNo">Cancelar</button></div></div></div>`;
+  <div class="pan-confirm" id="resetQ" role="group" aria-labelledby="resetQt" hidden><p id="resetQt">¿Borrar tus cambios ${EVDE[tipo]}? Se pierden textos, fechas, estilo y firmas.</p><div class="pan-fb"><button type="button" class="pbtn dark" id="resetYes">Sí, volver al ejemplo</button><button type="button" class="pbtn" id="resetNo">Cancelar</button></div></div></div>`;
  }else if(tab==='estilo'){
   h=`<div class="pan-g"><h3>Estilos para ${LABEL[tipo].toLowerCase()}</h3><div class="scards">${STY[tipo].map((s,i)=>`<button type="button" class="scard" data-st="${i}" aria-pressed="${i===est[tipo]}"><span class="pan-pv" style="background:${s.paper};color:${s.ink};border:1px solid rgba(0,0,0,.08)"><em style="font-family:${esc(FONTS[tipo].fd)}">Aa</em><span><i style="background:${s.ink}"></i><i style="background:${s.acc}"></i><i style="background:${s.paper2}"></i><i style="background:${s.seal}"></i></span></span><span><b>${s.n}</b><small>${s.x}</small></span></button>`).join('')}</div></div>
   <p class="pnote">Cada estilo cambia paleta, sobre, lacre y fondos. Las tipografías son las propias de cada tipo de evento.</p>`;
@@ -1171,7 +1241,7 @@ function renderPan(){
   const names=tipo==='casamiento'?`<div class="pan-two">${F('n1','Nombre 1',{max:30})}${F('n2','Nombre 2',{max:30})}</div>`:tipo==='cumple'?`<div class="pan-two">${F('n1','Nombre',{max:30})}${F('edad','Edad',{max:3})}</div>`:F('n1','Nombre',{max:30});
   h=`<fieldset class="pan-g" data-go="top"><legend>Portada</legend>${names}${F('kicker','Frase de portada',{max:40})}</fieldset>
   <fieldset class="pan-g" data-go="s-intro"><legend>Mensaje</legend>${F('frase','Mensaje de bienvenida',{area:1,max:220})}${F('firma','Firma',{max:40})}</fieldset>
-  <fieldset class="pan-g" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}
+  <fieldset class="pan-g" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}<p class="pan-err" id="waErr" hidden>Falta tu WhatsApp: sin él, las confirmaciones no te llegan.</p>
   ${F('endpoint','Dónde recibís las confirmaciones (app web de Apps Script o Formspree, opcional)',{type:'url',ph:'https://script.google.com/macros/s/…/exec',max:300})}
   <p class="pnote${epNote().warn?' warn':''}" id="epNote">${esc(epNote().t)}</p>
   <details class="pdet"><summary>Cómo armar tu planilla de confirmaciones</summary><div><ol class="psteps"><li>Creá una planilla nueva en Google Sheets.</li><li>Andá a <b>Extensiones › Apps Script</b>, borrá lo que haya y pegá este script.</li><li>Tocá <b>Implementar › Nueva implementación</b>, elegí el tipo <b>App web</b> y en «Quién tiene acceso» poné <b>Cualquier persona</b>. Implementá y autorizá el acceso.</li><li>Copiá la URL de la app web (termina en <b>/exec</b>) y pegala arriba. Cada respuesta suma una fila con fecha, grupo, nombres, asistencia, menú, mensaje y canción.</li></ol><pre class="pcode" id="gasCode">${esc(GAS)}</pre><button type="button" class="pbtn" id="cpGas">Copiar script</button></div></details></fieldset>
@@ -1193,9 +1263,10 @@ function renderPan(){
   h=`<div class="pan-g"><h3>Tus fotos</h3><p class="pnote">Elegí fotos de tu celular o compu: aparecen al instante en esta vista. Las fotos y la canción que subas acá no viajan en el link para invitados: tus invitados ven textos, fechas y estilo.</p>${SL.map(([k,l,x])=>`<div class="pan-slot"><span class="pan-th" ${photos[k]?`style="background-image:url('${esc(photos[k])}')"`:''}>${photos[k]?'':`<span style="font:italic 500 15px/1 ${esc(FONTS[tipo].fd)};color:#8a867d">${monoHTML()}</span>`}</span><span><b>${l}</b>${x?`<small>${x}</small>`:''}</span><span class="pan-acts"><label class="pan-up">${photos[k]?'Cambiar':'Subí tu foto'}<input type="file" accept="image/*" data-ph="${k}" aria-label="Subí tu foto: ${l}"></label>${photos[k]?`<button type="button" class="pbtn" data-rmph="${k}" aria-label="Quitar ${l}">Quitar</button>`:''}</span></div>`).join('')}</div>
   <div class="pan-g"><h3>Música</h3><p class="pnote">Subí un mp3 y suena al abrir el sobre. Sin archivo, suena una música ambiente suave.</p><div class="pan-slot"><span class="pan-th">♪</span><span><b>${audioURL?esc(audioName):'Sin canción cargada'}</b><small>${audioURL?'Lista para sonar':'Formato mp3 o m4a'}</small></span><span class="pan-acts"><label class="pan-up">${audioURL?'Cambiar':'Subir canción'}<input type="file" accept="audio/*" id="audIn" aria-label="Subir canción"></label>${audioURL?'<button type="button" class="pbtn" id="audRm">Quitar</button>':''}</span></div>${F('tema','Nombre del tema (se ve en el botón de música)',{ph:'Ej.: Perfect, Ed Sheeran',max:50})}</div>`;
  }else{
-  h=`<div class="pan-g"><h3>Qué secciones mostrar</h3>${SECS.map(([k,l,x])=>`<label class="pan-tog"><span>${l}${x?`<small>${x}</small>`:''}</span><input type="checkbox" data-sec="${k}" ${d.sec[k]?'checked':''}></label>`).join('')}</div>`;
+  h=`<div class="pan-g"><h3>Qué secciones mostrar</h3>${SECS.map(([k,l,x])=>{x=typeof x==='string'?x:(x[tipo]||x.x);return `<label class="pan-tog"><span>${l}<small>${x}</small></span><input type="checkbox" data-sec="${k}" ${d.sec[k]?'checked':''}></label>`}).join('')}</div>`;
  }
  $('pbody').innerHTML=h;
+ $('pbody').querySelectorAll('textarea').forEach(grow);updWa();
 }
 /* las pestañas se crean una vez y después solo cambian de estado: así el foco no se pierde */
 function renderTabs(){const T=$('tabs');if(!T.children.length)T.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" id="tab-${k}" aria-controls="pbody" data-tab="${k}">${l}</button>`).join('');
@@ -1207,14 +1278,14 @@ $('tabs').addEventListener('scroll',tabFade,{passive:true});addEventListener('re
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;peek(false);renderPan();showTab(false);$('pbody').scrollTop=0}};
 $('tabs').onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const i=TABS.findIndex(t=>t[0]===tab);tab=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length][0];renderPan();showTab(true)};
 let rT;
-$('pbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;let v=t.value;if(k==='fecha'&&!v)return;if(k==='cupo'){v=Math.max(1,Math.min(20,+v||1))}
+$('pbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;grow(t);let v=t.value;if(k==='fecha'&&!v)return;if(k==='cupo'){v=Math.max(1,Math.min(20,+v||1))}
  setK(k,v);if(k==='lug.0.hora'&&d.lug.length){}
  if(k==='miembros'||k==='cupo'||k==='grupo')resetRsvp();
  if(k==='tema')musLabel();
  if(k==='lista'){persist();$('lstOut').innerHTML=listHTML();return}
- if(k==='endpoint'||k==='wa')updEpNote();
- persist();clearTimeout(rT);rT=setTimeout(()=>render(true),k==='fecha'?0:90)});
-$('pbody').addEventListener('focusin',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(!opened)openEnv(false);goTo($(g.dataset.go))});
+ if(k==='endpoint'||k==='wa'){updEpNote();updWa()}
+ persist();clearTimeout(rT);rT=setTimeout(()=>{render(true);const g=t.closest('[data-go]');if(g&&t.isConnected)showEdit(k,g.dataset.go,false)},k==='fecha'?0:90)});
+$('pbody').addEventListener('focusin',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(!opened)openEnv(false);showEdit(e.target.dataset.k,g.dataset.go,!RM.matches)});
 $('pbody').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.sec){d.sec[t.dataset.sec]=t.checked?1:0;persist();render(true);if(t.checked&&!opened)openEnv(false);const s=$('s-'+t.dataset.sec);if(t.checked&&s)goTo(s,{smooth:false});return}
  if(t.dataset.ph){const f=t.files?.[0];if(!f)return;if(photos[t.dataset.ph])URL.revokeObjectURL(photos[t.dataset.ph]);photos[t.dataset.ph]=URL.createObjectURL(f);render(true);renderPan();toast('Foto cargada');if(!opened)openEnv(false);const key=t.dataset.ph;const tg=key==='hero'?$('top'):key==='intro'?$('s-intro'):$('s-gal');goTo(tg,{smooth:false});return}
@@ -1225,16 +1296,16 @@ $('pbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.dataset.rmph){URL.revokeObjectURL(photos[t.dataset.rmph]);delete photos[t.dataset.rmph];render(true);renderPan();return}
  if(t.id==='audRm'){music(false);URL.revokeObjectURL(audioURL);audioURL=null;audioName='';audio.removeAttribute('src');renderPan();musLabel();return}
  if(t.id==='replay'){replayEnv();return}
- if(t.id==='reset'){const q=$('resetQ');q.hidden=false;t.hidden=true;t.setAttribute('aria-expanded','true');$('resetQt').focus({preventScroll:true});const b=$('pbody');b.scrollTop=Math.max(b.scrollTop,q.offsetTop+q.offsetHeight-b.clientHeight+20);return}
+ if(t.id==='reset'){const q=$('resetQ');q.hidden=false;t.hidden=true;t.setAttribute('aria-expanded','true');$('resetNo').focus({preventScroll:true});const b=$('pbody');b.scrollTop=Math.max(b.scrollTop,q.offsetTop+q.offsetHeight-b.clientHeight+20);return}
  if(t.id==='resetNo'){$('resetQ').hidden=true;const r=$('reset');r.hidden=false;r.setAttribute('aria-expanded','false');r.focus({preventScroll:true});return}
  if(t.id==='resetYes'){doReset();return}
- if(t.id==='grpLink'){if(canShare())copy(groupLink(),'Link',`Link de prueba de ${d.grupo||'este grupo'} copiado ✓`);return}
- if(t.dataset.gl!=null){const g=parseLista()[+t.dataset.gl];if(g&&canShare())copy(groupLink(g),'Link',`Link de ${g.grupo} copiado ✓`);return}
- if(t.id==='glAll'){const G=parseLista();if(G.length&&canShare())copy(G.map(g=>`${g.grupo}: ${groupLink(g)}`).join('\n'),'Links',`${G.length} ${G.length===1?'link copiado':'links copiados'}: pegalos en WhatsApp ✓`);return}
- if(t.id==='edLink'){copy(editLink(),'Link','Link de edición copiado: es solo para vos ✓');return}
- if(t.id==='cpGas'){copy(GAS,'Script','Script copiado ✓');return}
+ if(t.id==='grpLink'){if(canShare()){const u=groupLink();copy(u,'Link',`Link de prueba de ${d.grupo||'este grupo'} copiado ✓`,{title:`Link de prueba de ${d.grupo||'este grupo'}`,wa:shareTxt()+': '+u})}return}
+ if(t.dataset.gl!=null){const g=parseLista()[+t.dataset.gl];if(g&&canShare()){const u=groupLink(g);copy(u,'Link',`Link de ${g.grupo} copiado ✓`,{title:`Link de ${g.grupo}`,wa:shareTxt()+': '+u})}return}
+ if(t.id==='glAll'){const G=parseLista();if(G.length&&canShare())copy(G.map(g=>`${g.grupo}: ${groupLink(g)}`).join('\n'),'Links',`${G.length} ${G.length===1?'link copiado':'links copiados'}: pegalos en WhatsApp ✓`,{title:'Los links de cada grupo'});return}
+ if(t.id==='edLink'){copy(editLink(),'Link','Link de edición copiado: es solo para vos ✓',{title:'Tu link de edición (solo para vos)'});return}
+ if(t.id==='cpGas'){copy(GAS,'Script','Script copiado ✓',{title:'El script de la planilla'});return}
  if(t.id==='longN'){if(tipo==='casamiento'){d.n1='María Victoria';d.n2='Juan Ignacio'}else if(tipo==='cumple'){d.n1='Maximiliano'}else d.n1=tipo==='quince'?'Valentina':'Maximiliano';persist();render(true);if(!opened)openEnv(false);$('sc').scrollTop=0;toast('Nombres largos aplicados');return}});
-$('copyLink').onclick=()=>canShare()&&copy(shareLink(),'Link',Object.keys(photos).length||audioURL?'Link copiado (sin fotos ni música)':'');
+$('copyLink').onclick=shareMain;if(canNative())$('copyLink').textContent='Compartir link para invitados';
 /* volver al ejemplo: pide confirmación en el panel y se puede deshacer durante 8 s */
 const EVDE={casamiento:'del casamiento',cumple:'del cumpleaños',quince:'de los 15 años',bautismo:'del bautismo'};
 function doReset(){const t=tipo,snap={t,d:deep(d),e:est[t],b:Array.isArray(book[t])?deep(book[t]):null},keepL=d.lista;
