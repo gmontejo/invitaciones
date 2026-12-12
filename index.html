@@ -1015,7 +1015,7 @@ const ART=(()=>{
    ${star(200,262,40,A,.75).replace(/style="([^"]*)"/,'style="$1;stroke:'+AI+';stroke-width:2.6;stroke-opacity:.6;stroke-linejoin:round"')}${cloud(296,184,.55,P,1).replace(/style="([^"]*)"/,'style="$1;stroke:'+AI+';stroke-width:4.6;stroke-opacity:.6"')}
    ${star(330,300,8,A,.7)}${star(70,290,6,A,.6)}`)
  }};
- const C=new Map();return (t,k,pfx,cls='ilu')=>{const id=t+k+(pfx||'')+cls;if(C.has(id))return C.get(id);const fn=S[t]&&S[t][k],v=fn?fn('a'+(pfx||'')+t[0]+k).replace('class="art"',`class="${cls}"`):'';C.set(id,v);return v}
+ const C=new Map();return (t,k,pfx,cls='ilu')=>{const id=t+k+(pfx||'')+cls;if(C.has(id))return C.get(id);const fn=S[t]&&S[t][k],v=fn?fn('a'+(pfx||'')+t[0]+k).replace('class="art"',`class="${cls}" data-k="${id}"`):'';C.set(id,v);return v}
 })();
 
 /* ---------- render ---------- */
@@ -1079,7 +1079,10 @@ function render(fromPanel){
  if(S.book&&(!GUESTV||epOK()))out.push(['book',`<section class="s" id="s-book">${sh('Libro de firmas',d.bookH)}<div class="book" id="book"></div><form class="sign-f rv" id="bookF" novalidate><div><label class="fl" for="bkM">Tu mensaje</label><textarea class="fld" id="bkM" maxlength="280" placeholder="Escribí algo lindo…"></textarea></div><div><label class="fl" for="bkA">Tu nombre</label><input class="fld" id="bkA" maxlength="60" autocomplete="name" placeholder="Nombre y apellido"></div><p class="err" id="bkE" aria-live="polite"></p><button class="btn line" type="submit">Firmar el libro</button></form></section>`]);
  if(S.rsvp)out.push(['rsvp',`<section class="s rs" id="s-rsvp">${sh('Asistencia','Confirmá tu lugar')}<div id="rsvp"></div></section>`]);
  // ritmo de fondos
+ const keep={};$('main').querySelectorAll('.ph.has-art[data-slot]>svg.ilu').forEach(n=>keep[n.parentNode.dataset.slot]=n);
  let alt=0;$('main').innerHTML=out.map(([k,h])=>{let t=k==='count'?'tb':(alt++%2?'t2':'t1');return h.replace('class="s','class="s '+t)}).join('');
+ /* las ilustraciones que no cambian conservan su nodo: escribir no vuelve a dibujarlas */
+ $('main').querySelectorAll('.ph.has-art[data-slot]>svg.ilu').forEach(n=>{const o=keep[n.parentNode.dataset.slot];if(o&&o.dataset.k===n.dataset.k)n.replaceWith(o)});
  const first=$('main').querySelector('section');if(first)first.id==='s-intro'?first.insertAdjacentHTML('afterbegin','<span id="s-first"></span>'):first.insertAdjacentHTML('afterbegin','<span id="s-first"></span>');
  $('foot').className='s foot '+(alt%2?'t2':'t1');
  $('foot').innerHTML=`<span class="mono rv" aria-hidden="true">${monoHTML()}</span><h2 class="rv">Gracias por ser parte</h2><p class="rv">${esc(nombres())}</p><p class="rv">${pad(f.getDate())}.${pad(f.getMonth()+1)}.${f.getFullYear()}</p>`;
