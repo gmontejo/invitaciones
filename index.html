@@ -940,18 +940,18 @@ const ART=(()=>{
    ${[.12,.27,.42,.58,.73,.88].map(t=>`<circle cx="${r(90+220*t)}" cy="${r(300-80*t*(1-t))}" r="4.5" ${f(P,.95)}/>`).join('')}
    ${star(300,140,14,A,.9)}${star(96,170,9,A,.75)}${star(326,232,6,A,.6)}`),
   g1:p=>{let pe='';const L=[[92,0],[78,40],[64,85],[50,130],[38,175],[26,220],[16,265]];
-   L.forEach(([R,a],i)=>{for(let k=0;k<5;k++){const an=a+k*72;pe+=`<path transform="translate(200 210) rotate(${an})" d="M0 0C${R*.5} ${-R*.2} ${R*.9} ${-R*.75} ${R*.35} ${-R}C0 ${-R*1.05} ${-R*.3} ${-R*.6} 0 0Z" ${f(i%2?H:'var(--seal)',r(.55+i*.06))}/>`}});
+   L.forEach(([R,a],i)=>{for(let k=0;k<5;k++){const an=a+k*72;pe+=`<path transform="translate(200 210) rotate(${an})" d="M0 0C${R*.5} ${-R*.2} ${R*.9} ${-R*.75} ${R*.35} ${-R}C0 ${-R*1.05} ${-R*.3} ${-R*.6} 0 0Z" style="fill:${A};fill-opacity:${r(.3+i*.1)};stroke:${P2};stroke-width:2.5"/>`}});
    return wrap(400,500,p,'',`<circle cx="200" cy="210" r="140" ${f(A,.12)}/><path d="M200 300q-10 90 8 200" ${s(I,4,.5)}/>${leaf(204,370,70,16,-30,I,.45)}${leaf(204,420,64,14,200,I,.4)}${pe}<circle cx="200" cy="210" r="8" ${f(A,.9)}/>${star(320,90,10,A,.8)}`)},
   g2:p=>{seed=21;let st='';for(let i=0;i<20;i++)st+=star(r(30+rnd()*340),r(40+rnd()*420),r(2+rnd()*7),A,r(.4+rnd()*.5));
    return wrap(400,500,p,lg(p+'k',I,.32,I,0)+`<mask id="${p}m"><rect width="400" height="500" fill="#fff"/><circle cx="232" cy="190" r="74" fill="#000"/></mask>`,`<rect width="400" height="500" fill="url(#${p}k)"/>${st}<circle cx="200" cy="210" r="112" ${f(A,.14)}/><circle cx="200" cy="210" r="84" mask="url(#${p}m)" ${f(A,.95)}/>
    <path d="M0 430q100-40 200 0t200 0V500H0z" ${f(H,.5)}/><path d="M0 460q100-30 200 0t200 0V500H0z" ${f(H,.7)}/>`)},
   g3:p=>wrap(400,500,p,'',`<circle cx="200" cy="240" r="130" ${f(A,.12)}/>
-   <path d="M200 236C150 170 74 170 80 226s82 56 120 10z" ${f(H,.75)}/><path d="M200 236C250 170 326 170 320 226s-82 56-120 10z" ${f(H,.75)}/>
+   <path d="M200 236C150 170 74 170 80 226s82 56 120 10z" ${f(A,.6)}/><path d="M200 236C250 170 326 170 320 226s-82 56-120 10z" ${f(A,.6)}/>
    <path d="M200 236C160 190 110 196 114 226" ${s(P,3,.5)}/><path d="M200 236C240 190 290 196 286 226" ${s(P,3,.5)}/>
-   <path d="M192 246l-46 150 34-12 16 30 18-160z" ${f(H,.9)}/><path d="M208 246l46 150-34-12-16 30-18-160z" ${f(H,.6)}/>
+   <path d="M192 246l-46 150 34-12 16 30 18-160z" ${f(A,.8)}/><path d="M208 246l46 150-34-12-16 30-18-160z" ${f(A,.5)}/>
    <rect x="184" y="218" width="32" height="38" rx="12" ${f(A,.95)}/>${star(312,120,10,A,.8)}${star(96,330,7,A,.7)}`),
   g4:p=>{const bf=(x,y,k,a,c1,c2)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 0C-30-60-96-60-86-14C-80 14-30 14 0 0z" ${f(c1,.85)}/><path d="M0 0C30-60 96-60 86-14C80 14 30 14 0 0z" ${f(c1,.85)}/><path d="M0 4C-20 30-62 52-58 24C-56 10-24 6 0 4z" ${f(c2,.8)}/><path d="M0 4C20 30 62 52 58 24C56 10 24 6 0 4z" ${f(c2,.8)}/><path d="M0-22v40M0-22q-8-16-18-20M0-22q8-16 18-20" ${s(I,3,.7)}/></g>`;
-   return wrap(400,500,p,'',`<circle cx="200" cy="250" r="140" ${f(A,.12)}/><path d="M90 420C150 380 110 300 180 270S300 250 290 180" ${s(I,2,.4,'stroke-dasharray:2 9')}/>${bf(286,160,1.05,14,H,A)}${bf(130,330,.7,-18,A,H)}${star(110,140,9,A,.8)}${star(330,330,7,A,.7)}`)}
+   return wrap(400,500,p,'',`<circle cx="200" cy="250" r="140" ${f(A,.12)}/><path d="M90 420C150 380 110 300 180 270S300 250 290 180" ${s(I,2,.4,'stroke-dasharray:2 9')}/>${bf(286,160,1.05,14,A,AI)}${bf(130,330,.7,-18,AI,A)}${star(110,140,9,A,.8)}${star(330,330,7,A,.7)}`)}
  },
  /* ---- bautismo: paloma, caracola, nubes, vela, móvil ---- */
  bautismo:{
@@ -973,7 +973,7 @@ const ART=(()=>{
   g4:p=>wrap(400,400,p,`<mask id="${p}m"><rect width="400" height="400" fill="#fff"/><circle cx="124" cy="198" r="26" fill="#000"/></mask>`,`<path d="M70 70q130-40 260 0" ${s(I,4,.5)}/><path d="M200 20v36" ${s(I,2,.5)}/>
    <path d="M110 66v114M200 54v168M290 66v100" ${s(I,1.6,.4)}/>
    <circle cx="110" cy="210" r="30" mask="url(#${p}m)" ${f(A,.9)}/>
-   ${star(200,262,40,H,1)}${star(200,262,40,A,.25)}${cloud(296,184,.55,P,1)}${cloud(296,184,.55,AI,.12)}
+   ${star(200,262,40,A,.75)}${cloud(296,184,.55,P,1)}${cloud(296,184,.55,AI,.12)}
    ${star(330,300,8,A,.7)}${star(70,290,6,A,.6)}`)
  }};
  return (t,k,pfx,cls='ilu')=>{const fn=S[t]&&S[t][k];return fn?fn('a'+(pfx||'')+t[0]+k).replace('class="art"',`class="${cls}"`):''}
