@@ -101,6 +101,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Capturas a la rama ci-capturas (para revisarlas sin bajar artefactos)
+        if: always()
+        working-directory: .
+        run: |
+          [ -d plataforma/e2e-shots ] || exit 0
+          tmp=$(mktemp -d)
+          cp plataforma/e2e-shots/*.png "$tmp"/
+          cd "$tmp"
+          git init -q -b ci-capturas
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Capturas de ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-capturas
+
       - name: Guardar lockfile y migraciones generadas
         if: always()
         working-directory: .
