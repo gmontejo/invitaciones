@@ -13,6 +13,9 @@ FROM base AS build
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# NEXT_PUBLIC_* se incrusta en el build: la marca tiene que llegar acá, no en runtime.
+ARG NEXT_PUBLIC_BRAND=Invitá
+ENV NEXT_PUBLIC_BRAND=$NEXT_PUBLIC_BRAND
 # `next build` importa las rutas y src/db corta si no hay DATABASE_URL;
 # postgres.js no se conecta hasta la primera consulta, así que alcanza con
 # un valor de relleno. El real llega en runtime desde el compose.

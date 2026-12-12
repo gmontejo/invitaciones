@@ -43,7 +43,7 @@ Lightsail compartido con runclub y Hermes Crono. Caddy de runclub atiende el
 `invitaciones-app`). Postgres propio en `127.0.0.1:5434`.
 
 ```bash
-DOMAIN=midominio.com bash scripts/deploy.sh
+DOMAIN=midominio.com BRAND="Mi marca" bash scripts/deploy.sh
 ```
 
 Antes del primer deploy, en el server: `/opt/invitaciones/.env` a partir de

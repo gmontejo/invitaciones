@@ -41,7 +41,13 @@ const uploadsDir = path.resolve(process.env.UPLOADS_DIR ?? "./uploads");
 
 const globalForS3 = globalThis as unknown as { invS3?: S3Client };
 function s3() {
-  globalForS3.invS3 ??= new S3Client({ region });
+  // Sin esto el SDK firma las URLs de subida con el CRC32 de un cuerpo vacío
+  // y S3 rechaza la foto que sube el navegador.
+  globalForS3.invS3 ??= new S3Client({
+    region,
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
+  });
   return globalForS3.invS3;
 }
 

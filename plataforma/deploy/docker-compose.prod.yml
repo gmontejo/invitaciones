@@ -54,6 +54,8 @@ services:
       AUTH_GOOGLE_SECRET: ${AUTH_GOOGLE_SECRET:-}
       MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN:-}
       MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
+      # Pagos simulados: la app los ignora si hay MP_ACCESS_TOKEN.
+      PAYMENTS_FAKE: ${PAYMENTS_FAKE:-}
       NEXT_PUBLIC_BRAND: ${NEXT_PUBLIC_BRAND:-Invitá}
       UPLOADS_DIR: /data/uploads
       S3_BUCKET: ${S3_BUCKET:-}

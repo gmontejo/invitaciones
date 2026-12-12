@@ -10,6 +10,7 @@
 set -euo pipefail
 
 : "${DOMAIN:?Definí DOMAIN, por ejemplo DOMAIN=invita.com.ar}"
+BRAND="${BRAND:-Invitá}"
 HOST="ubuntu@18.229.111.164"
 KEY="${HERMES_SSH_KEY:-$HOME/.ssh/hermes-lightsail.pem}"
 REMOTE_DIR=/opt/invitaciones
@@ -25,7 +26,7 @@ npx tsc --noEmit
 npx vitest run --reporter=dot
 
 echo "==> Construyendo la imagen"
-docker build --target runner -t invitaciones-app:latest .
+docker build --target runner --build-arg NEXT_PUBLIC_BRAND="$BRAND" -t invitaciones-app:latest .
 
 echo "==> Subiendo la imagen"
 docker save invitaciones-app:latest | gzip -1 | ssh -i "$KEY" "$HOST" 'gunzip | sudo docker load'
