@@ -281,6 +281,9 @@ body.pside .ph .e small,.pp.is-empty .e small{display:block}
 [data-ev=cumple] .pp{width:100%;aspect-ratio:4/3;border:0;box-shadow:none;margin-top:30px}
 [data-ev=cumple] .ph img{filter:grayscale(1) contrast(1.06);transition:filter .5s}
 [data-ev=cumple] .ph.c img,[data-ev=cumple] .ph:hover img{filter:none}
+.ph>.ilu{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden;border-radius:inherit}
+[data-ev=quince] .pp>.ilu{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:999px 999px 6px 6px}
+[data-ev=quince] .gal .ph>.ilu{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gal .ph{aspect-ratio:4/5;border:6px solid var(--pp);box-shadow:0 0 0 1px var(--line)}
 [data-ev=casamiento] .gal .ph:first-child{grid-row:span 2;aspect-ratio:auto}
@@ -568,6 +571,7 @@ body.guest .pan{display:none!important}
 .pan-tog input:focus-visible{outline:2px solid #1c1c1a;outline-offset:3px}
 .pan-tog small{display:block;font-size:12.5px;color:#6a675f}
 .pan-slot{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ece8df}
+.pan-slot .pan-ilu{width:100%;height:100%;display:block;border-radius:inherit}
 .pan-slot .pan-th{width:52px;height:52px;border-radius:10px;background:#ece8df center/cover no-repeat;display:grid;place-items:center;font-size:11px;color:#8a867d}
 .pan-slot b{display:block;font-size:14px;font-weight:500}
 .pan-slot small{display:block;font-size:12px;color:#6a675f}
@@ -855,10 +859,131 @@ const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,
 function t2Tone(s){for(const p of [.86,.88,.9,.92]){const c=hmix(s.paper2,s.ink,p);if(cr(s.soft,c)>=4.6&&cr(s.accInk,c)>=4.6&&cr(s.ink,c)>=7)return c}return hmix(s.paper2,s.ink,.94)}
 function isLight(hex){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);const r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150}
 
+/* ---------- ilustraciones de ejemplo (solo en el editor, nunca en el link de invitados) ---------- */
+const ART=(()=>{
+ const A='var(--acc)',AI='var(--accInk)',I='var(--ink)',P='var(--paper)',P2='var(--paper2)',H='var(--h2)';
+ const f=(c,o)=>`style="fill:${c}${o!=null?';fill-opacity:'+o:''}"`;
+ const s=(c,w,o,x)=>`style="fill:none;stroke:${c};stroke-width:${w}${o!=null?';stroke-opacity:'+o:''};stroke-linecap:round;stroke-linejoin:round${x?';'+x:''}"`;
+ const r=n=>Math.round(n*10)/10;
+ let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const bz=(p,t)=>{const u=1-t;return[u*u*u*p[0]+3*u*u*t*p[2]+3*u*t*t*p[4]+t*t*t*p[6],u*u*u*p[1]+3*u*u*t*p[3]+3*u*t*t*p[5]+t*t*t*p[7]]};
+ const star=(x,y,R,c,o)=>`<path d="M${x} ${y-R}Q${x+R*.14} ${y-R*.14} ${x+R} ${y}Q${x+R*.14} ${y+R*.14} ${x} ${y+R}Q${x-R*.14} ${y+R*.14} ${x-R} ${y}Q${x-R*.14} ${y-R*.14} ${x} ${y-R}Z" ${f(c,o)}/>`;
+ const leaf=(x,y,L,W,a,c,o)=>`<path transform="translate(${r(x)} ${r(y)}) rotate(${r(a)})" d="M0 0C${L*.25} ${-W} ${L*.75} ${-W} ${L} 0C${L*.75} ${W} ${L*.25} ${W} 0 0Z" ${f(c,o)}/>`;
+ const cloud=(x,y,k,c,o)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-60 20a26 26 0 0 1 8-48a34 34 0 0 1 62-12a28 28 0 0 1 46 22a22 22 0 0 1 6 38z" ${f(c,o)}/>`;
+ const wrap=(w,h,p,defs,body)=>`<svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><filter id="${p}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 .55 0 0 0 -.2"/></filter><radialGradient id="${p}v" cx="50%" cy="42%" r="70%"><stop offset="0" style="stop-color:${A};stop-opacity:.2"/><stop offset="1" style="stop-color:${A};stop-opacity:0"/></radialGradient>${defs}</defs><rect width="${w}" height="${h}" ${f(P2)}/><rect width="${w}" height="${h}" fill="url(#${p}v)"/>${body}<rect width="${w}" height="${h}" filter="url(#${p}g)" opacity=".55"/></svg>`;
+ const lg=(id,c1,o1,c2,o2,vert=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${vert?0:1}" y2="${vert?1:0}"><stop offset="0" style="stop-color:${c1};stop-opacity:${o1}"/><stop offset="1" style="stop-color:${c2};stop-opacity:${o2}"/></linearGradient>`;
+ const rg=(id,c1,o1,c2,o2,cx='38%',cy='32%')=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="75%"><stop offset="0" style="stop-color:${c1};stop-opacity:${o1}"/><stop offset="1" style="stop-color:${c2};stop-opacity:${o2}"/></radialGradient>`;
+
+ const S={
+ /* ---- casamiento: estancia, olivo, anillos, brindis, guirnalda ---- */
+ casamiento:{
+  intro:p=>wrap(400,500,p,lg(p+'s',A,0,A,.42),`<rect width="400" height="330" fill="url(#${p}s)"/>
+   <circle cx="200" cy="292" r="74" ${f(A,.5)}/><circle cx="200" cy="292" r="52" ${f(A,.4)}/>
+   <path d="M0 300C80 272 150 290 214 278S334 256 400 282V500H0Z" ${f(I,.13)}/>
+   <path d="M0 342C92 318 172 334 252 320S362 300 400 314V500H0Z" ${f(I,.22)}/>
+   <g ${f(I,.55)}><path d="M287 326c-1-14 1-28 4-40h3c2 12 3 26 2 40z"/><circle cx="292" cy="284" r="15"/><circle cx="279" cy="292" r="11"/><circle cx="305" cy="291" r="12"/><circle cx="292" cy="272" r="10"/></g>
+   <path d="M0 396C110 370 222 394 302 380S382 366 400 370V500H0Z" ${f(I,.36)}/>
+   <path d="M0 448C120 428 250 450 400 430V500H0Z" ${f(I,.5)}/>
+   <g ${s(I,2,.5)}><path d="M120 150q7-6 14 0q7-6 14 0"/><path d="M160 126q5-4 10 0q5-4 10 0"/></g>`),
+  g1:p=>{seed=7;const st=[236,0,250,220,150,520,196,800];let b='';
+   for(let i=1;i<15;i++){const t=i/15,[x,y]=bz(st,t),[x2,y2]=bz(st,Math.min(1,t+.01)),ang=Math.atan2(y2-y,x2-x)*180/Math.PI,side=i%2?1:-1;
+    b+=leaf(x,y,58+rnd()*22,11,ang+side*(38+rnd()*14),i%3?I:H,i%3?.5:.7);
+    if(i%4===2)b+=`<ellipse cx="${r(x+side*16)}" cy="${r(y+22)}" rx="9" ry="12" ${f(A,.85)}/><ellipse cx="${r(x+side*14)}" cy="${r(y+18)}" rx="2.5" ry="4" ${f(P,.6)}/>`}
+   return wrap(400,800,p,'',`<circle cx="300" cy="170" r="150" ${f(A,.14)}/><path d="M${st[0]} ${st[1]}C${st.slice(2).join(' ')}" ${s(I,3.2,.55)}/>${b}`)},
+  g2:p=>wrap(400,500,p,lg(p+'r',A,1,AI,1),`<circle cx="200" cy="250" r="138" ${f(A,.13)}/><ellipse cx="205" cy="352" rx="120" ry="14" ${f(I,.12)}/>
+   <circle cx="170" cy="262" r="64" ${s('url(#'+p+'r)',15)}/><circle cx="238" cy="244" r="64" ${s('url(#'+p+'r)',15)}/>
+   <path d="M221 214a64 64 0 0 1 7 70" ${s('url(#'+p+'r)',15)}/><path d="M221 214a64 64 0 0 1 7 70" ${s(P,3,.45)}/>
+   <path d="M126 224a64 64 0 0 1 60-24" ${s(P,3,.45)}/><path d="M196 208a64 64 0 0 1 64-26" ${s(P,3,.45)}/>
+   <path d="M238 168l12 12-12 14-12-14z" ${f(P,.9)}/><path d="M238 168l12 12-12 14-12-14z" ${s(AI,2,.7)}/>
+   ${star(312,146,14,A,.9)}${star(96,180,9,A,.7)}${star(300,340,7,A,.6)}`),
+  g3:p=>{const gl=(x,a)=>`<g transform="translate(${x} 150) rotate(${a})"><path d="M-62 0h124c-6 46-34 70-62 70s-56-24-62-70z" ${f(A,.3)}/><path d="M-58 18h116c-8 32-30 48-58 48s-50-16-58-48z" ${f(A,.45)}/><path d="M-62 0h124c-6 46-34 70-62 70s-56-24-62-70zM0 70v118M-40 196q40-14 80 0" ${s(I,3,.7)}/><ellipse cx="0" cy="196" rx="40" ry="7" ${s(I,3,.7)}/></g>`;
+   return wrap(400,500,p,'',`<circle cx="200" cy="200" r="120" ${f(A,.12)}/>${gl(134,14)}${gl(266,-14)}${star(200,110,18,A,.95)}${star(170,80,7,A,.7)}${star(234,86,6,A,.7)}
+   <g ${s(A,2,.7)}><circle cx="130" cy="190" r="4"/><circle cx="142" cy="176" r="3"/><circle cx="268" cy="188" r="4"/><circle cx="258" cy="172" r="2.5"/><circle cx="276" cy="168" r="3"/></g>`)},
+  g4:p=>{let b='';const wire=[-10,40,100,120,300,120,410,40];
+   for(let i=0;i<=14;i++){const[x,y]=bz(wire,i/14);b+=`<circle cx="${r(x)}" cy="${r(y+9)}" r="15" ${f(A,.16)}/><path d="M${r(x)} ${r(y)}v4" ${s(I,1.5,.5)}/><circle cx="${r(x)}" cy="${r(y+9)}" r="5.5" ${f(A,.95)}/>`}
+   return wrap(400,250,p,lg(p+'n',I,.16,I,0),`<rect width="400" height="250" fill="url(#${p}n)"/><path d="M${wire[0]} ${wire[1]}C${wire.slice(2).join(' ')}" ${s(I,1.6,.5)}/>${b}
+   <rect x="20" y="196" width="360" height="8" rx="3" ${f(I,.45)}/><path d="M40 204v40M360 204v40" ${s(I,4,.4)}/>
+   ${[90,150,250,310].map(x=>`<rect x="${x-4}" y="162" width="8" height="34" rx="2" ${f(P,.9)}/><path d="M${x} 150q6 8 0 12q-6-4 0-12z" ${f(A,1)}/><circle cx="${x}" cy="156" r="12" ${f(A,.2)}/>`).join('')}
+   <path d="M196 196v-14M186 168h20l-4 14h-12z" ${s(I,2,.6)}/><path d="M212 196v-14M202 168h20l-4 14h-12z" ${s(I,2,.6)}/>`)}
+ },
+ /* ---- cumple: bola de espejos, globos, torta, serpentinas, botella ---- */
+ cumple:{
+  intro:p=>{seed=3;let d='',ry='';for(let i=0;i<46;i++){const x=rnd()*400,y=rnd()*300,R=1+rnd()*3.5;d+=`<circle cx="${r(x)}" cy="${r(y)}" r="${r(R)}" ${f(A,r(.25+rnd()*.6))}/>`}
+   for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2+.2;ry+=`<path d="M${r(200+Math.cos(a)*92)} ${r(140+Math.sin(a)*92)}L${r(200+Math.cos(a)*240)} ${r(140+Math.sin(a)*240)}" ${s(A,2,.18)}/>`}
+   let g='';for(let k=-3;k<=3;k++)g+=`<ellipse cx="200" cy="140" rx="${r(Math.abs(Math.cos(k*Math.PI/7))*80)}" ry="80" ${s(I,1.2,.28)}/>`;
+   for(let k=-3;k<=3;k++){const y=140+k*22,w=Math.sqrt(Math.max(0,6400-(k*22)**2));g+=`<path d="M${r(200-w)} ${y}H${r(200+w)}" ${s(I,1.2,.28)}/>`}
+   return wrap(400,300,p,rg(p+'b',P,.9,A,1)+`<clipPath id="${p}c"><circle cx="200" cy="140" r="80"/></clipPath>`,`${ry}${d}<path d="M200 0v60" ${s(I,2,.5)}/><circle cx="200" cy="140" r="80" fill="url(#${p}b)"/><g clip-path="url(#${p}c)">${g}<rect x="150" y="96" width="20" height="18" ${f(P,.75)}/><rect x="172" y="118" width="18" height="18" ${f(P,.5)}/><rect x="224" y="160" width="20" height="20" ${f(I,.25)}/><rect x="246" y="182" width="18" height="18" ${f(I,.35)}/></g>${star(152,92,16,P,.95)}${star(300,60,10,A,.9)}${star(90,230,8,A,.8)}`)},
+  g1:p=>{const bl=(x,y,k,c,o,id)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-80c44 0 68 36 68 74c0 44-36 80-68 86c-32-6-68-42-68-86c0-38 24-74 68-74z" ${f(c,o)}/><path d="M0-80c44 0 68 36 68 74c0 44-36 80-68 86c-32-6-68-42-68-86c0-38 24-74 68-74z" fill="url(#${p}h)"/><path d="M-8 88l8-8 8 8z" ${f(c,o)}/></g>`;
+   return wrap(400,400,p,rg(p+'h',P,.55,P,0,'34%','26%'),`<g ${s(I,1.6,.45)}><path d="M150 236q20 80 52 120"/><path d="M262 214q-24 90-60 142"/><path d="M206 190q6 90-4 166"/></g>
+   ${bl(146,148,.95,A,.95)}${bl(262,132,.9,AI,.9)}${bl(204,104,1.05,I,.82)}<path d="M190 356q12 10 24 0q-12-10-24 0z" ${f(A,1)}/>${star(330,60,9,A,.8)}${star(72,90,7,A,.7)}`)},
+  g2:p=>wrap(400,400,p,'',`<ellipse cx="200" cy="318" rx="150" ry="20" ${f(I,.18)}/>
+   <rect x="96" y="200" width="208" height="112" rx="10" ${f(A,.85)}/><rect x="126" y="118" width="148" height="88" rx="10" ${f(I,.78)}/>
+   <path d="M96 222q14 22 26 0q13 24 26 0q13 22 26 0q13 24 26 0q13 22 26 0q13 24 26 0q13 22 26 0q13 22 26 0V210H96z" ${f(P,.9)}/>
+   <path d="M126 140q12 18 22 0q12 20 24 0q12 18 24 0q12 20 24 0q12 18 24 0q12 20 24 0V128H126z" ${f(P,.85)}/>
+   ${[160,200,240].map((x,i)=>`<rect x="${x-4}" y="78" width="8" height="40" rx="3" ${f(i===1?A:P,.95)}/><circle cx="${x}" cy="62" r="18" ${f(A,.22)}/><path d="M${x} 50q9 12 0 18q-9-6 0-18z" ${f(A,1)}/>`).join('')}
+   ${star(330,96,10,A,.85)}${star(70,140,7,A,.7)}`),
+  g3:p=>{seed=11;let c='';for(let i=0;i<34;i++){c+=`<rect x="${r(rnd()*400)}" y="${r(rnd()*400)}" width="${r(6+rnd()*8)}" height="${r(3+rnd()*4)}" rx="1" transform="rotate(${r(rnd()*180)} ${r(rnd()*400)} ${r(rnd()*400)})" ${f([A,AI,I,P][i%4],r(.55+rnd()*.4))}/>`}
+   const curl=(y,c,o,ph)=>{let d=`M-20 ${y}`;for(let x=-20;x<=420;x+=10)d+=`L${x} ${r(y+Math.sin(x/34+ph)*26+Math.sin(x/11+ph)*8)}`;return `<path d="${d}" ${s(c,7,o)}/>`};
+   return wrap(400,400,p,'',`${c}${curl(120,A,.9,0)}${curl(220,AI,.85,2)}${curl(310,I,.55,4)}`)},
+  g4:p=>{seed=5;let fo='';for(let i=0;i<24;i++){const a=-Math.PI/2+(rnd()-.5)*1.6,d=40+rnd()*150;fo+=`<circle cx="${r(250+Math.cos(a)*d)}" cy="${r(130+Math.sin(a)*d*.8)}" r="${r(3+rnd()*9)}" ${f(A,r(.35+rnd()*.5))}/>`}
+   return wrap(400,400,p,lg(p+'q',I,.9,I,.7),`<circle cx="250" cy="110" r="110" ${f(A,.12)}/>${fo}
+   <g transform="rotate(30 200 300)"><path d="M182 140h36v30c0 10 22 26 22 60v150a10 10 0 0 1-10 10h-60a10 10 0 0 1-10-10V230c0-34 22-50 22-60z" fill="url(#${p}q)"/><rect x="166" y="262" width="68" height="64" ${f(A,.9)}/><rect x="182" y="132" width="36" height="22" rx="3" ${f(A,.95)}/></g>
+   <g transform="rotate(-24 300 70)"><rect x="286" y="52" width="26" height="34" rx="5" ${f(A,.95)}/></g>${star(120,90,12,A,.85)}${star(340,210,8,A,.7)}`)}
+ },
+ /* ---- quince: tiara, rosa, luna, moño, mariposas ---- */
+ quince:{
+  intro:p=>wrap(400,500,p,lg(p+'t',A,1,AI,1),`<circle cx="200" cy="250" r="140" ${f(A,.13)}/><ellipse cx="200" cy="350" rx="130" ry="34" ${f(H,.45)}/><ellipse cx="200" cy="342" rx="118" ry="26" ${f(H,.35)}/>
+   <path d="M90 300q110-40 220 0" ${s('url(#'+p+'t)',10)}/>
+   <path d="M98 296l14-52 22 40 24-74 18 66 24-92 24 92 18-66 24 74 22-40 14 52" ${s('url(#'+p+'t)',5)}/>
+   <path d="M150 284q-6-22 8-30M250 284q6-22-8-30M200 278q-12-26 0-44q12 18 0 44" ${s(A,3,.85)}/>
+   <circle cx="200" cy="138" r="11" ${f(H,.9)}/><circle cx="200" cy="138" r="11" ${s(A,3)}/><circle cx="158" cy="210" r="7" ${f(H,.9)}/><circle cx="242" cy="210" r="7" ${f(H,.9)}/><circle cx="112" cy="244" r="5" ${f(A,1)}/><circle cx="288" cy="244" r="5" ${f(A,1)}/>
+   ${[.12,.27,.42,.58,.73,.88].map(t=>`<circle cx="${r(90+220*t)}" cy="${r(300-80*t*(1-t))}" r="4.5" ${f(P,.95)}/>`).join('')}
+   ${star(300,140,14,A,.9)}${star(96,170,9,A,.75)}${star(326,232,6,A,.6)}`),
+  g1:p=>{let pe='';const L=[[92,0],[78,40],[64,85],[50,130],[38,175],[26,220],[16,265]];
+   L.forEach(([R,a],i)=>{for(let k=0;k<5;k++){const an=a+k*72;pe+=`<path transform="translate(200 210) rotate(${an})" d="M0 0C${R*.5} ${-R*.2} ${R*.9} ${-R*.75} ${R*.35} ${-R}C0 ${-R*1.05} ${-R*.3} ${-R*.6} 0 0Z" ${f(i%2?H:'var(--seal)',r(.55+i*.06))}/>`}});
+   return wrap(400,500,p,'',`<circle cx="200" cy="210" r="140" ${f(A,.12)}/><path d="M200 300q-10 90 8 200" ${s(I,4,.5)}/>${leaf(204,370,70,16,-30,I,.45)}${leaf(204,420,64,14,200,I,.4)}${pe}<circle cx="200" cy="210" r="8" ${f(A,.9)}/>${star(320,90,10,A,.8)}`)},
+  g2:p=>{seed=21;let st='';for(let i=0;i<20;i++)st+=star(r(30+rnd()*340),r(40+rnd()*420),r(2+rnd()*7),A,r(.4+rnd()*.5));
+   return wrap(400,500,p,lg(p+'k',I,.32,I,0)+`<mask id="${p}m"><rect width="400" height="500" fill="#fff"/><circle cx="232" cy="190" r="74" fill="#000"/></mask>`,`<rect width="400" height="500" fill="url(#${p}k)"/>${st}<circle cx="200" cy="210" r="112" ${f(A,.14)}/><circle cx="200" cy="210" r="84" mask="url(#${p}m)" ${f(A,.95)}/>
+   <path d="M0 430q100-40 200 0t200 0V500H0z" ${f(H,.5)}/><path d="M0 460q100-30 200 0t200 0V500H0z" ${f(H,.7)}/>`)},
+  g3:p=>wrap(400,500,p,'',`<circle cx="200" cy="240" r="130" ${f(A,.12)}/>
+   <path d="M200 236C150 170 74 170 80 226s82 56 120 10z" ${f(H,.75)}/><path d="M200 236C250 170 326 170 320 226s-82 56-120 10z" ${f(H,.75)}/>
+   <path d="M200 236C160 190 110 196 114 226" ${s(P,3,.5)}/><path d="M200 236C240 190 290 196 286 226" ${s(P,3,.5)}/>
+   <path d="M192 246l-46 150 34-12 16 30 18-160z" ${f(H,.9)}/><path d="M208 246l46 150-34-12-16 30-18-160z" ${f(H,.6)}/>
+   <rect x="184" y="218" width="32" height="38" rx="12" ${f(A,.95)}/>${star(312,120,10,A,.8)}${star(96,330,7,A,.7)}`),
+  g4:p=>{const bf=(x,y,k,a,c1,c2)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 0C-30-60-96-60-86-14C-80 14-30 14 0 0z" ${f(c1,.85)}/><path d="M0 0C30-60 96-60 86-14C80 14 30 14 0 0z" ${f(c1,.85)}/><path d="M0 4C-20 30-62 52-58 24C-56 10-24 6 0 4z" ${f(c2,.8)}/><path d="M0 4C20 30 62 52 58 24C56 10 24 6 0 4z" ${f(c2,.8)}/><path d="M0-22v40M0-22q-8-16-18-20M0-22q8-16 18-20" ${s(I,3,.7)}/></g>`;
+   return wrap(400,500,p,'',`<circle cx="200" cy="250" r="140" ${f(A,.12)}/><path d="M90 420C150 380 110 300 180 270S300 250 290 180" ${s(I,2,.4,'stroke-dasharray:2 9')}/>${bf(286,160,1.05,14,H,A)}${bf(130,330,.7,-18,A,H)}${star(110,140,9,A,.8)}${star(330,330,7,A,.7)}`)}
+ },
+ /* ---- bautismo: paloma, caracola, nubes, vela, móvil ---- */
+ bautismo:{
+  intro:p=>{let ry='';for(let i=0;i<14;i++){const a=Math.PI+i*Math.PI/13;ry+=`<path d="M${r(200+Math.cos(a)*70)} ${r(170+Math.sin(a)*70)}L${r(200+Math.cos(a)*260)} ${r(170+Math.sin(a)*260)}" ${s(A,3,.25)}/>`}
+   return wrap(400,500,p,'',`${ry}<circle cx="200" cy="170" r="60" ${f(A,.3)}/>
+   ${cloud(110,400,1.3,P,.95)}${cloud(300,420,1.1,P,.9)}${cloud(210,450,1.5,P,1)}
+   <g transform="translate(200 250)"><path d="M-110-10c40-6 74 0 104 18l40-6c22-4 40 4 48 18-14 0-24 4-28 12-20 34-86 42-134 16l-42 14 18-26c-14-8-14-28-6-46z" ${f(P,1)}/><path d="M-110-10c40-6 74 0 104 18l40-6c22-4 40 4 48 18-14 0-24 4-28 12-20 34-86 42-134 16l-42 14 18-26c-14-8-14-28-6-46z" ${s(AI,2.4,.55)}/>
+   <path d="M-20 10C-30-60 0-120 70-150C50-90 60-40 30 10z" ${f(P,1)}/><path d="M-20 10C-30-60 0-120 70-150C50-90 60-40 30 10z" ${s(AI,2.4,.55)}/><path d="M0-20C4-60 20-96 50-120M10 0C18-36 30-60 46-80" ${s(AI,1.6,.35)}/>
+   <circle cx="70" cy="18" r="3" ${f(I,.8)}/><path d="M92 26q24 0 34 14" ${s(I,2.4,.55)}/>${leaf(118,36,30,7,30,H,1)}${leaf(110,34,26,6,80,I,.45)}</g>`)},
+  g1:p=>{let rb='';for(let i=0;i<9;i++){const a=-160+i*17.5;rb+=`<path d="M200 300L${r(200+Math.cos(a*Math.PI/180)*150)} ${r(300+Math.sin(a*Math.PI/180)*150)}" ${s(AI,2.5,.45)}/>`}
+   return wrap(400,400,p,'',`<path d="M200 300L52 246Q60 120 200 100Q340 120 348 246Z" ${f(A,.45)}/>${rb}<path d="M52 246Q60 120 200 100Q340 120 348 246" ${s(AI,3,.55)}/><path d="M176 300h48l-10 26h-28z" ${f(A,.7)}/>
+   <g ${f(A,.8)}><path d="M120 340q8 12 0 18q-8-6 0-18z"/><path d="M270 354q6 9 0 14q-6-5 0-14z"/><path d="M300 330q5 8 0 12q-5-4 0-12z"/></g>${star(320,80,9,A,.8)}`)},
+  g2:p=>{let ry='';for(let i=0;i<16;i++){const a=i*Math.PI/8;ry+=`<path d="M${r(200+Math.cos(a)*86)} ${r(190+Math.sin(a)*86)}L${r(200+Math.cos(a)*118)} ${r(190+Math.sin(a)*118)}" ${s(A,6,.55)}/>`}
+   return wrap(400,400,p,'',`${ry}<circle cx="200" cy="190" r="70" ${f(A,.75)}/>${cloud(150,268,1.4,P,1)}${cloud(268,250,1,P,.92)}${cloud(90,120,.6,P,.8)}`)},
+  g3:p=>wrap(400,400,p,'',`<circle cx="200" cy="120" r="70" ${f(A,.2)}/><circle cx="200" cy="120" r="40" ${f(A,.25)}/>
+   <rect x="172" y="150" width="56" height="190" rx="6" ${f(P,1)}/><rect x="172" y="150" width="56" height="190" rx="6" ${s(AI,2,.35)}/><rect x="172" y="230" width="56" height="18" ${f(A,.7)}/>
+   <path d="M200 76q24 34 0 62q-24-28 0-62z" ${f(A,1)}/><path d="M200 104q9 14 0 26q-9-12 0-26z" ${f(P,.85)}/><path d="M200 138v12" ${s(I,2,.7)}/>
+   ${leaf(150,344,70,14,-170,H,1)}${leaf(250,344,70,14,-10,H,1)}${leaf(160,344,50,11,-140,I,.35)}<rect x="110" y="340" width="180" height="8" rx="4" ${f(I,.3)}/>`),
+  g4:p=>wrap(400,400,p,`<mask id="${p}m"><rect width="400" height="400" fill="#fff"/><circle cx="124" cy="198" r="26" fill="#000"/></mask>`,`<path d="M70 70q130-40 260 0" ${s(I,4,.5)}/><path d="M200 20v36" ${s(I,2,.5)}/>
+   <path d="M110 66v114M200 54v168M290 66v100" ${s(I,1.6,.4)}/>
+   <circle cx="110" cy="210" r="30" mask="url(#${p}m)" ${f(A,.9)}/>
+   ${star(200,262,40,H,1)}${star(200,262,40,A,.25)}${cloud(296,184,.55,P,1)}${cloud(296,184,.55,AI,.12)}
+   ${star(330,300,8,A,.7)}${star(70,290,6,A,.6)}`)
+ }};
+ return (t,k,pfx,cls='ilu')=>{const fn=S[t]&&S[t][k];return fn?fn('a'+(pfx||'')+t[0]+k).replace('class="art"',`class="${cls}"`):''}
+})();
+
 /* ---------- render ---------- */
 const CAM='<svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5a3 3 0 0 1 3-3h5.5l3-4h11l3 4H34a3 3 0 0 1 3 3V26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><circle cx="20" cy="17.5" r="6.5"/></svg>';
 const emptyPh=(cap,cam)=>`<div class="e" aria-hidden="true">${cam?`<span class="cam">${CAM}</span>`:`<span class="pm">${monoHTML()}</span>`}<small>${cap}</small></div>`;
-const slot=(key,cls)=>{const u=photos[key];return `<div class="ph ${cls||''}${u||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:emptyPh('Tu foto acá',cls==='pp')}</div>`};
+const thVars=()=>{const t=STY[tipo][est[tipo]]||STY[tipo][0];return `style="--acc:${t.acc};--accInk:${t.accInk};--ink:${t.ink};--paper:${t.paper};--paper2:${t.paper2};--h2:${t.h2};--seal:${t.seal}"`};
+const slot=(key,cls)=>{const u=photos[key],art=u||GUESTV?'':ART(tipo,key,'s');return `<div class="ph ${cls||''}${art?' has-art':''}${u||art||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:art||emptyPh('Tu foto acá',cls==='pp')}</div>`};
 const sh=(k,h)=>`<div class="sh rv"><div class="orn" aria-hidden="true"><i></i></div><span class="k">${esc(k)}</span>${h?`<h2>${esc(h)}</h2>`:''}</div>`;
 
 function heroHTML(){
@@ -907,7 +1032,7 @@ function render(fromPanel){
  if(S.place)out.push(['place',`<section class="s" id="s-place">${sh('Cuándo y dónde',d.lug.length>1?'Dos momentos, un mismo día':esperamos()+' acá')}<div class="cards">${d.lug.map(l=>`<article class="card rv"><span class="k">${esc(l.tipo)}</span><h3>${esc(l.nombre)}</h3><div class="hr">${esc(l.hora)} h</div><p>${esc(l.dir)}</p><a class="map" href="${esc(mapsURL(l))}" target="_blank" rel="noopener" aria-label="Ver ${esc(l.nombre)} en Google Maps"><i class="mg"></i><i class="pin"><b>${tipo==='casamiento'?monoHTML():esc(ini()[0]||'')}</b></i></a><div class="row"><a class="btn solid sm" href="${esc(mapsURL(l))}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line sm" href="${esc(wazeURL(l))}" target="_blank" rel="noopener">Waze</a></div></article>`).join('')}</div></section>`]);
  if(S.prog)out.push(['prog',`<section class="s" id="s-prog">${sh('Programa',d.progH)}<ol class="prog">${d.prog.map(p=>`<li class="rv"><time>${esc(p.h)}</time><div><b>${esc(p.t)}</b><small>${esc(p.x)}</small></div></li>`).join('')}</ol></section>`]);
  if(S.padr)out.push(['padr',`<section class="s" id="s-padr">${sh(tipo==='casamiento'?'Testigos':'Padrinos',d.padrH)}<div class="duo rv">${d.padr.map(p=>`<div><span class="k">${esc(p.rol)}</span><b>${esc(p.nombre)}</b></div>`).join('')}</div></section>`]);
- if(S.gal){const any=[1,2,3,4].some(i=>photos['g'+i]);if(any||!GUESTV)out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${any?'':' is-empty'}">${any?[1,2,3,4].map(i=>slot('g'+i,'')).join(''):`<div class="ph" data-slot="g1">${emptyPh('Tu galería · hasta 4 fotos')}</div>`}</div>${tipo==='cumple'?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`])}
+ if(S.gal){const real=[1,2,3,4].some(i=>photos['g'+i]),any=real||!GUESTV;if(any||!GUESTV)out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${any?'':' is-empty'}">${any?[1,2,3,4].map(i=>slot('g'+i,'')).join(''):`<div class="ph" data-slot="g1">${emptyPh('Tu galería · hasta 4 fotos')}</div>`}</div>${tipo==='cumple'&&real?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`])}
  if(S.dress)out.push(['dress',`<section class="s" id="s-dress">${sh('Vestimenta',d.dress)}<p class="rv">${esc(d.dressNota)}</p>${d.sug.length?`<div class="rv"><div class="swl">Colores sugeridos</div><ul class="sw">${d.sug.map((c,i)=>`<li><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.sugN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}${d.evitar.length?`<div class="rv"><div class="swl">Mejor evitar</div><ul class="sw">${d.evitar.map((c,i)=>`<li class="avoid"><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.evitarN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}</section>`]);
  if(S.gift)out.push(['gift',`<section class="s" id="s-gift">${sh('Regalos','Un regalo, si querés')}<p class="rv">${esc(d.regalo)}</p><div class="cheque rv"><dl><div><dt>Alias</dt><dd class="mono-t">${esc(d.alias)}</dd></div><div><dt>CBU</dt><dd class="mono-t">${esc(cbuFmt(d.cbu))}</dd></div><div><dt>Titular</dt><dd>${esc(d.titular)}</dd></div><div><dt>Cuenta</dt><dd>${esc(d.cuenta)}</dd></div></dl><div class="row"><button type="button" class="btn solid sm" data-copy="alias">Copiar alias</button><button type="button" class="btn line sm" data-copy="cbu">Copiar CBU</button></div></div></section>`]);
  if(S.tag)out.push(['tag',`<section class="s" id="s-tag">${sh('Compartí tus fotos','')}<strong class="htag rv">${esc(d.tag)}</strong><p class="rv">Subilas con este hashtag y armamos el álbum entre todos.</p><div class="row rv" style="margin-top:22px"><button type="button" class="btn line sm" data-copy="tag">Copiar hashtag</button></div></section>`]);
@@ -1260,7 +1385,7 @@ function renderPan(){
   <fieldset class="pan-g" data-go="s-prog"><legend>Programa</legend>${d.prog.map((p,i)=>`<div class="pan-sub"><div class="pan-three">${F(`prog.${i}.h`,'Hora',{max:5})}${F(`prog.${i}.t`,'Momento',{max:30})}${F(`prog.${i}.x`,'Detalle',{max:60})}</div></div>`).join('')}</fieldset>`;
  }else if(tab==='fotos'){
   const SL=[['hero','Portada','Foto a sangre detrás de los nombres'],['intro','Foto principal','Junto al mensaje de bienvenida'],['g1','Galería 1',''],['g2','Galería 2',''],['g3','Galería 3',''],['g4','Galería 4','']];
-  h=`<div class="pan-g"><h3>Tus fotos</h3><p class="pnote">Elegí fotos de tu celular o compu: aparecen al instante en esta vista. Las fotos y la canción que subas acá no viajan en el link para invitados: tus invitados ven textos, fechas y estilo.</p>${SL.map(([k,l,x])=>`<div class="pan-slot"><span class="pan-th" ${photos[k]?`style="background-image:url('${esc(photos[k])}')"`:''}>${photos[k]?'':`<span style="font:italic 500 15px/1 ${esc(FONTS[tipo].fd)};color:#8a867d">${monoHTML()}</span>`}</span><span><b>${l}</b>${x?`<small>${x}</small>`:''}</span><span class="pan-acts"><label class="pan-up">${photos[k]?'Cambiar':'Subí tu foto'}<input type="file" accept="image/*" data-ph="${k}" aria-label="Subí tu foto: ${l}"></label>${photos[k]?`<button type="button" class="pbtn" data-rmph="${k}" aria-label="Quitar ${l}">Quitar</button>`:''}</span></div>`).join('')}</div>
+  h=`<div class="pan-g"><h3>Tus fotos</h3><p class="pnote">Elegí fotos de tu celular o compu: aparecen al instante en esta vista. Las fotos y la canción que subas acá no viajan en el link para invitados: tus invitados ven textos, fechas y estilo.</p>${SL.map(([k,l,x])=>`<div class="pan-slot"><span class="pan-th" ${photos[k]?`style="background-image:url('${esc(photos[k])}')"`:thVars()}>${photos[k]?'':ART(tipo,k,'t','pan-ilu')||`<span style="font:italic 500 15px/1 ${esc(FONTS[tipo].fd)};color:#8a867d">${monoHTML()}</span>`}</span><span><b>${l}</b>${!photos[k]&&ART(tipo,k,'t')?'<small>Ilustración de ejemplo: subí tu foto para reemplazarla</small>':x?`<small>${x}</small>`:''}</span><span class="pan-acts"><label class="pan-up">${photos[k]?'Cambiar':'Subí tu foto'}<input type="file" accept="image/*" data-ph="${k}" aria-label="Subí tu foto: ${l}"></label>${photos[k]?`<button type="button" class="pbtn" data-rmph="${k}" aria-label="Quitar ${l}">Quitar</button>`:''}</span></div>`).join('')}</div>
   <div class="pan-g"><h3>Música</h3><p class="pnote">Subí un mp3 y suena al abrir el sobre. Sin archivo, suena una música ambiente suave.</p><div class="pan-slot"><span class="pan-th">♪</span><span><b>${audioURL?esc(audioName):'Sin canción cargada'}</b><small>${audioURL?'Lista para sonar':'Formato mp3 o m4a'}</small></span><span class="pan-acts"><label class="pan-up">${audioURL?'Cambiar':'Subir canción'}<input type="file" accept="audio/*" id="audIn" aria-label="Subir canción"></label>${audioURL?'<button type="button" class="pbtn" id="audRm">Quitar</button>':''}</span></div>${F('tema','Nombre del tema (se ve en el botón de música)',{ph:'Ej.: Perfect, Ed Sheeran',max:50})}</div>`;
  }else{
   h=`<div class="pan-g"><h3>Qué secciones mostrar</h3>${SECS.map(([k,l,x])=>{x=typeof x==='string'?x:(x[tipo]||x.x);return `<label class="pan-tog"><span>${l}<small>${x}</small></span><input type="checkbox" data-sec="${k}" ${d.sec[k]?'checked':''}></label>`}).join('')}</div>`;
