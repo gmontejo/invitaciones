@@ -211,7 +211,7 @@ img{display:block;max-width:100%}
 .mono em{color:var(--acc);font-size:.8em;padding:0 3px;line-height:1}
 [data-ev=cumple] .mono,[data-ev=quince] .mono{font:500 24px/1 var(--fd);font-stretch:125%;letter-spacing:.04em}
 [data-ev=bautismo] .mono{font:400 30px/1 var(--fd)}
-.quote{margin:26px auto 14px;max-width:21ch;font:italic 400 clamp(23px,6.6cqw,27px)/1.38 var(--fs);color:var(--ink);text-wrap:balance}
+.s .quote{margin:26px auto 14px;max-width:21ch;font:italic 400 clamp(23px,6.6cqw,27px)/1.38 var(--fs);color:var(--ink);text-wrap:balance}
 [data-ev=cumple] .quote{margin-inline:0;font-style:normal;font-size:clamp(25px,7.2cqw,30px);max-width:18ch}
 [data-ev=bautismo] .quote{font-style:normal;font-size:clamp(21px,6cqw,24px)}
 .sign{font:italic 400 18px var(--fs);color:var(--soft)}
@@ -228,7 +228,9 @@ img{display:block;max-width:100%}
 [data-ev=cumple] .ph .e .pm,[data-ev=quince] .ph .e .pm{font-style:normal;font-stretch:125%}
 .gal.is-empty .ph .e .pm{font-size:clamp(40px,15cqw,60px)}
 .ph .e small{display:none;font:500 10.5px/1.2 var(--fb);letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 80%,transparent);white-space:nowrap}
-body.pside .ph .e small{display:block}
+body.pside .ph .e small,.pp.is-empty .e small{display:block}
+.ph .e .cam{display:block;color:color-mix(in srgb,var(--accInk) 75%,transparent)}
+.ph .e .cam svg{display:block;width:clamp(30px,9cqw,40px);height:auto}
 .pp.is-empty{width:min(52%,200px)}
 [data-ev=cumple] .pp.is-empty{width:100%;aspect-ratio:21/9}
 .gal.is-empty{display:block;max-width:380px;margin:0 auto}
@@ -311,7 +313,8 @@ repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 1
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:16px 0 0;padding:0;list-style:none}
 .sw li{display:flex;flex-direction:column;align-items:center;gap:9px;width:66px;font:500 11.5px/1.25 var(--fb);letter-spacing:.04em;color:var(--soft);text-align:center}
 [data-ev=cumple] .sw{justify-content:flex-start}
-.sw i{display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent),0 0 0 3px var(--bg),0 0 0 4px var(--line)}
+.sw i{display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent),0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--ink) 30%,transparent)}
+[data-tone=dark] .sw i,.tb .sw i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent),0 0 0 3px var(--bg),0 0 0 4px color-mix(in srgb,var(--ink) 50%,transparent)}
 .sw li.avoid i{position:relative}
 .sw li.avoid i::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:1.5px;background:var(--ink);transform:rotate(-45deg)}
 .swl{margin-top:24px;font:500 11px var(--fb);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
@@ -501,11 +504,36 @@ fieldset.pr{margin:0;min-width:0}
 .pcode{display:block;margin:6px 0 10px;padding:8px 10px;border-radius:8px;background:#efece5;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#3b3934;overflow-wrap:anywhere}
 .linkish{min-height:44px;padding:0 4px;font:600 13.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:4px;color:#1c1c1a}
 @media(max-width:999px){body.pside .dock{opacity:0;pointer-events:none}}
+/* modo invitado: el link que reciben los invitados no muestra nada de la demo */
+body.guest{--bar:env(safe-area-inset-top,0px)}
+body.guest .demo,body.guest .pan,body.ilink .stage-copy{display:none!important}
+/* pista del modo peek */
+.phint{position:absolute;left:50%;top:22px;transform:translate(-50%,-4px);padding:6px 12px;border-radius:999px;background:#1c1c1a;color:#faf9f6;font:600 12px/1.2 Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.phint::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.ph-h.hinting{padding-top:50px;transition:padding .25s}
+.ph-h.hinting .phint{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1000px){.phint{display:none}}
+@media (prefers-reduced-motion:reduce){.phint,.ph-h.hinting{transition:none}}
+.pnote.warn{color:#9a3a2a}
+.pdet{margin:2px 0 14px;border:1px solid #e1ddd3;border-radius:10px;background:#fff}
+.pdet summary{min-height:44px;display:flex;align-items:center;padding:0 14px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.pdet[open] summary{border-bottom:1px solid #eeebe4}
+.pdet>div{padding:10px 14px 14px}
+.psteps{margin:0 0 10px;padding-left:20px;font-size:13px;color:#3b3934}
+.psteps li{margin-bottom:6px}
+pre.pcode{white-space:pre;overflow:auto;max-height:220px;font-size:11.5px;overflow-wrap:normal}
+.glist{list-style:none;margin:0 0 10px;padding:0;border:1px solid #e1ddd3;border-radius:10px;background:#fff;max-height:260px;overflow:auto}
+.glist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 12px;border-top:1px solid #eeebe4}
+.glist li:first-child{border-top:0}
+.glist b{display:block;font-size:13.5px}
+.glist small{display:block;font-size:12px;color:#6a675f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.gbar span{font-size:13px;color:#3b3934}
 </style>
 </head>
 <body>
 <div class="back" id="back" aria-hidden="true"></div>
-<aside class="side" id="side">
+<aside class="side stage-copy" id="side">
   <small>Invitación digital interactiva</small>
   <b id="sideT">Casamiento · estilo Olivo</b>
   <p>Probá los cuatro tipos de evento y sus estilos, y cargá tus propias fotos y tu música.</p>
@@ -513,7 +541,7 @@ fieldset.pr{margin:0;min-width:0}
 </aside>
 <div class="lay" id="lay">
 <div class="phone" id="ph">
-  <div class="demo"><span>Demo · Datos de ejemplo</span><button type="button" id="openPan" aria-controls="pan" aria-expanded="false"><i>Personalizar</i></button></div>
+  <div class="demo"><span id="demoT">Demo · Datos de ejemplo</span><button type="button" id="openPan" aria-controls="pan" aria-expanded="false"><i>Personalizar</i></button></div>
 
   <div class="env" id="env">
     <p class="hello" id="hello"></p>
@@ -544,7 +572,7 @@ fieldset.pr{margin:0;min-width:0}
 </div>
 
 <section class="pan" id="pan" role="dialog" aria-modal="false" aria-labelledby="panT">
-  <div class="ph-h" id="panH"><button type="button" class="grab" id="panPeek" aria-controls="pbody" aria-expanded="true" aria-label="Achicar el panel para ver la invitación"></button><div><h2 id="panT" tabindex="-1">Personalizar</h2><small>Los cambios se ven en vivo en la invitación</small></div><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
+  <div class="ph-h" id="panH"><button type="button" class="grab" id="panPeek" aria-controls="pbody" aria-expanded="true" aria-label="Achicar el panel para ver la invitación"></button><div><h2 id="panT" tabindex="-1">Personalizar</h2><small id="panSub">Los cambios se ven en vivo en la invitación</small></div><span class="phint" id="phint" aria-hidden="true">Tocá acá para ver la invitación</span><button type="button" id="closePan" aria-label="Cerrar panel">×</button></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pb" id="pbody"></div>
   <div class="pf"><small id="saveNote">Tus cambios se guardan en este navegador.</small><div class="pfb"><button type="button" class="pbtn dark" id="copyLink">Copiar link de mi invitación</button><button type="button" class="pbtn" id="reset">Volver al ejemplo</button></div></div>
@@ -666,12 +694,24 @@ function clean(t,o){const B=deep(EV[t]),r={};
   if(Array.isArray(bv)){if(!Array.isArray(v)){r[k]=bv;continue}const tpl=bv.find(x=>x&&typeof x==='object');r[k]=v.slice(0,12).map(x=>tpl?Object.fromEntries(Object.keys(tpl).map(q=>[q,String(x?.[q]??'').slice(0,160)])):String(x??'').slice(0,40));if(k==='sug'||k==='evitar')r[k]=r[k].map(okColor);continue}
   r[k]=typeof bv==='number'?(Math.max(1,Math.min(20,+v||bv))):String(v).slice(0,400)}
  return r}
-function shareLink(){return location.href.split('#')[0]+'#d='+b64e(JSON.stringify({t:tipo,e:est[tipo],d}))}
+function shareLink(){return baseURL()+'#d='+enc()}
+function editLink(){return baseURL(new URLSearchParams('edit=1'))+'#d='+enc()}
 let linkT=null;
 if(location.hash.startsWith('#d=')){try{const o=JSON.parse(b64d(location.hash.slice(3)));if(EV[o.t]){mem[o.t]=clean(o.t,o.d);const e=+o.e;if(STY[o.t][e])est[o.t]=e;linkT=o.t}}catch(e){}}
+/* modo invitado: un link compartido (#d=, ?inv= o ?v=) se ve como una invitación real; ?edit=1 le devuelve el panel al comprador */
+const GUEST=!!linkT||!!invQ||qs.has('v'),EDIT=qs.has('edit')&&qs.get('edit')!=='0',GUESTV=GUEST&&!EDIT;
+if(GUEST)document.body.classList.add('ilink');if(GUESTV)document.body.classList.add('guest');
+if(GUEST&&EDIT)$('demoT').textContent='Editando tu invitación';
+/* base del link sin los parámetros de edición ni de grupo */
+function baseURL(p){const q=new URLSearchParams(location.search);['edit','inv','n','m','v'].forEach(k=>q.delete(k));if(p)p.forEach((v,k)=>q.set(k,v));const t=q.toString();return location.href.split(/[?#]/)[0]+(t?'?'+t:'')}
+const pub=()=>{const o={...d};delete o.lista;return o};
+const enc=()=>b64e(JSON.stringify({t:tipo,e:est[tipo],d:pub()}))
 function load(t){tipo=t;d=getData(t);if(invQ){d.grupo=String(invQ).slice(0,60);if(nQ)d.cupo=Math.max(1,Math.min(20,nQ));d.miembros=mQ?String(mQ).split(',').map(x=>x.trim().slice(0,60)).filter(Boolean).join(', '):''}resetRsvp()}
 function resetRsvp(){const m=String(d.miembros||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,Math.max(1,+d.cupo||1));st={people:(m.length?m:['']).map(n=>({n,go:null,menu:[],otro:'',fixed:!!n})),song:'',msg:'',done:false,no:false,err:'',via:''}}
-function groupLink(){const p=new URLSearchParams();if(d.grupo)p.set('inv',d.grupo);p.set('n',String(cupo()));const m=String(d.miembros||'').split(',').map(x=>x.trim()).filter(Boolean);if(m.length)p.set('m',m.join(','));return location.href.split(/[?#]/)[0]+'?'+p.toString()+'#d='+b64e(JSON.stringify({t:tipo,e:est[tipo],d}))}
+function groupLink(g){g=g||{grupo:d.grupo,cupo:cupo(),miembros:d.miembros};const p=new URLSearchParams();if(g.grupo)p.set('inv',g.grupo);p.set('n',String(Math.max(1,Math.min(20,+g.cupo||1))));const m=String(g.miembros||'').split(',').map(x=>x.trim()).filter(Boolean);if(m.length)p.set('m',m.join(','));return baseURL(p)+'#d='+enc()}
+/* lista de invitados: «Familia Pérez; 4; Jorge, Ana», una por línea */
+function parseLista(){return String(d.lista||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).slice(0,300).map(l=>{const p=l.split(';').map(x=>x.trim());let c=0,mm='';if(p.length>1){if(/^\d{1,2}$/.test(p[1])){c=+p[1];mm=p.slice(2).join(',')}else mm=p.slice(1).join(',')}
+ const m=mm.split(',').map(x=>x.trim().slice(0,60)).filter(Boolean);c=Math.max(1,Math.min(20,c||m.length||1));return {grupo:p[0].slice(0,60),cupo:c,miembros:m.slice(0,c).join(', ')}}).filter(g=>g.grupo)}
 
 /* ---------- utilidades de texto ---------- */
 const nm=()=>tipo==='casamiento'?[d.n1,d.n2].filter(s=>String(s||'').trim()):[d.n1];
@@ -682,13 +722,18 @@ const sealTxt=()=>{const a=ini();return tipo==='casamiento'&&a.length>1?a[0]+' �
 const evTitle=()=>({casamiento:`el casamiento de ${nombres()}`,cumple:`el cumple ${d.edad?d.edad+' ':''}de ${d.n1}`,quince:`los quince de ${d.n1}`,bautismo:`el bautismo de ${d.n1}`})[tipo];
 const evCal=()=>({casamiento:`Casamiento de ${nombres()}`,cumple:`Cumple de ${d.n1}`,quince:`Los XV de ${d.n1}`,bautismo:`Bautismo de ${d.n1}`})[tipo];
 const fecha=()=>parse(d.fecha);
+/* quién invita: cumple y XV hablan en primera persona */
+const yo=()=>tipo==='cumple'||tipo==='quince';
+const host=()=>tipo==='casamiento'?nombres():tipo==='bautismo'?(String(d.firma||'').trim()||'la familia'):(String(d.n1||'').trim()||'quien te invita');
+const hostPl=()=>/\sy\s|&|,/.test(host());
+const esperamos=()=>yo()?'Te espero':'Te esperamos';
 const mainPlace=()=>d.lug[d.lug.length-1]||{nombre:'',dir:''};
 const mapsURL=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([l.nombre,l.dir].filter(Boolean).join(', '));
 const wazeURL=l=>'https://waze.com/ul?q='+encodeURIComponent(l.dir||l.nombre)+'&navigate=yes';
 const calStamp=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
-function gcal(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(evCal())+'&dates='+calStamp(f)+'/'+calStamp(e)+'&ctz=America/Argentina/Buenos_Aires&location='+encodeURIComponent([l.nombre,l.dir].filter(Boolean).join(', '))+'&details='+encodeURIComponent('Te esperamos.')}
+function gcal(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(evCal())+'&dates='+calStamp(f)+'/'+calStamp(e)+'&ctz=America/Argentina/Buenos_Aires&location='+encodeURIComponent([l.nombre,l.dir].filter(Boolean).join(', '))+'&details='+encodeURIComponent(esperamos()+'.')}
 const icsEsc=x=>String(x||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n');
-function icsText(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+calStamp(f)+'-'+tipo+'@invitacion','DTSTAMP:'+calStamp(new Date()),'DTSTART:'+calStamp(f),'DTEND:'+calStamp(e),'SUMMARY:'+icsEsc(evCal()),'LOCATION:'+icsEsc([l.nombre,l.dir].filter(Boolean).join(', ')),'DESCRIPTION:'+icsEsc('Te esperamos.'),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function icsText(){const f=fecha(),e=new Date(f.getTime()+6*36e5),l=mainPlace();return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invitacion//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+calStamp(f)+'-'+tipo+'@invitacion','DTSTAMP:'+calStamp(new Date()),'DTSTART:'+calStamp(f),'DTEND:'+calStamp(e),'SUMMARY:'+icsEsc(evCal()),'LOCATION:'+icsEsc([l.nombre,l.dir].filter(Boolean).join(', ')),'DESCRIPTION:'+icsEsc(esperamos()+'.'),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
 const icsURL=()=>'data:text/calendar;charset=utf-8,'+encodeURIComponent(icsText());
 const cbuFmt=s=>{const x=String(s||'').replace(/\D/g,'');return x.length===22?x.slice(0,8)+' '+x.slice(8):x.replace(/(.{4})/g,'$1 ').trim()};
 const lim=()=>{if(!d.limite)return '';const f=parse(d.limite+'T12:00');return `${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}`};
@@ -696,7 +741,7 @@ const lim=()=>{if(!d.limite)return '';const f=parse(d.limite+'T12:00');return `$
 /* ---------- tema ---------- */
 function applyTheme(){
  const s=STY[tipo][est[tipo]]||STY[tipo][0],F=FONTS[tipo],ph=$('ph'),r=document.documentElement.style;
- ph.dataset.ev=tipo;
+ ph.dataset.ev=tipo;ph.dataset.tone=s.dark?'dark':'light';
  const v={paper:s.paper,paper2:s.paper2,ink:s.ink,soft:s.soft,acc:s.acc,accInk:s.accInk,seal:s.seal,h1:s.h1,h2:s.h2,hink:s.hink,band:s.band,bink:s.bink,bacc:s.bacc,
   line:`color-mix(in srgb,${s.ink} 17%,transparent)`,card:s.dark?`color-mix(in srgb,${s.paper} 88%,#fff)`:`color-mix(in srgb,${s.paper} 45%,#fff)`,cardS:s.dark?`color-mix(in srgb,${s.paper2} 90%,#fff)`:'#fffdf9',sealInk:isLight(s.seal)?'rgba(45,34,22,.78)':'#f6efe4',sealSh:isLight(s.seal)?'0 1px 0 rgba(255,255,255,.4)':'0 1px 0 rgba(0,0,0,.35)',
   field:s.dark?`color-mix(in srgb,${s.paper} 80%,#fff)`:'#fff',pp:s.dark?s.paper2:'#fff',envc:s.dark?s.paper2:`color-mix(in srgb,${s.paper2} 88%,${s.acc})`,envl:s.dark?s.paper:'#fffdf9',
@@ -716,8 +761,9 @@ function t2Tone(s){for(const p of [.86,.88,.9,.92]){const c=hmix(s.paper2,s.ink,
 function isLight(hex){const h=hex.replace('#','');const n=parseInt(h.length===3?h.split('').map(c=>c+c).join(''):h,16);const r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150}
 
 /* ---------- render ---------- */
-const emptyPh=cap=>`<div class="e" aria-hidden="true"><span class="pm">${monoHTML()}</span><small>${cap}</small></div>`;
-const slot=(key,cls)=>{const u=photos[key];return `<div class="ph ${cls||''}${u||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:emptyPh('Tu foto acá')}</div>`};
+const CAM='<svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9.5a3 3 0 0 1 3-3h5.5l3-4h11l3 4H34a3 3 0 0 1 3 3V26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><circle cx="20" cy="17.5" r="6.5"/></svg>';
+const emptyPh=(cap,cam)=>`<div class="e" aria-hidden="true">${cam?`<span class="cam">${CAM}</span>`:`<span class="pm">${monoHTML()}</span>`}<small>${cap}</small></div>`;
+const slot=(key,cls)=>{const u=photos[key];return `<div class="ph ${cls||''}${u||cls!=='pp'?'':' is-empty'}" data-slot="${key}">${u?`<img src="${esc(u)}" alt="Foto de ${esc(evTitle().replace(/^(el|los) /,''))}">`:emptyPh('Tu foto acá',cls==='pp')}</div>`};
 const sh=(k,h)=>`<div class="sh rv"><div class="orn" aria-hidden="true"><i></i></div><span class="k">${esc(k)}</span>${h?`<h2>${esc(h)}</h2>`:''}</div>`;
 
 function heroHTML(){
@@ -761,16 +807,16 @@ function render(fromPanel){
  $('ek').textContent=d.kicker;$('en').textContent=tipo==='casamiento'?nm().join(' & '):d.n1;$('ed').textContent=`${f.getDate()} · ${pad(f.getMonth()+1)} · ${f.getFullYear()}`;
  $('seal').textContent=sealTxt();$('lmono').innerHTML=monoHTML();
  // secciones
- if(S.intro)out.push(['intro',`<section class="s" id="s-intro"><div class="rv"><span class="mono" aria-hidden="true">${monoHTML()}</span><p class="quote">“${esc(d.frase)}”</p><span class="sign">— ${esc(d.firma)}</span></div><div class="rv">${slot('intro','pp')}</div></section>`]);
+ if(S.intro)out.push(['intro',`<section class="s" id="s-intro"><div class="rv"><span class="mono" aria-hidden="true">${monoHTML()}</span><p class="quote">“${esc(d.frase)}”</p><span class="sign">— ${esc(d.firma)}</span></div>${photos.intro||!GUESTV?`<div class="rv">${slot('intro','pp')}</div>`:''}</section>`]);
  if(S.count)out.push(['count',`<section class="s" id="s-count">${sh('Falta poco','')}<div class="rv" id="cdw"></div><p class="when rv">${esc(fLarga(f))} · ${hora(f)} h</p><div class="row rv"><a class="btn solid sm" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a><a class="btn line sm" href="${esc(icsURL())}" download="invitacion.ics">iPhone / Outlook (.ics)</a></div></section>`]);
- if(S.place)out.push(['place',`<section class="s" id="s-place">${sh('Cuándo y dónde',d.lug.length>1?'Dos momentos, un mismo día':'Te espero acá')}<div class="cards">${d.lug.map(l=>`<article class="card rv"><span class="k">${esc(l.tipo)}</span><h3>${esc(l.nombre)}</h3><div class="hr">${esc(l.hora)} h</div><p>${esc(l.dir)}</p><a class="map" href="${esc(mapsURL(l))}" target="_blank" rel="noopener" aria-label="Ver ${esc(l.nombre)} en Google Maps"><i class="mg"></i><i class="pin"><b>${tipo==='casamiento'?monoHTML():esc(ini()[0]||'')}</b></i></a><div class="row"><a class="btn solid sm" href="${esc(mapsURL(l))}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line sm" href="${esc(wazeURL(l))}" target="_blank" rel="noopener">Waze</a></div></article>`).join('')}</div></section>`]);
+ if(S.place)out.push(['place',`<section class="s" id="s-place">${sh('Cuándo y dónde',d.lug.length>1?'Dos momentos, un mismo día':esperamos()+' acá')}<div class="cards">${d.lug.map(l=>`<article class="card rv"><span class="k">${esc(l.tipo)}</span><h3>${esc(l.nombre)}</h3><div class="hr">${esc(l.hora)} h</div><p>${esc(l.dir)}</p><a class="map" href="${esc(mapsURL(l))}" target="_blank" rel="noopener" aria-label="Ver ${esc(l.nombre)} en Google Maps"><i class="mg"></i><i class="pin"><b>${tipo==='casamiento'?monoHTML():esc(ini()[0]||'')}</b></i></a><div class="row"><a class="btn solid sm" href="${esc(mapsURL(l))}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn line sm" href="${esc(wazeURL(l))}" target="_blank" rel="noopener">Waze</a></div></article>`).join('')}</div></section>`]);
  if(S.prog)out.push(['prog',`<section class="s" id="s-prog">${sh('Programa',d.progH)}<ol class="prog">${d.prog.map(p=>`<li class="rv"><time>${esc(p.h)}</time><div><b>${esc(p.t)}</b><small>${esc(p.x)}</small></div></li>`).join('')}</ol></section>`]);
  if(S.padr)out.push(['padr',`<section class="s" id="s-padr">${sh(tipo==='casamiento'?'Testigos':'Padrinos',d.padrH)}<div class="duo rv">${d.padr.map(p=>`<div><span class="k">${esc(p.rol)}</span><b>${esc(p.nombre)}</b></div>`).join('')}</div></section>`]);
- if(S.gal){const any=[1,2,3,4].some(i=>photos['g'+i]);out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${any?'':' is-empty'}">${any?[1,2,3,4].map(i=>slot('g'+i,'')).join(''):`<div class="ph" data-slot="g1">${emptyPh('Tu galería · hasta 4 fotos')}</div>`}</div>${tipo==='cumple'?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`])}
+ if(S.gal){const any=[1,2,3,4].some(i=>photos['g'+i]);if(any||!GUESTV)out.push(['gal',`<section class="s" id="s-gal">${sh('Galería',d.galT)}<div class="gal rv${any?'':' is-empty'}">${any?[1,2,3,4].map(i=>slot('g'+i,'')).join(''):`<div class="ph" data-slot="g1">${emptyPh('Tu galería · hasta 4 fotos')}</div>`}</div>${tipo==='cumple'?'<p class="gnote rv">Tocá una foto para verla en color.</p>':''}</section>`])}
  if(S.dress)out.push(['dress',`<section class="s" id="s-dress">${sh('Vestimenta',d.dress)}<p class="rv">${esc(d.dressNota)}</p>${d.sug.length?`<div class="rv"><div class="swl">Colores sugeridos</div><ul class="sw">${d.sug.map((c,i)=>`<li><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.sugN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}${d.evitar.length?`<div class="rv"><div class="swl">Mejor evitar</div><ul class="sw">${d.evitar.map((c,i)=>`<li class="avoid"><i style="background:${esc(okColor(c))}" aria-hidden="true"></i>${esc((d.evitarN||[])[i]||'')}</li>`).join('')}</ul></div>`:''}</section>`]);
  if(S.gift)out.push(['gift',`<section class="s" id="s-gift">${sh('Regalos','Un regalo, si querés')}<p class="rv">${esc(d.regalo)}</p><div class="cheque rv"><dl><div><dt>Alias</dt><dd class="mono-t">${esc(d.alias)}</dd></div><div><dt>CBU</dt><dd class="mono-t">${esc(cbuFmt(d.cbu))}</dd></div><div><dt>Titular</dt><dd>${esc(d.titular)}</dd></div><div><dt>Cuenta</dt><dd>${esc(d.cuenta)}</dd></div></dl><div class="row"><button type="button" class="btn solid sm" data-copy="alias">Copiar alias</button><button type="button" class="btn line sm" data-copy="cbu">Copiar CBU</button></div></div></section>`]);
  if(S.tag)out.push(['tag',`<section class="s" id="s-tag">${sh('Compartí tus fotos','')}<strong class="htag rv">${esc(d.tag)}</strong><p class="rv">Subilas con este hashtag y armamos el álbum entre todos.</p><div class="row rv" style="margin-top:22px"><button type="button" class="btn line sm" data-copy="tag">Copiar hashtag</button></div></section>`]);
- if(S.book)out.push(['book',`<section class="s" id="s-book">${sh('Libro de firmas',d.bookH)}<div class="book" id="book"></div><form class="sign-f rv" id="bookF" novalidate><div><label class="fl" for="bkM">Tu mensaje</label><textarea class="fld" id="bkM" maxlength="280" placeholder="Escribí algo lindo…"></textarea></div><div><label class="fl" for="bkA">Tu nombre</label><input class="fld" id="bkA" maxlength="60" autocomplete="name"></div><p class="err" id="bkE" aria-live="polite"></p><button class="btn line" type="submit">Firmar el libro</button></form></section>`]);
+ if(S.book&&(!GUESTV||epOK()))out.push(['book',`<section class="s" id="s-book">${sh('Libro de firmas',d.bookH)}<div class="book" id="book"></div><form class="sign-f rv" id="bookF" novalidate><div><label class="fl" for="bkM">Tu mensaje</label><textarea class="fld" id="bkM" maxlength="280" placeholder="Escribí algo lindo…"></textarea></div><div><label class="fl" for="bkA">Tu nombre</label><input class="fld" id="bkA" maxlength="60" autocomplete="name"></div><p class="err" id="bkE" aria-live="polite"></p><button class="btn line" type="submit">Firmar el libro</button></form></section>`]);
  if(S.rsvp)out.push(['rsvp',`<section class="s rs" id="s-rsvp">${sh('Asistencia','Confirmá tu lugar')}<div id="rsvp"></div></section>`]);
  // ritmo de fondos
  let alt=0;$('main').innerHTML=out.map(([k,h])=>{let t=k==='count'?'tb':(alt++%2?'t2':'t1');return h.replace('class="s','class="s '+t)}).join('');
@@ -834,28 +880,74 @@ function navActive(){const sc=$('sc'),line=sc.getBoundingClientRect().top+sc.cli
  document.querySelectorAll('.nav a').forEach(a=>{const on=a.dataset.k===id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
 
 /* libro */
-function renderBook(){const b=$('book');if(!b)return;const mine=Array.isArray(book[tipo])?book[tipo]:[];b.innerHTML=[...mine,...d.firmas].map(x=>`<figure class="note rv is-in"><q>${esc(x.m)}</q><cite>${esc(x.a)}</cite></figure>`).join('');
+function renderBook(){const b=$('book');if(!b)return;const mine=Array.isArray(book[tipo])?book[tipo]:[];b.innerHTML=[...mine,...(GUESTV?[]:d.firmas)].map(x=>`<figure class="note rv is-in"><q>${esc(x.m)}</q><cite>${esc(x.a)}</cite></figure>`).join('');
  $('bookF').onsubmit=async e=>{e.preventDefault();const m=$('bkM').value.trim(),a=$('bkA').value.trim();if(!m||!a){$('bkE').textContent=!m?'Escribí un mensaje antes de firmar.':'Contanos quién firma.';(!m?$('bkM'):$('bkA')).focus();return}$('bkE').textContent='';
   const btn=$('bookF').querySelector('[type=submit]'),live=epOK();
   if(live){btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='Enviando…';
    try{await post({tipo:'firma',evento:evCal(),nombre:a,mensaje:m,enviado:new Date().toISOString()})}catch(err){btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent='Firmar el libro';$('bkE').textContent='No pudimos enviar tu mensaje. Revisá tu conexión y probá de nuevo.';return}}
   (book[tipo]=Array.isArray(book[tipo])?book[tipo]:[]).unshift({m,a});book[tipo]=book[tipo].slice(0,20);persistBook();$('bkM').value='';$('bkA').value='';renderBook();
-  toast(live?'¡Gracias! Los anfitriones van a ver tu mensaje':'¡Gracias! Demo: en tu invitación el mensaje les llega a los anfitriones')}}
+  toast(live?`¡Gracias! Enviamos tu mensaje a ${host()}`:GUESTV?'¡Gracias por tu mensaje!':`¡Gracias! Demo: en tu invitación el mensaje ${hostPl()?'les':'le'} llega a ${host()}`)}}
 
 /* ---------- RSVP ---------- */
 const cupo=()=>Math.max(1,Math.min(20,+d.cupo||1));
+/* una sola persona responde por sí misma */
+const solo=()=>st.people.length===1&&(!d.grupo||cupo()===1);
 /* adónde llegan las respuestas */
-const epOK=()=>/^https:\/\/[^\s"'<>]+$/i.test(String(d.endpoint||'').trim());
+function epKind(){const u=String(d.endpoint||'').trim();if(!u)return 'none';let x;try{x=new URL(u)}catch(e){return 'bad'}
+ if(x.protocol!=='https:'||/[\s"'<>]/.test(u)||!/^https:\/\//i.test(u))return 'bad';const h=x.hostname.toLowerCase(),p=x.pathname;
+ if(h==='script.google.com'){if(/^\/(a\/macros\/[^/]+|macros)\/s\/[\w-]{10,}\/exec\/?$/.test(p))return 'gas';return /\/dev\/?$/.test(p)?'dev':'gasbad'}
+ if(h==='docs.google.com'&&p.startsWith('/spreadsheets'))return 'sheet';
+ if(h==='google.com'||h.endsWith('.google.com')||h==='forms.gle'||h==='goo.gl')return 'google';
+ if(h==='formspree.io'||h.endsWith('.formspree.io'))return /^\/f\/[\w-]+\/?$/.test(p)?'fs':'fsbad';
+ return 'other'}
+const epOK=()=>['gas','fs','other'].includes(epKind());
+function epNote(){const k=epKind(),w=waNum(),then=w?' Mientras tanto, las respuestas van a tu WhatsApp.':' Mientras tanto, las respuestas no te llegan.';
+ const M={gas:'Listo: las confirmaciones y el libro de firmas se guardan en tu planilla.',fs:'Listo: las confirmaciones y el libro de firmas te llegan por Formspree.',
+  other:'Las confirmaciones se envían a ese link. Ojo: no es de Apps Script ni de Formspree, así que fijate que las guarde, o cargá también tu WhatsApp.',
+  bad:'El link tiene que empezar con https://'+then,sheet:'Ese es el link de la planilla. Pegá el link de la app web del script (termina en /exec).'+then,
+  google:'Ese link de Google no recibe respuestas. Pegá el link de la app web de Apps Script (termina en /exec).'+then,
+  dev:'Ese es el link de prueba (/dev), que solo te funciona a vos. Usá el de la implementación, que termina en /exec.'+then,
+  gasbad:'Al link de Apps Script le falta el final: tiene que terminar en /exec.'+then,fsbad:'El link de Formspree tiene que ser el del formulario: https://formspree.io/f/…'+then,
+  none:w?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, las respuestas no le llegan a nadie. Cargá al menos tu WhatsApp antes de compartir.'};
+ return {t:M[k],warn:!['gas','fs'].includes(k)&&!(k==='none'&&w)}}
+function updEpNote(){const n=$('epNote');if(!n)return;const o=epNote();n.textContent=o.t;n.classList.toggle('warn',o.warn)}
+/* script listo para pegar en Apps Script */
+const GAS=`function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var hoja = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var d = JSON.parse(e.postData.contents);
+    var p = d.personas || [];
+    if (hoja.getLastRow() === 0) {
+      hoja.appendRow(['Fecha', 'Grupo', 'Nombres', 'Asistencia', 'Menú', 'Mensaje', 'Canción']);
+    }
+    var esFirma = d.tipo === 'firma';
+    hoja.appendRow([
+      new Date(),
+      d.grupo || '',
+      esFirma ? (d.nombre || '') : p.map(function (x) { return x.nombre; }).join(', '),
+      esFirma ? 'Libro de firmas' : p.map(function (x) { return x.nombre + ': ' + (x.va ? 'va' : 'no va'); }).join(', '),
+      p.filter(function (x) { return x.menu; }).map(function (x) { return x.nombre + ': ' + x.menu; }).join(', '),
+      d.mensaje || '',
+      d.cancion || ''
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}`;
 const waNum=()=>{let x=String(d.wa||'').replace(/\D/g,'');if(x.length<8)return '';if(x.startsWith('54'))return x;x=x.replace(/^0/,'');return '549'+x};
 const waURL=()=>'https://wa.me/'+waNum()+'?text='+encodeURIComponent(waText());
-async function post(obj){const u=String(d.endpoint).trim(),fs=/(^|\.)formspree\.io$/i.test(new URL(u).hostname);const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
- try{const r=await fetch(u,fs?{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(obj),signal:ac.signal}:{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),signal:ac.signal});if(fs&&!r.ok)throw new Error('HTTP '+r.status)}finally{clearTimeout(t)}}
+async function post(obj){const u=String(d.endpoint).trim(),fs=epKind()==='fs';const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+ try{const r=await fetch(u,fs?{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(obj),signal:ac.signal}:{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(obj),signal:ac.signal});if(fs&&!r.ok)throw new Error('HTTP '+r.status);return fs}finally{clearTimeout(t)}}
 function payload(){return {tipo:'confirmacion',evento:evCal(),grupo:d.grupo||'',lugares:cupo(),van:st.people.filter(p=>p.go).length,personas:st.people.map(p=>({nombre:p.n.trim(),va:p.go===true,menu:p.go?p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', '):''})),cancion:st.song||'',mensaje:st.msg||'',enviado:new Date().toISOString()}}
 let sending=false;
-async function sendRsvp(){if(sending)return;
+async function sendRsvp(prev){if(sending)return;
  if(epOK()){sending=true;const bs=[$('rf')?.querySelector('.send'),$('noYes')].filter(Boolean);bs.forEach(b=>{b.disabled=true;b.setAttribute('aria-busy','true');b.dataset.t=b.textContent;b.textContent='Enviando…'});$('rErr').textContent='';
-  try{await post(payload());st.via='ep';st.done=true;st.no=false;st.err='';renderRsvp();focusDone()}
-  catch(e){st.no=false;st.err='No pudimos enviar tu respuesta. Revisá tu conexión y probá de nuevo'+(waNum()?', o tocá «Avisar por WhatsApp».':'.');rerender('#rErr');$('rErr')?.scrollIntoView({block:'center'})}
+  try{st.fs=await post(payload());st.via='ep';st.done=true;st.no=false;st.err='';renderRsvp();focusDone()}
+  catch(e){if(prev)st.people.forEach((p,i)=>{p.go=prev[i]});st.no=false;st.err='No pudimos enviar tu respuesta. Revisá tu conexión y probá de nuevo'+(waNum()?', o tocá «Avisar por WhatsApp».':'.');rerender('#rErr');$('rErr')?.scrollIntoView({block:'center'})}
   finally{sending=false}
   return}
  if(waNum()){try{window.open(waURL(),'_blank','noopener')}catch(e){}st.via='wa'}else st.via='demo';
@@ -876,7 +968,7 @@ function renderRsvp(){
  <p class="err" id="rErr" aria-live="assertive" style="text-align:center;margin-bottom:12px!important">${esc(st.err)}</p>
  <button type="submit" class="btn solid send">${viaWa?'Confirmar por WhatsApp':'Confirmar asistencia'}</button>
  ${st.err&&viaWa===false&&waNum()?`<a class="btn line nogo" href="${esc(waURL())}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`:''}
- ${st.no?`<div class="confirm-no" id="cno"><p>¿${single?'Avisamos':'Les avisamos'} que no ${single?'vas':'van'} a poder venir?</p><div class="row"><button type="button" class="btn solid sm" id="noYes">${viaWa?'Sí, avisar por WhatsApp':'Sí, avisar'}</button><button type="button" class="btn line sm" id="noBack">Volver</button></div></div>`:`<button type="button" class="txt nogo" id="noGo">${single?'No voy a poder ir':'No vamos a poder ir'}</button>`}
+ ${st.no?`<div class="confirm-no" id="cno"><p>¿${solo()?'Avisamos':'Les avisamos'} que no ${solo()?'vas':'van'} a poder venir?</p><div class="row"><button type="button" class="btn solid sm" id="noYes">${viaWa?'Sí, avisar por WhatsApp':'Sí, avisar'}</button><button type="button" class="btn line sm" id="noBack">Volver</button></div></div>`:`<button type="button" class="txt nogo" id="noGo">${solo()?'No voy a poder ir':'No vamos a poder ir'}</button>`}
  </form>`;
  bindRsvp();
 }
@@ -892,28 +984,28 @@ function bindRsvp(){
  $('rMsg').oninput=()=>st.msg=$('rMsg').value;
  const ng=$('noGo');if(ng)ng.onclick=()=>{st.no=true;rerender('#noYes')};
  const nb=$('noBack');if(nb)nb.onclick=()=>{st.no=false;rerender('#noGo')};
- const ny=$('noYes');if(ny)ny.onclick=()=>{if(!P[0].n.trim()&&!d.grupo){st.no=false;rerender('#pn0');$('pe0').textContent='Escribí tu nombre así sabemos quién avisa.';return}P.forEach(p=>p.go=false);sendRsvp()};
+ const ny=$('noYes');if(ny)ny.onclick=()=>{if(!P[0].n.trim()&&!d.grupo){st.no=false;rerender('#pn0');$('pe0').textContent='Escribí tu nombre así sabemos quién avisa.';return}const prev=P.map(p=>p.go);P.forEach(p=>p.go=false);sendRsvp(prev)};
  $('rf').onsubmit=e=>{e.preventDefault();let bad=null;P.forEach((p,i)=>{let m='';if(!p.n.trim())m='Escribí el nombre.';else if(p.go===null)m=single0(i)?'Elegí si vas o no.':`Elegí si ${p.n.trim().split(' ')[0]} va o no.`;$('pe'+i).textContent=m;if(m&&!bad)bad=!p.n.trim()?'#pn'+i:'[data-go="'+i+'"]'});
   if(bad){$('rErr').textContent='Revisá los datos marcados para poder confirmar.';w.querySelector(bad)?.focus();return}
   sendRsvp()};
 }
 function rerender(sel){const y=$('sc').scrollTop;renderRsvp();$('sc').scrollTo({top:y,behavior:'instant'});if(sel)$('rsvp').querySelector(sel)?.focus({preventScroll:true})}
 function focusDone(){const h=$('rsvp').querySelector('h3');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});$('s-rsvp').scrollIntoView({block:'start'})}
-function waText(){const P=st.people,all=P.every(p=>p.go===false);let t=`Hola, ${all?'te escribo para avisar que no vamos a poder ir a':'confirmo asistencia para'} ${evTitle()}.`;
+function waText(){const P=st.people,all=P.every(p=>p.go===false);let t=`Hola, ${all?`te escribo para avisar que no ${solo()?'voy':'vamos'} a poder ir a`:'confirmo asistencia para'} ${evTitle()}.`;
  t+='\n'+P.map(p=>`• ${p.n.trim()||'Invitado'}: ${p.go?'va':'no va'}${p.go&&p.menu.length?' ('+p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', ')+')':''}`).join('\n');
  if(st.song)t+=`\nCanción: ${st.song}`;if(st.msg)t+=`\nMensaje: ${st.msg}`;return t}
 function doneHTML(){const P=st.people,yes=P.filter(p=>p.go),f=fecha(),who=d.grupo||(P[0].n.trim().split(' ')[0]||'');
- const ok=yes.length>0;
+ const ok=yes.length>0,one=ok?yes.length===1:solo(),Y=yo();
  return `<div class="done"><svg viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="38" cy="38" r="34"/><path d="M24 39l9 9 19-21" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <h3>${ok?`¡Gracias, ${esc(who)}!`:`Gracias por avisar, ${esc(who)}`}</h3>
- <p>${ok?`Te esperamos el ${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}. Va a ser una noche para recordar.`.replace('noche',tipo==='bautismo'?'jornada':'noche'):`Los vamos a extrañar. Gracias por tomarse el momento de responder.`}</p>
+ <p>${ok?`${Y?(one?'Te espero':'Los espero'):(one?'Te esperamos':'Los esperamos')} el ${DIA[f.getDay()]} ${f.getDate()} de ${MES[f.getMonth()]}. Va a ser ${tipo==='bautismo'?'un día':'una noche'} para recordar.`:`${Y?(one?'Te voy a extrañar':'Los voy a extrañar'):(one?'Te vamos a extrañar':'Los vamos a extrañar')}. Gracias por ${one?'tomarte':'tomarse'} el momento de responder.`}</p>
  <div class="sum">${P.map(p=>`<div><b>${esc(p.n.trim()||'Invitado')}</b><span>${p.go?'Va'+(p.menu.length?' · '+esc(p.menu.map(m=>m==='Otro'&&p.otro?p.otro:m).join(', ')):''):'No va'}</span></div>`).join('')}${st.song?`<div><b>Canción</b><span>${esc(st.song)}</span></div>`:''}</div>
- ${st.via==='wa'?'<p class="via">Listo: se abrió WhatsApp con tu respuesta. Tocá Enviar para que les llegue.</p>':st.via==='ep'?'<p class="via">Tu respuesta ya les llegó a los anfitriones.</p>':''}
- <div class="row">${st.via==='wa'?`<a class="btn solid" href="${esc(waURL())}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`:''}${ok?`<a class="btn line" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a>`:''}<button type="button" class="txt" id="chg" style="justify-content:center">Cambiar mi respuesta</button></div>${st.via==='demo'?'<p class="demo-n">Demo: en tu invitación esto le llega a los anfitriones.</p>':''}</div>`}
+ ${st.via==='wa'?'<p class="via">Listo: se abrió WhatsApp con tu respuesta. Tocá Enviar para que les llegue.</p>':st.via==='ep'?`<p class="via">${st.fs?`Tu respuesta ya ${hostPl()?'les':'le'} llegó a ${esc(host())}.`:`Enviamos tu respuesta a ${esc(host())}.`}</p>`:''}
+ <div class="row">${st.via==='wa'?`<a class="btn solid" href="${esc(waURL())}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>`:''}${ok?`<a class="btn line" href="${esc(gcal())}" target="_blank" rel="noopener">Agendar en Google</a>`:''}<button type="button" class="txt" id="chg" style="justify-content:center">Cambiar mi respuesta</button></div>${st.via==='demo'&&!GUESTV?`<p class="demo-n">Demo: en tu invitación esto ${hostPl()?'les':'le'} llega a ${esc(host())}.</p>`:''}</div>`}
 function bindDone(){$('chg').onclick=()=>{st.done=false;renderRsvp();$('rsvp').querySelector('.seg button')?.focus({preventScroll:true})}}
 
 /* copiar */
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||Math.min(6000,2200+Math.max(0,t.length-40)*40))}
 async function copy(txt,label,okMsg){try{await navigator.clipboard.writeText(txt);toast(okMsg||label+' copiado ✓')}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(okMsg||label+' copiado ✓'):label+': '+txt)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){const k=b.dataset.copy;copy(k==='cbu'?String(d.cbu).replace(/\s/g,''):d[k],{alias:'Alias',cbu:'CBU',tag:'Hashtag'}[k])}
  const p=e.target.closest('[data-ev=cumple] .gal .ph');if(p)p.classList.toggle('c')});
@@ -946,13 +1038,23 @@ function replayEnv(){opened=false;$('sc').inert=true;$('dock').inert=true;const 
 /* ---------- panel ---------- */
 let tab='evento',lastFocus=null;
 const TABS=[['evento','Evento'],['estilo','Estilo'],['textos','Textos'],['fecha','Fecha'],['fotos','Fotos'],['secs','Secciones']];
-function peek(on){const p=$('pan');p.classList.toggle('peek',on);const g=$('panPeek');g.setAttribute('aria-expanded',String(!on));g.setAttribute('aria-label',on?'Agrandar el panel':'Achicar el panel para ver la invitación')}
-function openPan(){lastFocus=document.activeElement;peek(false);$('pan').classList.add('on');document.body.classList.add('pside');$('openPan').setAttribute('aria-expanded','true');renderPan();setTimeout(()=>$('panT').focus({preventScroll:true}),60)}
+function peek(on){const p=$('pan');p.classList.toggle('peek',on);$('panSub').textContent=on?'Tocá para seguir editando':'Los cambios se ven en vivo en la invitación';if(on)$('panH').classList.remove('hinting');const g=$('panPeek');g.setAttribute('aria-expanded',String(!on));g.setAttribute('aria-label',on?'Agrandar el panel':'Achicar el panel para ver la invitación')}
+/* marcas sueltas dentro del mismo objeto guardado */
+const flags={};
+function flag(k,set){if(set){flags[k]=1;if(store)try{const all=JSON.parse(store.getItem('invitacion-v3')||'{}');all.flags=Object.assign(all.flags||{},{[k]:1});store.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}return}if(flags[k])return true;try{return !!JSON.parse(store?.getItem('invitacion-v3')||'{}').flags?.[k]}catch(e){return false}}
+let hintT;
+function peekHint(){if(matchMedia('(min-width:1000px)').matches||flag('peekHint'))return;flag('peekHint',1);const h=$('panH');h.classList.add('hinting');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('hinting'),3000)}
+function openPan(){if(GUESTV)return;lastFocus=document.activeElement;peek(false);$('pan').classList.add('on');document.body.classList.add('pside');$('openPan').setAttribute('aria-expanded','true');renderPan();peekHint();setTimeout(()=>$('panT').focus({preventScroll:true}),60)}
 $('panH').onclick=e=>{if(e.target.closest('#closePan'))return;if(matchMedia('(min-width:1000px)').matches)return;peek(!$('pan').classList.contains('peek'))};
 function closePan(){if(!$('pan').classList.contains('on'))return;peek(false);$('pan').classList.remove('on');document.body.classList.remove('pside');$('openPan').setAttribute('aria-expanded','false');(lastFocus&&document.contains(lastFocus)?lastFocus:$('openPan')).focus({preventScroll:true})}
-$('openPan').onclick=()=>$('pan').classList.contains('on')?closePan():openPan();$('sideBtn').onclick=openPan;$('closePan').onclick=closePan;
+$('openPan').onclick=()=>{if(GUESTV)return;$('pan').classList.contains('on')?closePan():openPan()};$('sideBtn').onclick=openPan;$('closePan').onclick=closePan;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pan').classList.contains('on'))closePan()});
-const F=(k,l,o={})=>`<label class="pfi"><span>${l}</span>${o.area?`<textarea data-k="${k}" maxlength="${o.max||300}">${esc(getK(k))}</textarea>`:`<input data-k="${k}" type="${o.type||'text'}" value="${esc(getK(k))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.mx}"`:''} maxlength="${o.max||80}" ${o.type==='tel'?'inputmode="tel"':''}>`}</label>`;
+const F=(k,l,o={})=>`<label class="pfi"><span>${l}</span>${o.area?`<textarea data-k="${k}" maxlength="${o.max||300}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.rows?` rows="${o.rows}"`:''}>${esc(getK(k))}</textarea>`:`<input data-k="${k}" type="${o.type||'text'}" value="${esc(getK(k))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.mx}"`:''} maxlength="${o.max||80}" ${o.type==='tel'?'inputmode="tel"':''}>`}</label>`;
+function listHTML(){const G=parseLista();if(!G.length)return '';return `<div class="gbar"><span>${G.length} ${G.length===1?'grupo':'grupos'}</span><button type="button" class="pbtn dark" id="glAll">Copiar todos</button></div><ul class="glist">${G.map((g,i)=>`<li><span><b>${esc(g.grupo)}</b><small>${g.cupo} ${g.cupo===1?'lugar':'lugares'}${g.miembros?' · '+esc(g.miembros):''}</small></span><button type="button" class="pbtn" data-gl="${i}" aria-label="Copiar link de ${esc(g.grupo)}">Copiar</button></li>`).join('')}</ul>`}
+/* no se comparte un link que no puede recibir respuestas */
+function canShare(){if(!d.sec.rsvp||epOK()||waNum())return true;
+ tab='textos';peek(false);renderPan();showTab();const f=$('pbody').querySelector('[data-k=wa]');f?.scrollIntoView({block:'center'});f?.focus({preventScroll:true});
+ toast('Antes de compartir, cargá tu WhatsApp o el link de confirmaciones: si no, las respuestas no te llegan',6000);return false}
 function getK(k){return k.split('.').reduce((o,p)=>o==null?'':o[p],d)??''}
 function setK(k,v){const p=k.split('.');let o=d;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=v}
 function renderPan(){
@@ -962,6 +1064,7 @@ function renderPan(){
  if(tab==='evento'){
   h=`<div class="pg"><h3>Tipo de evento</h3><div class="cards2">${Object.keys(EV).map(k=>{const s=STY[k][est[k]],F2=FONTS[k];const nmx=k==='casamiento'?'L &amp; M':k==='cumple'?'30':k==='quince'?'SOFÍA':'Bautista';return `<button type="button" class="tcard" data-ev="${k}" aria-pressed="${k===tipo}"><span class="pv" style="background:linear-gradient(160deg,${s.h2},${s.h1});color:${s.hink};font-family:${esc(F2.fd)};${k==='casamiento'?'font-style:italic;':''}${k==='cumple'?'font-family:\'Instrument Serif\',serif;font-style:italic;font-size:30px;color:'+s.acc+';':''}">${nmx}</span><b>${LABEL[k]}</b></button>`}).join('')}</div></div>
   <div class="pg"><h3>Apertura</h3><p class="pnote">El sobre se abre con el lacre y el saludo al grupo invitado.</p><button type="button" class="pbtn" id="replay">Ver la apertura otra vez</button></div>
+  <div class="pg"><h3>Tu link y el de tus invitados</h3><p class="pnote">El link que copiás para tus invitados se abre como una invitación real: sin la barra de demo y sin este panel. Para volver a editarla desde tu link, abrilo agregando <b>?edit=1</b> antes del <b>#</b> (o <b>&amp;edit=1</b> si ya tiene un <b>?</b>), o guardate este link de edición. No se lo mandes a tus invitados.</p><button type="button" class="pbtn" id="edLink">Copiar mi link de edición</button></div>
   <div class="pg"><h3>Probar textos largos</h3><p class="pnote">Mirá cómo se acomodan nombres largos sin cortarse.</p><button type="button" class="pbtn" id="longN">Probar nombres largos</button></div>`;
  }else if(tab==='estilo'){
   h=`<div class="pg"><h3>Estilos para ${LABEL[tipo].toLowerCase()}</h3><div class="scards">${STY[tipo].map((s,i)=>`<button type="button" class="scard" data-st="${i}" aria-pressed="${i===est[tipo]}"><span class="pv" style="background:${s.paper};color:${s.ink};border:1px solid rgba(0,0,0,.08)"><em style="font-family:${esc(FONTS[tipo].fd)}">Aa</em><span><i style="background:${s.ink}"></i><i style="background:${s.acc}"></i><i style="background:${s.paper2}"></i><i style="background:${s.seal}"></i></span></span><span><b>${s.n}</b><small>${s.x}</small></span></button>`).join('')}</div></div>
@@ -971,9 +1074,13 @@ function renderPan(){
   h=`<fieldset class="pg" data-go="top"><legend>Portada</legend>${names}${F('kicker','Frase de portada',{max:40})}</fieldset>
   <fieldset class="pg" data-go="s-intro"><legend>Mensaje</legend>${F('frase','Mensaje de bienvenida',{area:1,max:220})}${F('firma','Firma',{max:40})}</fieldset>
   <fieldset class="pg" data-go="s-rsvp"><legend>Invitados y confirmación</legend>${F('grupo','Saludo del sobre (grupo invitado)',{ph:'Ej.: Familia Pérez. Vacío: se pregunta el nombre',max:40})}<div class="two">${F('cupo','Lugares del grupo',{type:'number',min:1,mx:20})}${F('wa','WhatsApp para respuestas (con código de área)',{type:'tel',ph:'11 2345 6789',max:20})}</div>${F('miembros','Integrantes (separados por coma)',{max:200})}
-  ${F('endpoint','Dónde recibís las confirmaciones (URL de Google Sheets/Formspree, opcional)',{type:'url',ph:'https://…',max:300})}
-  <p class="pnote">${epOK()?'Las confirmaciones y el libro de firmas se envían a ese link.':String(d.endpoint||'').trim()?'El link tiene que empezar con https://':waNum()?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, la confirmación queda en modo demo.'}</p>
-  <p class="pnote">Cada grupo recibe su propio link, con su saludo, sus lugares y sus integrantes:</p><code class="pcode">?inv=Familia%20Pérez&amp;n=4&amp;m=Jorge,Ana</code><button type="button" class="pbtn" id="grpLink">Copiar link para este grupo</button></fieldset>
+  ${F('endpoint','Dónde recibís las confirmaciones (app web de Apps Script o Formspree, opcional)',{type:'url',ph:'https://script.google.com/macros/s/…/exec',max:300})}
+  <p class="pnote${epNote().warn?' warn':''}" id="epNote">${esc(epNote().t)}</p>
+  <details class="pdet"><summary>Cómo armar tu planilla de confirmaciones</summary><div><ol class="psteps"><li>Creá una planilla nueva en Google Sheets.</li><li>Andá a <b>Extensiones › Apps Script</b>, borrá lo que haya y pegá este script.</li><li>Tocá <b>Implementar › Nueva implementación</b>, elegí el tipo <b>App web</b> y en «Quién tiene acceso» poné <b>Cualquier persona</b>. Implementá y autorizá el acceso.</li><li>Copiá la URL de la app web (termina en <b>/exec</b>) y pegala arriba. Cada respuesta suma una fila con fecha, grupo, nombres, asistencia, menú, mensaje y canción.</li></ol><pre class="pcode" id="gasCode">${esc(GAS)}</pre><button type="button" class="pbtn" id="cpGas">Copiar script</button></div></details></fieldset>
+  <fieldset class="pg" data-go="s-rsvp"><legend>Links para cada grupo</legend><p class="pnote">Cada grupo recibe su propio link, con su saludo, sus lugares y sus integrantes. Escribí una familia por línea: nombre; lugares; integrantes. Los lugares y los integrantes son opcionales.</p>
+  ${F('lista','Lista de invitados',{area:1,max:12000,rows:5,ph:'Familia Pérez; 4; Jorge, Ana\nTío Carlos; 1\nLos Gómez; 3'})}
+  <div id="lstOut">${listHTML()}</div>
+  <p class="pnote">¿Querés ver cómo le llega a un grupo? El link de prueba usa el saludo, los lugares y los integrantes de arriba.</p><button type="button" class="pbtn" id="grpLink">Copiar link de prueba</button></fieldset>
   <fieldset class="pg" data-go="s-dress"><legend>Vestimenta</legend>${F('dress','Código de vestimenta',{max:30})}${F('dressNota','Detalle',{area:1,max:160})}</fieldset>
   <fieldset class="pg" data-go="s-gift"><legend>Regalos</legend>${F('regalo','Texto',{area:1,max:220})}${F('alias','Alias',{max:30})}${F('cbu','CBU o CVU',{max:26})}<div class="two">${F('titular','Titular',{max:40})}${F('cuenta','Cuenta',{max:40})}</div></fieldset>
   <fieldset class="pg" data-go="s-tag"><legend>Hashtag</legend>${F('tag','Hashtag',{max:40})}</fieldset>`;
@@ -998,7 +1105,8 @@ $('pbody').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)ret
  setK(k,v);if(k==='lug.0.hora'&&d.lug.length){}
  if(k==='miembros'||k==='cupo'||k==='grupo')resetRsvp();
  if(k==='tema')musLabel();
- if(k==='endpoint'||k==='wa'){const n=t.closest('.pfi')?.nextElementSibling;if(n?.classList.contains('pnote'))n.textContent=epOK()?'Las confirmaciones y el libro de firmas se envían a ese link.':String(d.endpoint||'').trim()?'El link tiene que empezar con https://':waNum()?'Sin link de confirmaciones, el botón pasa a «Confirmar por WhatsApp» y la respuesta te llega a ese número.':'Sin link ni WhatsApp, la confirmación queda en modo demo.'}
+ if(k==='lista'){persist();$('lstOut').innerHTML=listHTML();return}
+ if(k==='endpoint'||k==='wa')updEpNote();
  persist();clearTimeout(rT);rT=setTimeout(()=>render(true),k==='fecha'?0:90)});
 $('pbody').addEventListener('focusin',e=>{const g=e.target.closest('[data-go]');if(!g)return;if(!opened)openEnv(false);const s=$(g.dataset.go);if(s)s.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})});
 $('pbody').addEventListener('change',e=>{const t=e.target;
@@ -1011,13 +1119,17 @@ $('pbody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  if(t.dataset.rmph){URL.revokeObjectURL(photos[t.dataset.rmph]);delete photos[t.dataset.rmph];render(true);renderPan();return}
  if(t.id==='audRm'){music(false);URL.revokeObjectURL(audioURL);audioURL=null;audioName='';audio.removeAttribute('src');renderPan();musLabel();return}
  if(t.id==='replay'){replayEnv();return}
- if(t.id==='grpLink'){copy(groupLink(),'Link',`Link de ${d.grupo||'este grupo'} copiado ✓`);return}
+ if(t.id==='grpLink'){if(canShare())copy(groupLink(),'Link',`Link de prueba de ${d.grupo||'este grupo'} copiado ✓`);return}
+ if(t.dataset.gl!=null){const g=parseLista()[+t.dataset.gl];if(g&&canShare())copy(groupLink(g),'Link',`Link de ${g.grupo} copiado ✓`);return}
+ if(t.id==='glAll'){const G=parseLista();if(G.length&&canShare())copy(G.map(g=>`${g.grupo}: ${groupLink(g)}`).join('\n'),'Links',`${G.length} ${G.length===1?'link copiado':'links copiados'}: pegalos en WhatsApp ✓`);return}
+ if(t.id==='edLink'){copy(editLink(),'Link','Link de edición copiado: es solo para vos ✓');return}
+ if(t.id==='cpGas'){copy(GAS,'Script','Script copiado ✓');return}
  if(t.id==='longN'){if(tipo==='casamiento'){d.n1='María Victoria';d.n2='Juan Ignacio'}else if(tipo==='cumple'){d.n1='Maximiliano'}else d.n1=tipo==='quince'?'Valentina':'Maximiliano';persist();render(true);if(!opened)openEnv(false);$('sc').scrollTop=0;toast('Nombres largos aplicados');return}});
-$('copyLink').onclick=()=>copy(shareLink(),'Link',Object.keys(photos).length||audioURL?'Link copiado (sin fotos ni música)':'');
-$('reset').onclick=()=>{try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];delete book[tipo];persistBook();est[tipo]=0;load(tipo);render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
+$('copyLink').onclick=()=>canShare()&&copy(shareLink(),'Link',Object.keys(photos).length||audioURL?'Link copiado (sin fotos ni música)':'');
+$('reset').onclick=()=>{const keepL=d.lista;try{const all=JSON.parse(store?.getItem('invitacion-v3')||'{}');if(all.data)delete all.data[tipo];store?.setItem('invitacion-v3',JSON.stringify(all))}catch(e){}if(saved?.data)delete saved.data[tipo];delete mem[tipo];delete book[tipo];persistBook();est[tipo]=0;load(tipo);if(keepL){d.lista=keepL;persist()}render(true);renderPan();musLabel();toast('Volviste al ejemplo')};
 
 function setTipo(t){if(!EV[t])return;load(t);try{history.replaceState(null,'','#'+t)}catch(e){try{location.hash=t}catch(_){}}render(true);$('sc').scrollTop=0;musLabel();persist()}
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(EV[h]&&h!==tipo){setTipo(h);if($('pan').classList.contains('on'))renderPan()}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(GUESTV)return;if(EV[h]&&h!==tipo){setTipo(h);if($('pan').classList.contains('on'))renderPan()}});
 $('ctab').onclick=()=>{$('s-rsvp')?.scrollIntoView({block:'start'});setTimeout(()=>$('rsvp')?.querySelector('input,button')?.focus({preventScroll:true}),RM.matches?0:600)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#s-"]');if(!a)return;e.preventDefault();$(a.getAttribute('href').slice(1))?.scrollIntoView({block:'start'})});
 new ResizeObserver(()=>fitAll()).observe($('ph'));
