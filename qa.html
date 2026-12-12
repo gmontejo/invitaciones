@@ -4,24 +4,87 @@
 <style>html,body{margin:0;background:#6b6b6b;font:12px system-ui;color:#fff}#w{display:flex;gap:10px;padding:8px;align-items:flex-start}.c{display:flex;flex-direction:column;gap:3px}iframe{display:block;border:0;background:#fff}</style></head>
 <body><p style="margin:0 8px">Vista de control</p><div id="w" aria-hidden="true"></div>
 <script>
-/* Página de control: varias vistas de celular lado a lado.
-   ?ev=casamiento&w=375&h=760&v=c,0,700,1400&q=inv=...  (c = sobre cerrado, número = scroll en px con el sobre abierto, p:tab = panel Personalizar en esa pestaña, s:#selector = ir a esa sección) */
-const q=new URLSearchParams(location.search);
-const w=+q.get('w')||375,h=+q.get('h')||760,ev=q.get('ev')||'casamiento',extra=q.get('q')||'';
-const views=(q.get('v')||'c,0').split(',');
+/* Página de control: varias vistas de celular lado a lado. Cuando todas terminan, el título pasa a «QA listo».
+
+   Parámetros
+     ev    casamiento | cumple | quince | bautismo (por defecto casamiento)
+     w, h  tamaño de cada vista en px (por defecto 375 × 760)
+     q     query extra para index.html, codificada (ej.: q=inv=Familia%20Gomez%26n%3D3)
+     css   CSS de prueba que se inyecta en cada vista
+     dbg   con dbg=1, las vistas o: muestran datos de la tarjeta del sobre
+     v     lista de vistas separadas por coma (por defecto c,0)
+
+   Cada vista puede empezar con «evento@» (ej.: cumple@0) y es una secuencia de pasos unidos con «+».
+   El «#» de los selectores puede ir tal cual: la página arma los parámetros con la query y el ancla juntas.
+   Para un espacio dentro de un selector usá %20. Un «+» seguido de un paso conocido siempre separa pasos.
+
+   Pasos
+     c          sobre cerrado (la vista no lo abre)
+     o:MS       apertura congelada a los MS milisegundos (animaciones y temporizadores frenados). Va sola.
+     N          con el sobre abierto, scroll a N px
+     up:N       scroll a N px y después sube 40 px, para que aparezca el dock (chip de música y «Confirmar asistencia»)
+     p:TAB      abre Personalizar en esa pestaña: evento, estilo, textos, fecha, fotos, secs
+     s:SEL      deja el elemento SEL arriba, justo debajo de la barra y la nav (cambia solo el scrollTop de la invitación)
+     ok         completa y envía la confirmación de asistencia y deja el resultado a la vista (también con scrollTop)
+     k:SEL      clic en el primer elemento que coincide con SEL (en la invitación o en el panel)
+     f:SEL=VAL  escribe VAL en el campo SEL y dispara input (el último «=» separa selector y valor)
+     w:MS       espera MS milisegundos antes del paso siguiente
+
+   Ejemplos
+     v=c,0,700,up:2100
+     v=p:textos+k:#copyLink                        (aviso por encima del panel)
+     v=p:textos+f:[data-k=wa]=1123456789+k:#copyLink
+     v=p:evento+k:#reset                           (pregunta de «Volver al ejemplo»)
+     v=p:evento+k:#reset+k:#resetYes               (aviso con «Deshacer»)
+     v=s:#s-rsvp+k:#noGo
+     v=cumple@o:1150,quince@o:1550                  (dos eventos en la misma tira) */
+const raw=location.search.slice(1)+location.hash;
+const P={};raw.split('&').forEach(kv=>{if(!kv)return;const i=kv.indexOf('=');P[i<0?kv:kv.slice(0,i)]=i<0?'':kv.slice(i+1)});
+const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
+const g=k=>P[k]==null?null:dec(P[k].replace(/\+/g,' '));
+const w=+g('w')||375,h=+g('h')||760,ev=g('ev')||'casamiento',extra=g('q')||'',css=g('css'),dbg=g('dbg');
+const STEP=/\+(?=(?:up|p|s|k|f|w|o):|ok(?:\+|$)|c(?:\+|$)|\d+(?:\+|$))/;
+const views=(P.v!=null?P.v:'c,0').split(',').filter(Boolean).map(v0=>{let v=dec(v0),e=ev;const m=v.match(/^(casamiento|cumple|quince|bautismo)@/);if(m){e=m[1];v=v.slice(m[0].length)}return {ev:e,label:v,steps:v.split(STEP).filter(Boolean)}});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ready=0;const box=document.getElementById('w');
-setTimeout(()=>views.forEach(v0=>{let ev2=ev,v=v0;if(v0.includes('@')){[ev2,v]=v0.split('@')}const c=document.createElement('div');c.className='c';const l=document.createElement('div');l.textContent=ev2+' · '+w+'px · '+v;
+const finish=()=>{if(++ready===views.length)document.title='QA listo'};
+
+async function freeze(D,steps,l){const ms=+steps[0].slice(2);const W=D.defaultView,e=D.getElementById('env');const add=e.classList.add.bind(e.classList);let fz=0;
+ e.classList.add=(...a)=>(fz||a.includes('gone'))?0:add(...a);const st=W.setTimeout.bind(W);W.setTimeout=(f,t,...x)=>st((...b)=>{if(!fz)f(...b)},t,...x);
+ D.getElementById('openEnv')?.click();await sleep(ms);fz=1;D.getAnimations().forEach(a=>a.pause());
+ if(dbg){const L=D.getElementById('letter'),cs=W.getComputedStyle(L),r=L.getBoundingClientRect(),lh=L.firstElementChild,p=D.getElementById('ph').getBoundingClientRect();
+  l.textContent+=' | card '+Math.round(r.left-p.left)+','+Math.round(r.top-p.top)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' tf:'+cs.transform.slice(0,40)+' rise:'+e.style.getPropertyValue('--rise')+' drop:'+e.style.getPropertyValue('--drop')+(lh?' lh:'+lh.style.width+'x'+lh.style.height+' ls:'+L.style.getPropertyValue('--ls'):'')+' flap z:'+W.getComputedStyle(D.querySelector('.env-flap')).zIndex+' morph:'+(D.querySelector('.env-morph')?'sí':'no')}}
+
+async function run(D,steps,l){const W=D.defaultView;
+ if(steps[0]&&steps[0].startsWith('o:'))return freeze(D,steps,l);
+ const closed=steps.includes('c');
+ if(!closed)D.getElementById('openEnv')?.click();
+ await sleep(closed?100:3200);
+ const sc=D.getElementById('sc');
+ const off=()=>{const b=D.querySelector('.demo'),n=D.getElementById('nav');return (b&&b.offsetParent?b.offsetHeight:0)+(n&&n.offsetParent?n.offsetHeight:0)};
+ const to=y=>{sc.scrollTop=Math.max(0,y)};
+ const toEl=(el,gap=0)=>{if(el)to(sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-off()-gap)};
+ const miss=s=>{l.textContent+=' [no está '+s+']'};
+ for(const s of steps){
+  if(s==='c')continue;
+  if(/^\d+$/.test(s)){to(+s);await sleep(300);l.textContent+=' / '+sc.scrollHeight}
+  else if(s.startsWith('up:')){const y=+s.slice(3);to(y);await sleep(400);to(y-40);await sleep(900)}
+  else if(s.startsWith('p:')){if(!D.getElementById('pan').classList.contains('on'))D.getElementById('openPan')?.click();await sleep(350);const t=D.querySelector('[data-tab="'+s.slice(2)+'"]');t?t.click():miss(s);await sleep(500)}
+  else if(s.startsWith('s:')){const el=D.querySelector(s.slice(2));el?toEl(el):miss(s);await sleep(300)}
+  else if(s==='ok'){const i=D.getElementById('pn0');if(i&&!i.value){i.value='Carla Gomez';i.dispatchEvent(new W.Event('input',{bubbles:true}))}await sleep(200);
+   D.querySelectorAll('[data-go][data-v="1"]').forEach(b=>b.click());await sleep(300);
+   const f=D.getElementById('rf');f?.requestSubmit?f.requestSubmit():f?.dispatchEvent(new W.Event('submit',{cancelable:true}));await sleep(1000);
+   toEl(D.querySelector('#rsvp .done')||D.getElementById('s-rsvp'),8);await sleep(300)}
+  else if(s.startsWith('k:')){const el=D.querySelector(s.slice(2));el?el.click():miss(s);await sleep(500)}
+  else if(s.startsWith('f:')){const j=s.lastIndexOf('=');const el=j>2?D.querySelector(s.slice(2,j)):null;if(el){el.value=s.slice(j+1);el.dispatchEvent(new W.Event('input',{bubbles:true}))}else miss(s);await sleep(350)}
+  else if(s.startsWith('w:'))await sleep(+s.slice(2)||0);
+  else l.textContent+=' [paso desconocido '+s+']';
+ }}
+
+setTimeout(()=>views.forEach(V=>{const c=document.createElement('div');c.className='c';const l=document.createElement('div');l.textContent=V.ev+' · '+w+'×'+h+' · '+V.label;
  const f=document.createElement('iframe');f.width=w;f.height=h;f.style.width=w+'px';f.style.height=h+'px';
- f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+ev2;
- f.onload=()=>{const D=f.contentDocument;if(q.get('css')){const st=D.createElement('style');st.textContent=q.get('css');D.head.append(st)}try{D.defaultView.localStorage.clear()}catch(e){}
-  setTimeout(()=>{if(v.startsWith('o:')){const e=D.getElementById('env');const add=e.classList.add.bind(e.classList);let fz=0;e.classList.add=(...a)=>(fz||a.includes('gone'))?0:add(...a);const W=D.defaultView,st=W.setTimeout.bind(W);W.setTimeout=(f,t,...x)=>st((...b)=>{if(!fz)f(...b)},t,...x);D.getElementById('openEnv')?.click();setTimeout(()=>{fz=1;D.getAnimations().forEach(a=>a.pause());if(q.get('dbg')){const L=D.getElementById('letter'),cs=D.defaultView.getComputedStyle(L),r=L.getBoundingClientRect(),lh=L.firstElementChild;l.textContent+=' | L '+Math.round(r.top)+','+Math.round(r.height)+'x'+Math.round(r.width)+' vis:'+cs.visibility+' op:'+cs.opacity+' tf:'+cs.transform.slice(0,40)+' kids:'+L.children.length+' zf:'+D.defaultView.getComputedStyle(D.querySelector('.flap')).zIndex+' at:'+(D.elementFromPoint(r.left+r.width/2,r.top+20)?.className||'-')+'/'+(D.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.className||'-')+' bg:'+cs.backgroundColor+' stack:'+D.elementsFromPoint(r.left+r.width/2,r.top+30).slice(0,5).map(x=>x.className||x.tagName).join('>')+' clip:'+cs.clipPath+' fil:'+cs.filter+' mix:'+cs.mixBlendMode+(lh?' lh:'+lh.style.width+'x'+lh.style.height+' ls:'+L.style.getPropertyValue('--ls'):'')}},+v.slice(2));if(++ready===views.length)document.title='QA listo';return}
-        if(v!=='c')D.getElementById('openEnv')?.click();
-   setTimeout(()=>{const sc=D.getElementById('sc');
-    if(v.startsWith('p:')){D.getElementById('openPan')?.click();setTimeout(()=>D.querySelector('[data-tab="'+v.slice(2)+'"]')?.click(),300)}
-    else if(v==='ok'){const i=D.getElementById('pn0');if(i){i.value='Carla Gomez';i.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(()=>{D.querySelectorAll('[data-go][data-v="1"]').forEach(b=>b.click());setTimeout(()=>{const f=D.getElementById('rf');f?.requestSubmit?f.requestSubmit():f?.dispatchEvent(new Event('submit',{cancelable:true}));setTimeout(()=>D.getElementById('s-rsvp')?.scrollIntoView({block:'start'}),900)},300)},200)}
-         else if(v.startsWith('s:')){D.querySelector(v.slice(2))?.scrollIntoView({block:'start'})}
-    else if(v!=='c'&&sc){sc.scrollTop=+v; l.textContent+=' / '+sc.scrollHeight}
-    if(++ready===views.length)document.title='QA listo';
-   },v==='c'?100:3200)},600)};
+ f.src='index.html?qa='+Math.random().toString(36).slice(2)+(extra?'&'+extra:'')+'#'+V.ev;
+ f.onload=()=>{const D=f.contentDocument;if(css){const st=D.createElement('style');st.textContent=css;D.head.append(st)}try{D.defaultView.localStorage.clear()}catch(e){}
+  setTimeout(()=>run(D,V.steps,l).catch(e=>{l.textContent+=' [error '+e.message+']'}).finally(finish),600)};
  c.append(l,f);box.append(c)}),4500);
 </script></body></html>
