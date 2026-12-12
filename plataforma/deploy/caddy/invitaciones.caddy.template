@@ -1,0 +1,23 @@
+# Sitio de invitaciones dentro del Caddy compartido del servidor.
+# scripts/deploy.sh reemplaza __DOMAIN__ y lo copia a /opt/caddy-sites/.
+
+__DOMAIN__ {
+	encode gzip
+
+	request_body {
+		max_size 15MB
+	}
+
+	reverse_proxy invitaciones-app:3000
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+www.__DOMAIN__ {
+	redir https://__DOMAIN__{uri} permanent
+}

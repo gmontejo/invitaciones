@@ -1,0 +1,19 @@
+# Base de datos para desarrollo. `npm run db:up`
+name: invitaciones
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-invitaciones}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-invitaciones}
+      POSTGRES_DB: ${POSTGRES_DB:-invitaciones}
+    # 5434: el 5433 lo usa Hermes Crono.
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:

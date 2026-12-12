@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/*
+ * Papel tibio, tinta casi negra y un solo acento: el rosa viejo de un
+ * sobre lacrado. La tipografía display es una serif con contraste, como
+ * las de las invitaciones impresas; el resto es una sans legible.
+ */
+@theme {
+  --color-paper: #f8f4ee;
+  --color-paper-2: #efe8de;
+  --color-card: #fffdf9;
+  --color-line: #e1d8cb;
+  --color-ink: #211c18;
+  --color-muted: #6b6158;
+  --color-accent: #9b4a3c;
+  --color-accent-deep: #7a3529;
+  --color-accent-soft: #f3e2dc;
+  --color-ok: #2d6a4a;
+  --color-ok-soft: #e0efe6;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbefd5;
+  --color-danger: #a32b1f;
+  --color-danger-soft: #f7e0dc;
+
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover {
+    background: #3a322b;
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background: var(--color-accent-deep);
+  }
+  .btn-line {
+    border-color: var(--color-line);
+    background: var(--color-card);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+  .btn-ghost {
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-paper-2);
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+  }
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(33 28 24 / 0.08);
+  }
+  .label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+}

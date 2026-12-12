@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env*.local
+uploads
+.pgdata
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+e2e-shots
+*.pem
+.uploads

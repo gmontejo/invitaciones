@@ -1,0 +1,121 @@
+name: plataforma
+
+on:
+  push:
+    branches: [plataforma]
+    paths: ["plataforma/**", "index.html", ".github/workflows/plataforma.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plataforma-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: plataforma
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: invitaciones
+          POSTGRES_PASSWORD: invitaciones
+          POSTGRES_DB: invitaciones
+        ports: ["5434:5432"]
+        options: >-
+          --health-cmd "pg_isready -U invitaciones" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://invitaciones:invitaciones@localhost:5434/invitaciones
+      AUTH_SECRET: ci-secret-no-usar-en-produccion-0123456789
+      AUTH_URL: http://localhost:3002
+      AUTH_TRUST_HOST: "true"
+      PAYMENTS_FAKE: "1"
+      UPLOADS_DIR: ${{ github.workspace }}/plataforma/.uploads
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+
+      - name: Plantilla al día
+        run: node scripts/sync-template.mjs --check
+
+      - name: Migraciones (generar si falta alguna)
+        run: npx drizzle-kit generate
+
+      - name: Tipos
+        id: types
+        continue-on-error: true
+        run: npx tsc --noEmit --pretty false
+
+      - name: Lint
+        id: lint
+        continue-on-error: true
+        run: npx eslint --max-warnings=0
+
+      - name: Tests
+        id: unit
+        continue-on-error: true
+        run: npx vitest run
+
+      - name: Aplicar migraciones
+        run: npx drizzle-kit migrate
+
+      - name: Build
+        run: npm run build
+
+      - name: Navegador para e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Recorrido e2e
+        id: e2e
+        continue-on-error: true
+        run: |
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          PORT=3002 HOSTNAME=127.0.0.1 node .next/standalone/server.js > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:3002/api/health >/dev/null && break; sleep 1; done
+          node scripts/e2e.mjs
+
+      - name: Log del server
+        if: always()
+        run: tail -n 200 server.log || true
+
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-shots
+          path: plataforma/e2e-shots
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Guardar lockfile y migraciones generadas
+        if: always()
+        working-directory: .
+        run: |
+          git add plataforma/package-lock.json plataforma/drizzle 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "plataforma: lockfile y migraciones generadas en CI"
+            git push
+          fi
+
+      - name: Resultado
+        if: always()
+        run: |
+          echo "tipos=${{ steps.types.outcome }} lint=${{ steps.lint.outcome }} tests=${{ steps.unit.outcome }} e2e=${{ steps.e2e.outcome }}"
+          test "${{ steps.types.outcome }}" = success
+          test "${{ steps.unit.outcome }}" = success
+          test "${{ steps.e2e.outcome }}" = success
